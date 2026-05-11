@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'mental_health_screen.dart';
+import 'breast_cancer_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -38,6 +40,7 @@ class WelcomeScreen extends StatelessWidget {
 
           IconButton(
             onPressed: () {},
+            
             icon: Icon(
               Icons.menu,
               color: Color(0xFF964261),
@@ -172,7 +175,17 @@ class WelcomeScreen extends StatelessWidget {
 
                     ElevatedButton(
 
-                      onPressed: () {},
+                      onPressed: () {
+
+                        Navigator.push(
+
+                          context,
+
+                          MaterialPageRoute(
+                            builder: (context) => const BreastCancerScreen(),
+                          ),
+                        );
+                      },
 
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Color(0xFF964261),
