@@ -274,7 +274,17 @@ class WelcomeScreen extends StatelessWidget {
 
                     ElevatedButton(
 
-                      onPressed: () {},
+                      onPressed: () {
+
+                        Navigator.push(
+
+                          context,
+
+                          MaterialPageRoute(
+                            builder: (context) => const MentalHealthScreen(),
+                          ),
+                        );
+                      },
 
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Color(0xFF006A63),
