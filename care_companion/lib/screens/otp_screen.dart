@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'profile_setup_screen.dart';
 
 class OtpScreen extends StatelessWidget {
   const OtpScreen({super.key});
@@ -148,7 +149,18 @@ class OtpScreen extends StatelessWidget {
 
                 child: ElevatedButton(
 
-                  onPressed: () {},
+                  onPressed: () {
+
+                    Navigator.push(
+
+                      context,
+
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            const ProfileSetupScreen(),
+                      ),
+                    );
+                  },
 
                   style: ElevatedButton.styleFrom(
 
