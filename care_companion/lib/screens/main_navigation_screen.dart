@@ -75,7 +75,7 @@ class _MainNavigationScreenState
 
           BottomNavigationBarItem(
             icon: Icon(Icons.psychology),
-            label: "Mental",
+            label: "Mental Health",
           ),
 
           BottomNavigationBarItem(
