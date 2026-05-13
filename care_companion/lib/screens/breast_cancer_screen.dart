@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/support_card.dart';
 
 class BreastCancerScreen extends StatelessWidget {
   const BreastCancerScreen({super.key});
@@ -54,217 +55,61 @@ class BreastCancerScreen extends StatelessWidget {
             const SizedBox(height: 30),
 
             /// CARD 1 - PREVENTION & AWARENESS
-            Container(
-              padding: const EdgeInsets.all(20),
+            SupportCard(
 
-              decoration: BoxDecoration(
-                color: Colors.white,
+              icon: Icons.shield,
 
-                borderRadius: BorderRadius.circular(24),
+              iconColor: const Color(0xFF964261),
 
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                  ),
-                ],
-              ),
+              title: "Prevention & Awareness",
 
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-
-                children: [
-
-                  const Icon(
-                    Icons.shield,
-                    color: Color(0xFF964261),
-                    size: 40,
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  const Text(
-                    "Prevention & Awareness",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  const Text(
-                    "Educational tools for screening schedules, self-exam techniques, and wellness tips.",
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.black54,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-              ),
+              description:
+                "Educational tools for screening schedules, self-exam techniques, and wellness tips.",
             ),
 
             const SizedBox(height: 20),
 
             /// CARD 2 - DURING TREATMENT
-            Container(
-              padding: const EdgeInsets.all(20),
+            SupportCard(
 
-              decoration: BoxDecoration(
-                color: Colors.white,
+              icon: Icons.local_hospital,
 
-                borderRadius: BorderRadius.circular(24),
+              iconColor: const Color(0xFF964261),
 
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                  ),
-                ],
-              ),
+              title: "During Treatment",
 
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-
-                children: [
-
-                  const Icon(
-                    Icons.local_hospital,
-                    color: Color(0xFF964261),
-                    size: 40,
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  const Text(
-                    "During Treatment",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  const Text(
-                    "Guidance for chemotherapy, recovery care, medication reminders, nutrition, and emotional wellness.",
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.black54,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-              ),
+              description:
+                  "Guidance for chemotherapy, recovery care, medication reminders, nutrition, and emotional wellness.",
             ),
 
             const SizedBox(height: 20),
 
             /// CARD 3 - SURVIVORSHIP
-            Container(
-              padding: const EdgeInsets.all(20),
+            SupportCard(
 
-              decoration: BoxDecoration(
-                color: Colors.white,
+              icon: Icons.favorite,
 
-                borderRadius: BorderRadius.circular(24),
+              iconColor: const Color(0xFF964261),
 
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                  ),
-                ],
-              ),
+              title: "Survivorship",
 
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-
-                children: [
-
-                  const Icon(
-                    Icons.favorite,
-                    color: Color(0xFF964261),
-                    size: 40,
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  const Text(
-                    "Survivorship",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  const Text(
-                    "Support for rebuilding confidence, lifestyle recovery, long-term monitoring, and emotional care.",
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.black54,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-              ),
+              description:
+                  "Support for rebuilding confidence, lifestyle recovery, long-term monitoring, and emotional care.",
             ),
 
             const SizedBox(height: 20),
 
             /// CARD 4 - MENTAL WELLNESS
-            Container(
-              padding: const EdgeInsets.all(20),
+            SupportCard(
 
-              decoration: BoxDecoration(
-                color: Colors.white,
+              icon: Icons.psychology,
 
-                borderRadius: BorderRadius.circular(24),
+              iconColor: const Color(0xFF964261),
 
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 10,
-                  ),
-                ],
-              ),
+              title: "Mental Wellness",
 
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-
-                children: [
-
-                  const Icon(
-                    Icons.psychology,
-                    color: Color(0xFF964261),
-                    size: 40,
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  const Text(
-                    "Mental Wellness",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  const Text(
-                    "Emotional support resources, stress management tools, guided breathing exercises, and mental health guidance throughout recovery.",
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.black54,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-              ),
+              description:
+                  "Emotional support resources, stress management tools, guided breathing exercises, and mental health guidance throughout recovery.",
             ),
 
             const SizedBox(height: 30),
