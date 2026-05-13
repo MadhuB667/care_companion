@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/welcome_screen.dart';
+import 'screens/main_navigation_screen.dart';
 
 void main() {
   runApp(const CareCompanionApp());
@@ -21,7 +21,7 @@ class CareCompanionApp extends StatelessWidget {
         primaryColor: const Color(0xFFF4B6C2),
       ),
 
-      home: const WelcomeScreen(),
+      home: const MainNavigationScreen(),
     );
   }
 }
