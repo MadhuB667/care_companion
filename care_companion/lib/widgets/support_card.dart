@@ -32,7 +32,7 @@ class SupportCard extends StatelessWidget {
         boxShadow: [
 
           BoxShadow(
-            color: Colors.black.withValues(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
           ),
         ],
