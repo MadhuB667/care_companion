@@ -1,5 +1,13 @@
 import 'package:flutter/material.dart';
+
+import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
+import '../theme/app_text_styles.dart';
+import '../widgets/custom_app_bar.dart';
+import '../widgets/primary_gradient_button.dart';
 import '../widgets/support_card.dart';
+import 'risk_intro_screen.dart';
+import '../widgets/treatment_card.dart';
 
 class BreastCancerScreen extends StatelessWidget {
   const BreastCancerScreen({super.key});
@@ -7,143 +15,164 @@ class BreastCancerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF7F8),
-
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF4B6C2),
-        elevation: 0,
-        centerTitle: true,
-
-        title: const Text(
-          "Breast Cancer Support",
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+      appBar: const CustomAppBar(
+        title: "Resources",
+        showBackButton: true,
       ),
-
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
-
-            /// PAGE TITLE
+            // PAGE TITLE
             const Text(
               "Awareness & Care",
-              style: TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF964261),
-              ),
+              style: AppTextStyles.pageTitle,
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.sm),
 
             const Text(
               "Early detection, prevention, treatment guidance, survivorship resources, and emotional support for breast cancer patients and caregivers.",
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.black54,
-                height: 1.5,
+              style: AppTextStyles.body,
+            ),
+
+            const SizedBox(height: AppSpacing.xl),
+
+            // RISK ASSESSMENT CARD
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF7FA),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(
+                  color: AppColors.primary.withOpacity(0.15),
+                ),
+              ),
+              child: Stack(
+                children: [
+                  Positioned(
+                    right: -10,
+                    bottom: -10,
+                    child: Icon(
+                      Icons.analytics_outlined,
+                      size: 120,
+                      color: AppColors.primary.withOpacity(0.08),
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Text(
+                          "NEW ANALYSIS TOOL",
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: AppSpacing.md),
+
+                      const Text(
+                        "Understand Your Risk,\nSecure Your Future",
+                        style: AppTextStyles.pageTitle,
+                      ),
+
+                      const SizedBox(height: AppSpacing.sm),
+
+                      const Text(
+                        "Our advanced Breast Cancer Risk Analysis tool uses clinical guidelines to help you understand your personal health profile.",
+                        style: AppTextStyles.body,
+                      ),
+
+                      const SizedBox(height: AppSpacing.lg),
+
+                      SizedBox(
+                        width: 220,
+                        child: PrimaryGradientButton(
+                          text: "Take Risk Assessment",
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const RiskIntroScreen(),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: AppSpacing.xl),
 
-            /// CARD 1 - PREVENTION & AWARENESS
-            SupportCard(
-
+            // PREVENTION
+            const SupportCard(
               icon: Icons.shield,
-
-              iconColor: const Color(0xFF964261),
-
+              iconColor: AppColors.primary,
               title: "Prevention & Awareness",
-
               description:
-                "Educational tools for screening schedules, self-exam techniques, and wellness tips.",
+                  "Educational tools for screening schedules, self-exam techniques, and lifestyle wellness tips.",
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.lg),
 
-            /// CARD 2 - DURING TREATMENT
-            SupportCard(
-
-              icon: Icons.local_hospital,
-
-              iconColor: const Color(0xFF964261),
-
-              title: "During Treatment",
-
+            // DURING TREATMENT
+            TreatmentCard(
+             imagePath: 'assets/images/treatment.jpg',
+              category: 'Support',
+              title: 'During Treatment',
               description:
-                  "Guidance for chemotherapy, recovery care, medication reminders, nutrition, and emotional wellness.",
+                  'Guidance for chemotherapy, recovery care, medication reminders, nutrition, and emotional wellness.',
+              onPressed: () {
+                // TODO: Navigate to Care Portal
+              },
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.lg),
 
-            /// CARD 3 - SURVIVORSHIP
-            SupportCard(
-
+            // SURVIVORSHIP
+            const SupportCard(
               icon: Icons.favorite,
-
-              iconColor: const Color(0xFF964261),
-
+              iconColor: AppColors.primary,
               title: "Survivorship",
-
               description:
                   "Support for rebuilding confidence, lifestyle recovery, long-term monitoring, and emotional care.",
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.lg),
 
-            /// CARD 4 - MENTAL WELLNESS
-            SupportCard(
-
+            // MENTAL WELLBEING
+            const SupportCard(
               icon: Icons.psychology,
-
-              iconColor: const Color(0xFF964261),
-
-              title: "Mental Wellness",
-
+              iconColor: AppColors.primary,
+              title: "Mental Wellbeing",
               description:
-                  "Emotional support resources, stress management tools, guided breathing exercises, and mental health guidance throughout recovery.",
+                  "Emotional support resources, stress management tools, guided breathing exercises, and mental wellbeing guidance throughout recovery.",
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: AppSpacing.xl),
 
-            /// BUTTON
-            SizedBox(
-              width: double.infinity,
-
-              child: ElevatedButton(
-                onPressed: () {},
-
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF964261),
-
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 18,
-                  ),
-
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-
-                child: const Text(
-                  "Explore Resources",
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+            PrimaryGradientButton(
+              text: "Explore Resources",
+              onPressed: () {},
             ),
 
-            const SizedBox(height: 40),
+            const SizedBox(height: AppSpacing.xl),
           ],
         ),
       ),

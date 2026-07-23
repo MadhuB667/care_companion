@@ -1,79 +1,92 @@
 import 'package:flutter/material.dart';
 
-class SupportCard extends StatelessWidget {
+import '../theme/app_colors.dart';
+import '../theme/app_constants.dart';
+import '../theme/app_spacing.dart';
+import '../theme/app_text_styles.dart';
 
+class SupportCard extends StatelessWidget {
   final IconData icon;
+  final Color iconColor;
   final String title;
   final String description;
-  final Color iconColor;
+  final VoidCallback? onTap;
 
   const SupportCard({
     super.key,
-
     required this.icon,
+    required this.iconColor,
     required this.title,
     required this.description,
-    required this.iconColor,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-
-    return Container(
-
-      padding: const EdgeInsets.all(20),
-
+    final card = Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-
-        color: Colors.white,
-
-        borderRadius: BorderRadius.circular(24),
-
+        color: AppColors.surface,
+        borderRadius:
+            BorderRadius.circular(AppConstants.cardRadius),
         boxShadow: [
-
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
-
-      child: Column(
-
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-
         children: [
-
-          Icon(
-            icon,
-            color: iconColor,
-            size: 40,
-          ),
-
-          const SizedBox(height: 16),
-
-          Text(
-            title,
-
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: iconColor.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              icon,
+              color: iconColor,
+              size: 28,
             ),
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(width: AppSpacing.md),
 
-          Text(
-            description,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: AppTextStyles.cardTitle,
+                ),
 
-            style: const TextStyle(
-              fontSize: 15,
-              color: Colors.black54,
-              height: 1.5,
+                const SizedBox(height: AppSpacing.xs),
+
+                Text(
+                  description,
+                  style: AppTextStyles.body,
+                ),
+              ],
             ),
           ),
         ],
       ),
+    );
+
+    if (onTap == null) {
+      return card;
+    }
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius:
+          BorderRadius.circular(AppConstants.cardRadius),
+      child: card,
     );
   }
 }

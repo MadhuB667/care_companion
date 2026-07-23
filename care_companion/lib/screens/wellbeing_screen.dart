@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class MentalHealthScreen extends StatelessWidget {
-  const MentalHealthScreen({super.key});
+class MentalWellbeingScreen extends StatelessWidget {
+  const MentalWellbeingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class MentalHealthScreen extends StatelessWidget {
 
         title: const Text(
 
-          "Mental Health Support",
+          "Mental Wellbeing Support",
 
           style: TextStyle(
             color: Colors.black,
@@ -43,7 +43,7 @@ class MentalHealthScreen extends StatelessWidget {
 
             const Text(
 
-              "Mental Wellness & Emotional Care",
+              "Mental Wellbeing & Emotional Care",
 
               style: TextStyle(
                 fontSize: 30,

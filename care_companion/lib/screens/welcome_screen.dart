@@ -1,314 +1,253 @@
 import 'package:flutter/material.dart';
-import 'mental_health_screen.dart';
+
+import '../theme/app_colors.dart';
+import '../theme/app_constants.dart';
+import '../theme/app_spacing.dart';
+import '../theme/app_text_styles.dart';
+import '../widgets/primary_gradient_button.dart';
+
 import 'breast_cancer_screen.dart';
+import 'wellbeing_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-
-      backgroundColor: const Color(0xFFFFF8F8),
+      backgroundColor: AppColors.background,
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFFFFF8F8),
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
 
         title: Row(
           children: [
-
-            Icon(
+            const Icon(
               Icons.favorite,
-              color: Color(0xFF964261),
+              color: AppColors.primary,
             ),
 
-            SizedBox(width: 10),
+            const SizedBox(width: AppSpacing.sm),
 
             Text(
               "CareCompanion",
-              style: TextStyle(
-                color: Color(0xFF964261),
-                fontWeight: FontWeight.bold,
-              ),
+              style: AppTextStyles.sectionTitle,
             ),
           ],
         ),
 
         actions: [
-
           IconButton(
             onPressed: () {},
-            
-            icon: Icon(
+            icon: const Icon(
               Icons.menu,
-              color: Color(0xFF964261),
+              color: AppColors.primary,
             ),
           ),
         ],
       ),
 
       body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
 
-        child: Padding(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: AppSpacing.lg),
 
-          padding: const EdgeInsets.all(20),
+            Center(
+              child: Column(
+                children: [
+                  Text(
+                    "Welcome to CareCompanion",
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.pageTitle,
+                  ),
 
-          child: Column(
+                  const SizedBox(height: AppSpacing.sm),
 
-            crossAxisAlignment: CrossAxisAlignment.start,
-
-            children: [
-
-              SizedBox(height: 20),
-
-              Center(
-                child: Column(
-
-                  children: [
-
-                    Text(
-                      "Welcome to CareCompanion",
-                      textAlign: TextAlign.center,
-
-                      style: TextStyle(
-                        fontSize: 30,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF21191C),
-                      ),
+                  Text(
+                    "Support for Breast Health & Mental Wellbeing",
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
                     ),
+                  ),
+                ],
+              ),
+            ),
 
-                    SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.xl),
 
-                    Text(
-                      "Support for Breast Health & Mental Wellbeing",
-                      textAlign: TextAlign.center,
+            // ----------------------------
+            // Breast Cancer Card
+            // ----------------------------
 
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Color(0xFF534247),
-                      ),
-                    ),
-                  ],
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+
+                borderRadius: BorderRadius.circular(
+                  AppConstants.cardRadius,
                 ),
+
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 10,
+                    offset: Offset(0, 5),
+                  ),
+                ],
               ),
 
-              SizedBox(height: 40),
-
-              // Breast Cancer Card
-
-              Container(
-
-                padding: EdgeInsets.all(20),
-
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(25),
-
-                  boxShadow: [
-
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 10,
-                      offset: Offset(0, 5),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(
+                      AppConstants.cardRadius - 5,
                     ),
-                  ],
-                ),
 
-                child: Column(
+                    child: Image.network(
+                      "https://images.unsplash.com/photo-1515377905703-c4788e51af15",
+                      height: 220,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
 
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  const SizedBox(height: AppSpacing.lg),
 
-                  children: [
-
-                    ClipRRect(
-
-                      borderRadius: BorderRadius.circular(20),
-
-                      child: Image.network(
-                        "https://images.unsplash.com/photo-1515377905703-c4788e51af15",
-                        height: 220,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.favorite,
+                        color: AppColors.primary,
+                        size: 34,
                       ),
-                    ),
 
-                    SizedBox(height: 20),
+                      const SizedBox(width: AppSpacing.md),
 
-                    Row(
-
-                      children: [
-
-                        Icon(
-                          Icons.favorite,
-                          color: Color(0xFF964261),
-                          size: 35,
-                        ),
-
-                        SizedBox(width: 10),
-
-                        Text(
+                      Expanded(
+                        child: Text(
                           "Breast Cancer Support",
-
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF964261),
+                          style: AppTextStyles.cardTitle.copyWith(
+                            color: AppColors.primary,
                           ),
                         ),
-                      ],
-                    ),
-
-                    SizedBox(height: 15),
-
-                    Text(
-                      "Access expert health information, screening trackers, and specialized care paths for your wellness.",
-
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xFF534247),
                       ),
+                    ],
+                  ),
+
+                  const SizedBox(height: AppSpacing.md),
+
+                  Text(
+                    "Access expert health information, screening trackers, and specialized care paths for your wellness.",
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
                     ),
+                  ),
 
-                    SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.lg),
 
-                    ElevatedButton(
-
-                      onPressed: () {
-
-                        Navigator.push(
-
-                          context,
-
-                          MaterialPageRoute(
-                            builder: (context) => const BreastCancerScreen(),
-                          ),
-                        );
-                      },
-
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFF964261),
-                        minimumSize: Size(double.infinity, 60),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
+                  PrimaryGradientButton(
+                    text: "Get Started",
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              const BreastCancerScreen(),
                         ),
-                      ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
 
-                      child: Text(
-                        "Get Started",
-                        style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
+            const SizedBox(height: AppSpacing.xl),
+
+            // ----------------------------
+            // Mental Wellbeing Card
+            // ----------------------------
+
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+
+                borderRadius: BorderRadius.circular(
+                  AppConstants.cardRadius,
                 ),
+
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 10,
+                    offset: Offset(0, 5),
+                  ),
+                ],
               ),
 
-              SizedBox(height: 30),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.psychology,
+                        color: AppColors.secondary,
+                        size: 34,
+                      ),
 
-              // Mental Health Card
+                      const SizedBox(width: AppSpacing.md),
 
-              Container(
-
-                padding: EdgeInsets.all(20),
-
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(25),
-
-                  boxShadow: [
-
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 10,
-                      offset: Offset(0, 5),
-                    ),
-                  ],
-                ),
-
-                child: Column(
-
-                  crossAxisAlignment: CrossAxisAlignment.start,
-
-                  children: [
-
-                    Row(
-
-                      children: [
-
-                        Icon(
-                          Icons.psychology,
-                          color: Color(0xFF006A63),
-                          size: 35,
-                        ),
-
-                        SizedBox(width: 10),
-
-                        Text(
+                      Expanded(
+                        child: Text(
                           "Mental Health Support",
-
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF006A63),
+                          style: AppTextStyles.cardTitle.copyWith(
+                            color: AppColors.secondary,
                           ),
                         ),
-                      ],
-                    ),
-
-                    SizedBox(height: 15),
-
-                    Text(
-                      "Find emotional guidance, stress management tools, and support resources for your journey.",
-
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xFF534247),
                       ),
+                    ],
+                  ),
+
+                  const SizedBox(height: AppSpacing.md),
+
+                  Text(
+                    "Find emotional guidance, stress management tools, and support resources for your journey.",
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
                     ),
+                  ),
 
-                    SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.lg),
 
-                    ElevatedButton(
-
-                      onPressed: () {
-
-                        Navigator.push(
-
-                          context,
-
-                          MaterialPageRoute(
-                            builder: (context) => const MentalHealthScreen(),
-                          ),
-                        );
-                      },
-
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFF006A63),
-                        minimumSize: Size(double.infinity, 60),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
+                  PrimaryGradientButton(
+                    text: "Explore Resources",
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              const MentalWellbeingScreen(),
                         ),
-                      ),
-
-                      child: Text(
-                        "Explore Resources",
-                        style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                      );
+                    },
+                  ),
+                ],
               ),
+            ),
 
-              SizedBox(height: 40),
-            ],
-          ),
+            const SizedBox(height: AppSpacing.xxl),
+          ],
         ),
       ),
     );

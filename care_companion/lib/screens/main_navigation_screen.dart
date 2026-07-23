@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'welcome_screen.dart';
+import '../widgets/bottom_navigation.dart';
 import 'breast_cancer_screen.dart';
-import 'mental_health_screen.dart';
+//import 'hotline_screen.dart';
+import 'welcome_screen.dart';
+import 'wellbeing_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -15,74 +17,30 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState
     extends State<MainNavigationScreen> {
 
-  int currentIndex = 0;
+  int _currentIndex = 0;
 
-  final List<Widget> screens = [
-
+  late final List<Widget> _screens = [
     const WelcomeScreen(),
     const BreastCancerScreen(),
-    const MentalHealthScreen(),
-
-    const Center(
-      child: Text(
-        "Emergency Hotline Screen",
-        style: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    ),
+    const MentalWellbeingScreen(),
+    //const HotlineScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _screens,
+      ),
 
-      body: screens[currentIndex],
-
-      bottomNavigationBar: BottomNavigationBar(
-
-        currentIndex: currentIndex,
-
-        selectedItemColor: const Color(0xFF964261),
-
-        unselectedItemColor: Colors.grey,
-
-        backgroundColor: Colors.white,
-
-        type: BottomNavigationBarType.fixed,
-
+      bottomNavigationBar: CareCompanionBottomNavigation(
+        currentIndex: _currentIndex,
         onTap: (index) {
-
           setState(() {
-
-            currentIndex = index;
+            _currentIndex = index;
           });
         },
-
-        items: const [
-
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "Home",
-          ),
-
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book),
-            label: "Resources",
-          ),
-
-          BottomNavigationBarItem(
-            icon: Icon(Icons.psychology),
-            label: "Mental Health",
-          ),
-
-          BottomNavigationBarItem(
-            icon: Icon(Icons.call),
-            label: "Hotline",
-          ),
-        ],
       ),
     );
   }

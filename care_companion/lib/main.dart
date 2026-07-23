@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'screens/login_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const CareCompanionApp());
@@ -10,16 +12,10 @@ class CareCompanionApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return MaterialApp(
-
       debugShowCheckedModeBanner: false,
-
-      title: 'Care Companion',
-
-      theme: ThemeData(
-        primaryColor: const Color(0xFFF4B6C2),
-      ),
+      title: 'CareCompanion',
+      theme: AppTheme.lightTheme,
 
       home: const LoginScreen(),
     );
