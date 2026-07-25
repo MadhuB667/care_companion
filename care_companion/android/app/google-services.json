@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "930439103302",
+    "project_id": "carecompanion-2c810",
+    "storage_bucket": "carecompanion-2c810.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:930439103302:android:e1d44ab7f24fd78a385b47",
+        "android_client_info": {
+          "package_name": "com.example.care_companion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA72w0xcZb2Qc_9ju5ejBaKTjHyE8LMqvM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
