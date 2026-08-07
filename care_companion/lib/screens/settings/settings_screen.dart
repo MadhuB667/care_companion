@@ -1,0 +1,190 @@
+import 'package:flutter/material.dart';
+
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/settings/section_header.dart';
+import '../../widgets/settings/settings_group.dart';
+import '../../widgets/settings/settings_tile.dart';
+
+import 'contact_us_screen.dart';
+import 'edit_profile_screen.dart';
+import 'help_center_screen.dart';
+import 'language_screen.dart';
+import 'notification_screen.dart';
+import 'privacy_policy_screen.dart';
+import 'terms_screen.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  void _navigate(BuildContext context, Widget screen) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => screen,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+
+      appBar: const CustomAppBar(
+        title: "Settings",
+        showBackButton: true,
+      ),
+
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+
+            /// Account Settings
+            const SectionHeader(
+              title: "Account Settings",
+            ),
+
+            SettingsGroup(
+              children: [
+
+                SettingsTile(
+                  icon: Icons.person_outline_rounded,
+                  title: "Edit Profile",
+                  onTap: () => _navigate(
+                    context,
+                    const EditProfileScreen(),
+                  ),
+                ),
+
+                SettingsTile(
+                  icon: Icons.language_rounded,
+                  title: "Language",
+                  trailingText: "English (US)",
+                  showDivider: false,
+                  onTap: () => _navigate(
+                    context,
+                    const LanguageScreen(),
+                  ),
+                ),
+              ],
+            ),
+
+            /// App Preferences
+            const SectionHeader(
+              title: "App Preferences",
+            ),
+
+            SettingsGroup(
+              children: [
+
+                SettingsTile(
+                  icon: Icons.notifications_none_rounded,
+                  title: "Notification Preferences",
+                  showDivider: false,
+                  onTap: () => _navigate(
+                    context,
+                    const NotificationScreen(),
+                  ),
+                ),
+              ],
+            ),
+
+            /// Privacy
+            const SectionHeader(
+              title: "Privacy & Security",
+            ),
+
+            SettingsGroup(
+              children: [
+
+                SettingsTile(
+                  icon: Icons.privacy_tip_outlined,
+                  title: "Privacy Policy",
+                  trailingIcon: Icons.open_in_new_rounded,
+                  onTap: () => _navigate(
+                    context,
+                    const PrivacyPolicyScreen(),
+                  ),
+                ),
+
+                SettingsTile(
+                  icon: Icons.description_outlined,
+                  title: "Terms of Service",
+                  trailingIcon: Icons.open_in_new_rounded,
+                  showDivider: false,
+                  onTap: () => _navigate(
+                    context,
+                    const TermsScreen(),
+                  ),
+                ),
+              ],
+            ),
+
+            /// Support
+            const SectionHeader(
+              title: "Support",
+            ),
+
+            SettingsGroup(
+              children: [
+
+                SettingsTile(
+                  icon: Icons.help_outline_rounded,
+                  title: "Help Center",
+                  onTap: () => _navigate(
+                    context,
+                    const HelpCenterScreen(),
+                  ),
+                ),
+
+                SettingsTile(
+                  icon: Icons.call_outlined,
+                  title: "Contact Us",
+                  showDivider: false,
+                  onTap: () => _navigate(
+                    context,
+                    const ContactUsScreen(),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: AppSpacing.xxl),
+
+            PrimaryGradientButton(
+              text: "Logout",
+              icon: Icons.logout_rounded,
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      "Logout functionality will be added with Firebase.",
+                    ),
+                  ),
+                );
+              },
+            ),
+
+            const SizedBox(height: AppSpacing.lg),
+
+            const Center(
+              child: Text(
+                "Version 1.0.0",
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: AppSpacing.xxl),
+          ],
+        ),
+      ),
+    );
+  }
+}
