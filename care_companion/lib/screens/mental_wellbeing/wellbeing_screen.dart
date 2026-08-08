@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../settings/settings_screen.dart';
 import 'anxiety_relief_screen.dart';
+import 'stress_guide_screen.dart';
+import 'breathing_screen.dart';
+import 'evening_anxiety_screen.dart';
+import 'therapist_screen.dart';
 
 class MentalWellbeingScreen extends StatefulWidget {
   const MentalWellbeingScreen({super.key});
@@ -134,7 +138,7 @@ class _MentalWellbeingScreenState
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.025),
+                    color: Colors.black.withValues(alpha: 0.025),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -192,7 +196,7 @@ class _MentalWellbeingScreenState
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black
-                                        .withOpacity(0.025),
+                                        .withValues(alpha: 0.025),
                                     blurRadius: 5,
                                   ),
                                 ],
@@ -242,7 +246,7 @@ class _MentalWellbeingScreenState
                 boxShadow: [
                   BoxShadow(
                     color: const Color(0xFF00877D)
-                        .withOpacity(0.20),
+                        .withValues(alpha: 0.20),
                     blurRadius: 10,
                     offset: const Offset(0, 5),
                   ),
@@ -256,7 +260,7 @@ class _MentalWellbeingScreenState
                     child: Icon(
                       Icons.waves_rounded,
                       size: 75,
-                      color: Colors.white.withOpacity(0.15),
+                      color: Colors.white.withValues(alpha: 0.15),
                     ),
                   ),
 
@@ -290,7 +294,13 @@ class _MentalWellbeingScreenState
                         height: 27,
                         child: ElevatedButton(
                           onPressed: () {
-                            // Breathing exercise will be connected later.
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    const BreathingScreen(),
+                              ),
+                            );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.white,
@@ -368,7 +378,15 @@ class _MentalWellbeingScreenState
                     iconColor: const Color(0xFF56DAD1),
                     title: "Stress Guide",
                     subtitle: "3 Exercises",
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              const StressGuideScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ],
@@ -411,121 +429,142 @@ class _MentalWellbeingScreenState
             const SizedBox(height: 4),
 
             // Therapist card
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.025),
-                    blurRadius: 8,
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const TherapistScreen(),
                   ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  const CircleAvatar(
-                    radius: 24,
-                    backgroundColor: Color(0xFFE9F0EE),
-                    child: Icon(
-                      Icons.person,
-                      color: Color(0xFF00877D),
+                );
+              },
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.025),
+                      blurRadius: 8,
                     ),
-                  ),
-
-                  const SizedBox(width: 10),
-
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Find a Therapist",
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-
-                        SizedBox(height: 2),
-
-                        Text(
-                          "Connect with licensed\nexperts online.",
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: Color(0xFF9A7A83),
-                            height: 1.2,
-                          ),
-                        ),
-                      ],
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    const CircleAvatar(
+                      radius: 24,
+                      backgroundColor: Color(0xFFE9F0EE),
+                      child: Icon(
+                        Icons.person,
+                        color: Color(0xFF00877D),
+                      ),
                     ),
-                  ),
 
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    size: 20,
-                    color: Color(0xFF8A6670),
-                  ),
-                ],
+                    const SizedBox(width: 10),
+
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Find a Therapist",
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+
+                          SizedBox(height: 2),
+
+                          Text(
+                            "Connect with licensed\nexperts online.",
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Color(0xFF9A7A83),
+                              height: 1.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 20,
+                      color: Color(0xFF8A6670),
+                    ),
+                  ],
+                ),
               ),
             ),
 
             const SizedBox(height: 10),
 
             // Article
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFEEF3),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF8BE19C),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Text(
-                      "ARTICLE",
-                      style: TextStyle(
-                        fontSize: 7,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF277438),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const EveningAnxietyScreen(),
+                  ),
+                );
+              },
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFEEF3),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // ARTICLE LABEL
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF8BE19C),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Text(
+                        "ARTICLE",
+                        style: TextStyle(
+                          fontSize: 8,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF277438),
+                        ),
                       ),
                     ),
-                  ),
 
-                  const SizedBox(height: 8),
+                    const SizedBox(height: 8),
 
-                  const Text(
-                    "Managing Evening Anxiety",
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                    // TITLE
+                    const Text(
+                      "Managing Evening Anxiety",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
 
-                  const SizedBox(height: 4),
+                    const SizedBox(height: 4),
 
-                  const Text(
-                    "Simple routines for a better night's rest.",
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Color(0xFF9A7A83),
+                    // DESCRIPTION
+                    const Text(
+                      "Simple routines for a better night's rest.",
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Color(0xFF9A7A83),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
@@ -671,7 +710,7 @@ class _SupportTopicCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.025),
+              color: Colors.black.withValues(alpha: 0.025),
               blurRadius: 8,
             ),
           ],
@@ -683,7 +722,7 @@ class _SupportTopicCard extends StatelessWidget {
               width: 31,
               height: 31,
               decoration: BoxDecoration(
-                color: iconColor.withOpacity(0.18),
+                color: iconColor.withValues(alpha: 0.18),
                 shape: BoxShape.circle,
               ),
               child: Icon(

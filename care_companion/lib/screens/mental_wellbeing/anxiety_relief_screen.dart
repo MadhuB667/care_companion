@@ -126,9 +126,9 @@ class AnxietyReliefScreen extends StatelessWidget {
                         gradient: LinearGradient(
                           colors: [
                             const Color(0xFFFFB0C4)
-                                .withOpacity(0.65),
+                                .withValues(alpha: 0.65),
                             const Color(0xFF7BD8D0)
-                                .withOpacity(0.65),
+                                .withValues(alpha: 0.65),
                           ],
                         ),
                       ),

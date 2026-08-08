@@ -166,7 +166,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   value: _progress,
                   minHeight: 8,
                   backgroundColor:
-                      AppColors.primary.withOpacity(0.12),
+                      AppColors.primary.withValues(alpha: 0.12),
                   valueColor: const AlwaysStoppedAnimation<Color>(
                     AppColors.primary,
                   ),
@@ -345,7 +345,7 @@ class _AnswerOption extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: isSelected
-                  ? AppColors.primary.withOpacity(0.08)
+                  ? AppColors.primary.withValues(alpha: 0.08)
                   : AppColors.surface,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
@@ -356,7 +356,7 @@ class _AnswerOption extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.03),
+                  color: Colors.black.withValues(alpha: 0.03),
                   blurRadius: 8,
                   offset: const Offset(0, 3),
                 ),
