@@ -1,8 +1,24 @@
 import 'package:flutter/material.dart';
+
+import '../services/auth_service.dart';
 import 'otp_screen.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _phoneController = TextEditingController();
+  final AuthService _authService = AuthService();
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +155,7 @@ class LoginScreen extends StatelessWidget {
 
                       const Text(
 
-                        "+1",
+                        "+91",
 
                         style: TextStyle(
                           fontSize: 18,
@@ -164,19 +180,15 @@ class LoginScreen extends StatelessWidget {
 
                       const SizedBox(width: 12),
 
-                      const Expanded(
-
-                        child: TextField(
-
-                          keyboardType: TextInputType.phone,
-
-                          decoration: InputDecoration(
-
-                            hintText: "000 000 0000",
-
-                            border: InputBorder.none,
-                          ),
+                     Expanded(
+                       child: TextField(
+                         controller: _phoneController,
+                         keyboardType: TextInputType.phone,
+                         decoration: const InputDecoration(
+                           hintText: "000 000 0000",
+                           border: InputBorder.none,
                         ),
+                       ),
                       ),
                     ],
                   ),
@@ -192,17 +204,34 @@ class LoginScreen extends StatelessWidget {
 
                   child: ElevatedButton(
 
-                    onPressed: () {
+                    onPressed: () async {
 
-                      Navigator.push(
+                      String phoneNumber = "+91${_phoneController.text.trim()}";
 
-                        context,
+                      await _authService.sendOtp(
+                       phoneNumber: phoneNumber,
 
-                        MaterialPageRoute(
-                          builder: (context) => const OtpScreen(),
-                        ),
-                      );
-                    },
+                       codeSent: (verificationId) {
+                         Navigator.push(
+                           context,
+                           MaterialPageRoute(
+                             builder: (_) => OtpScreen(
+                               verificationId: verificationId,
+                             ),
+                           ),
+                          );
+                        },
+
+                        verificationFailed: (e) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(e.message ?? "Verification failed"),
+                             ),
+                           );
+                         },
+                         );
+                         
+                         },
 
                     style: ElevatedButton.styleFrom(
 
