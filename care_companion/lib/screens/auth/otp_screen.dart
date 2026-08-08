@@ -1,11 +1,32 @@
 import 'package:flutter/material.dart';
+
+import '../services/auth_service.dart';
 import 'profile_setup_screen.dart';
 
-class OtpScreen extends StatelessWidget {
-  const OtpScreen({super.key});
+class OtpScreen extends StatefulWidget {
+  final String verificationId;
+
+  const OtpScreen({
+    super.key,
+    required this.verificationId,
+  });
 
   @override
-  Widget build(BuildContext context) {
+  State<OtpScreen> createState() => _OtpScreenState();
+}
+
+class _OtpScreenState extends State<OtpScreen> {
+  final AuthService _authService = AuthService();
+  final TextEditingController _otpController = TextEditingController();
+
+  @override
+  void dispose() {
+    _otpController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context){
 
     return Scaffold(
 
@@ -88,58 +109,37 @@ class OtpScreen extends StatelessWidget {
 
               /// OTP BOXES
 
-              Row(
-
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-
-                children: List.generate(
-
-                  4,
-
-                  (index) => Container(
-
-                    width: 65,
-                    height: 70,
-
-                    decoration: BoxDecoration(
-
-                      color: const Color(0xFFFFF6F8),
-
+              TextField(
+                controller: _otpController,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+                textAlign: TextAlign.center,
+                decoration: InputDecoration(
+                  hintText: "Enter 6-digit OTP",
+                  counterText: "",
+                  filled: true,
+                  fillColor: const Color(0xFFFFF6F8),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: const BorderSide(
+                      color: Color(0xFFEADADF),
+                     ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20),
-
-                      border: Border.all(
-                        color: const Color(0xFFEADADF),
+                      borderSide: const BorderSide(
+                        color: Color(0xFFEADADF),
+                       ),
                       ),
-                    ),
+                     ),
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 8,
+                     ),
+                   ),
 
-                    child: const Center(
-
-                      child: TextField(
-
-                        textAlign: TextAlign.center,
-
-                        keyboardType: TextInputType.number,
-
-                        maxLength: 1,
-
-                        decoration: InputDecoration(
-
-                          counterText: "",
-
-                          border: InputBorder.none,
-                        ),
-
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 50),
+                   const SizedBox(height: 50),
 
               /// VERIFY BUTTON
 
@@ -149,18 +149,27 @@ class OtpScreen extends StatelessWidget {
 
                 child: ElevatedButton(
 
-                  onPressed: () {
-
-                    Navigator.push(
-
-                      context,
-
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            const ProfileSetupScreen(),
-                      ),
+                  onPressed: () async {
+                   try {
+                     await _authService.verifyOtp(
+                      verificationId: widget.verificationId,
+                      smsCode: _otpController.text.trim(),
                     );
-                  },
+
+                      Navigator.pushReplacement(
+                         context,
+                         MaterialPageRoute(
+                           builder: (_) => const ProfileSetupScreen(),
+                         ),
+                        );
+                      } catch (e) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Invalid OTP"),
+                           ),
+                         );
+                        }
+                      },
 
                   style: ElevatedButton.styleFrom(
 
