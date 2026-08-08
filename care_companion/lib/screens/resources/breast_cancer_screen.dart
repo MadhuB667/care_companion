@@ -83,7 +83,7 @@ class BreastCancerScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Text(
-                          "NEW ANALYSIS TOOL",
+                          "PERSONALIZED RISK ANALYSIS",
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -177,12 +177,6 @@ class BreastCancerScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            PrimaryGradientButton(
-              text: "Explore Resources",
-              onPressed: () {},
-            ),
-
-            const SizedBox(height: AppSpacing.xl),
           ],
         ),
       ),
