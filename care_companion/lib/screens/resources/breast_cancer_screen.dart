@@ -7,6 +7,7 @@ import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
 import '../../widgets/cards/support_card.dart';
 import 'risk_intro_screen.dart';
+import 'prevention_awareness_screen.dart';
 import '../../widgets/cards/treatment_card.dart';
 import '../settings/settings_screen.dart';
 
@@ -130,13 +131,23 @@ class BreastCancerScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            // PREVENTION
-            const SupportCard(
-              icon: Icons.shield,
-              iconColor: AppColors.primary,
-              title: "Prevention & Awareness",
-              description:
-                  "Educational tools for screening schedules, self-exam techniques, and lifestyle wellness tips.",
+            // PREVENTION & AWARENESS CARD
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const PreventionAwarenessScreen(),
+                  ),
+                );
+              },
+              child: const SupportCard(
+                icon: Icons.shield,
+                iconColor: AppColors.primary,
+                title: "Prevention & Awareness",
+                description:
+                    "Educational tools for screening schedules, self-exam techniques, and lifestyle wellness tips.",
+              ),
             ),
 
             const SizedBox(height: AppSpacing.lg),
@@ -149,7 +160,6 @@ class BreastCancerScreen extends StatelessWidget {
               description:
                   'Guidance for chemotherapy, recovery care, medication reminders, nutrition, and emotional wellness.',
               onPressed: () {
-                // TODO: Navigate to Care Portal
               },
             ),
 
