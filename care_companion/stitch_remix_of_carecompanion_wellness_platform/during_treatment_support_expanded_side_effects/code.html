@@ -1,0 +1,407 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CareCompanion - Treatment Support</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#fff0f2",
+                        "surface-bright": "#fff8f8",
+                        "primary": "#964261",
+                        "on-primary-container": "#722544",
+                        "on-background": "#21191c",
+                        "tertiary-fixed-dim": "#8fd790",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#77be79",
+                        "on-surface-variant": "#534247",
+                        "secondary-fixed-dim": "#71d7cd",
+                        "on-tertiary-fixed": "#002106",
+                        "inverse-primary": "#ffb0c9",
+                        "on-primary-fixed-variant": "#792b4a",
+                        "outline": "#867277",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary": "#ffffff",
+                        "background": "#ffffff",
+                        "primary-fixed-dim": "#ffb0c9",
+                        "inverse-on-surface": "#fdedf0",
+                        "surface-container-high": "#f4e4e7",
+                        "tertiary": "#266b31",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#faeaed",
+                        "surface-dim": "#e6d6d9",
+                        "on-tertiary-container": "#004d17",
+                        "inverse-surface": "#372e30",
+                        "on-tertiary-fixed-variant": "#04531b",
+                        "primary-fixed": "#ffd9e2",
+                        "surface-tint": "#964261",
+                        "surface-container-highest": "#eedfe1",
+                        "on-secondary-container": "#006f67",
+                        "outline-variant": "#d8c1c6",
+                        "on-primary-fixed": "#3e001e",
+                        "secondary-container": "#8bf1e6",
+                        "secondary": "#006a63",
+                        "on-surface": "#21191c",
+                        "surface-variant": "#eedfe1",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#aaf4aa",
+                        "surface": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "primary-container": "#f48fb1",
+                        "secondary-fixed": "#8ef4e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "section-gap": "40px",
+                        "element-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "h1": ["Plus Jakarta Sans"],
+                        "body-md": ["Manrope"],
+                        "h2": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .neumorphic-flat {
+            background: #ffffff;
+            box-shadow: 5px 5px 20px 0px rgba(150, 66, 97, 0.05), -5px -5px 20px 0px rgba(0, 0, 0, 0.02);
+        }
+        .neumorphic-inset {
+            background: #ffffff;
+            box-shadow: inset 4px 4px 10px rgba(150, 66, 97, 0.05), inset -4px -4px 10px rgba(0, 0, 0, 0.02);
+        }
+        .gradient-pill {
+            background: linear-gradient(135deg, #964261 0%, #006a63 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-background fixed top-0 w-full z-50 shadow-sm">
+<div class="flex items-center justify-between px-container-padding py-base w-full">
+<button class="active:scale-95 transition-transform hover:opacity-80 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform hover:opacity-80 text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-32 px-container-padding space-y-section-gap">
+<!-- Message of the Day (Supportive Note) -->
+<section class="neumorphic-flat p-6 rounded-lg border-l-4 border-primary">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary text-3xl">favorite</span>
+<div>
+<h2 class="font-h2 text-h2 text-primary mb-1">Gentle Reminder</h2>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"Strength doesn't always roar. Sometimes it's the quiet voice at the end of the day saying, 'I will try again tomorrow.' You are doing enough."</p>
+</div>
+</div>
+</section>
+<!-- Emotional Wellbeing Tracker -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h2 class="font-h2 text-h2 text-on-surface">Daily Wellbeing</h2>
+<span class="font-label-caps text-label-caps text-primary uppercase">Weekly Trend</span>
+</div>
+<div class="neumorphic-flat p-6 rounded-lg">
+<div class="h-48 w-full flex items-end justify-between gap-2 px-2">
+<div class="w-full bg-surface-container-high rounded-t-full h-[60%] relative group"></div>
+<div class="w-full bg-surface-container-high rounded-t-full h-[45%]"></div>
+<div class="w-full bg-primary-container rounded-t-full h-[85%]"></div>
+<div class="w-full bg-surface-container-high rounded-t-full h-[55%]"></div>
+<div class="w-full bg-surface-container-high rounded-t-full h-[70%]"></div>
+<div class="w-full bg-primary rounded-t-full h-[95%]"></div>
+<div class="w-full bg-surface-container-high rounded-t-full h-[40%]"></div>
+</div>
+<div class="flex justify-between mt-4 text-on-surface-variant font-label-caps">
+<span class="">M</span><span class="">T</span><span class="">W</span><span class="">T</span><span class="">F</span><span class="">S</span><span class="">S</span>
+</div>
+<button class="w-full mt-6 py-3 neumorphic-inset rounded-full font-label-caps text-primary hover:opacity-80 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_reaction</span>
+                    LOG TODAY'S MOOD
+                </button>
+</div>
+</section>
+<!-- Medication Reminder UI -->
+<section>
+<h2 class="font-h2 text-h2 text-on-surface mb-4">Medication Schedule</h2>
+<div class="space-y-element-gap">
+<div class="neumorphic-flat p-4 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div>
+<p class="font-h2 text-[18px] text-on-surface">Amlodipine</p>
+<p class="font-body-md text-on-surface-variant text-[14px]">5mg • Morning • With food</p>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full neumorphic-inset bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+</div>
+<div class="neumorphic-flat p-4 rounded-lg flex items-center justify-between opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div>
+<p class="font-h2 text-[18px] text-on-surface">Vitamin D3</p>
+<p class="font-body-md text-on-surface-variant text-[14px]">2000 IU • Evening</p>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full neumorphic-inset flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] opacity-20">schedule</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Nutrition & Diet -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-h2 text-h2 text-on-surface">Nutrition &amp; Diet</h2>
+<button class="text-primary font-label-caps text-label-caps">VIEW ALL</button>
+</div>
+<div class="grid grid-cols-2 gap-element-gap mb-4">
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-2 hover:scale-[1.02] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+<div>
+<p class="font-h2 text-[16px] leading-tight">Anti-Inflammatory Foods</p>
+<p class="text-[12px] text-on-surface-variant">Support your recovery</p>
+</div>
+</div>
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-2 hover:scale-[1.02] transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-secondary">water_drop</span>
+<div>
+<p class="font-h2 text-[16px] leading-tight">Hydration Tracker</p>
+<p class="text-[12px] text-on-surface-variant">8 glasses daily goal</p>
+</div>
+</div>
+</div>
+<div class="neumorphic-flat rounded-lg overflow-hidden flex flex-col hover:scale-[1.01] transition-transform cursor-pointer">
+
+<div class="p-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-h2 text-[18px] text-on-surface">Daily Recipe: Protein-Rich Smoothie</p>
+<p class="font-body-md text-on-surface-variant text-[14px]">Gentle on the stomach</p>
+</div>
+<span class="material-symbols-outlined text-primary">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Daily Do's & Don'ts -->
+<section>
+<h2 class="font-h2 text-h2 text-on-surface mb-4">Daily Do's &amp; Don'ts</h2>
+<div class="grid grid-cols-2 gap-element-gap">
+<div class="space-y-element-gap">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<span class="font-label-caps text-tertiary">THE DO'S</span>
+</div>
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-1">
+<p class="font-h2 text-[16px] text-on-surface">Stay Hydrated</p>
+<p class="text-[12px] text-on-surface-variant">Gentle reminders throughout the day</p>
+</div>
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-1">
+<p class="font-h2 text-[16px] text-on-surface">Rest Often</p>
+<p class="text-[12px] text-on-surface-variant">Listen to your body's needs</p>
+</div>
+</div>
+<div class="space-y-element-gap">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">cancel</span>
+<span class="font-label-caps text-primary">THE DON'TS</span>
+</div>
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-1">
+<p class="font-h2 text-[16px] text-on-surface">Avoid Processed Sugars</p>
+<p class="text-[12px] text-on-surface-variant">Keep inflammation low</p>
+</div>
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-1">
+<p class="font-h2 text-[16px] text-on-surface">No Heavy Lifting</p>
+<p class="text-[12px] text-on-surface-variant">Protect your surgical site</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Side Effects Section (Expanded) -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-h2 text-h2 text-on-surface">Side Effects</h2>
+<button class="text-primary font-label-caps text-label-caps">VIEW ALL</button>
+</div>
+<!-- Search Bar -->
+<div class="neumorphic-inset p-3 rounded-full mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline ml-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-on-surface-variant placeholder:text-outline" placeholder="Search symptoms..." type="text">
+</div>
+<!-- Expanded Cards Grid -->
+<div class="space-y-4">
+<div class="grid grid-cols-2 gap-element-gap">
+<!-- Fatigue -->
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-3 hover:scale-[1.02] transition-transform cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">heart_broken</span>
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+</div>
+<div>
+<p class="font-h2 text-[16px]">Fatigue</p>
+<ul class="text-[11px] text-on-surface-variant mt-2 space-y-1">
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Regular short rests</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Light walking</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Consistent sleep</li>
+</ul>
+</div>
+</div>
+<!-- Nausea -->
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-3 hover:scale-[1.02] transition-transform cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary">waves</span>
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+</div>
+<div>
+<p class="font-h2 text-[16px]">Nausea</p>
+<ul class="text-[11px] text-on-surface-variant mt-2 space-y-1">
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-secondary"></span> Ginger tea</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-secondary"></span> Small frequent meals</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-secondary"></span> Dry crackers</li>
+</ul>
+</div>
+</div>
+<!-- Hair Loss -->
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-3 hover:scale-[1.02] transition-transform cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">content_cut</span>
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+</div>
+<div>
+<p class="font-h2 text-[16px]">Hair Loss</p>
+<ul class="text-[11px] text-on-surface-variant mt-2 space-y-1">
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Use soft brushes</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Silk pillowcases</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Scalp hydration</li>
+</ul>
+</div>
+</div>
+<!-- Mouth Sores -->
+<div class="neumorphic-flat p-4 rounded-lg flex flex-col gap-3 hover:scale-[1.02] transition-transform cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary">sentiment_dissatisfied</span>
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+</div>
+<div>
+<p class="font-h2 text-[16px]">Mouth Sores</p>
+<ul class="text-[11px] text-on-surface-variant mt-2 space-y-1">
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-secondary"></span> Salt-water rinses</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-secondary"></span> Avoid spicy foods</li>
+<li class="flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-secondary"></span> Soft foods</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Skin Changes (Full Width for balance) -->
+<div class="neumorphic-flat p-4 rounded-lg flex items-center gap-4 hover:scale-[1.01] transition-transform cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-low rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">dry_cleaning</span>
+</div>
+<div class="flex-1">
+<p class="font-h2 text-[16px]">Skin Changes</p>
+<div class="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Fragrance-free moisturizer</span>
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Sun protection</span>
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1"><span class="w-1 h-1 rounded-full bg-primary"></span> Loose cotton clothes</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Caregiver Support Section -->
+<section>
+<div class="bg-surface-container rounded-lg p-6 relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="font-h2 text-h2 text-primary mb-2">Caregiver's Corner</h2>
+<p class="font-body-md text-on-surface-variant mb-4">Resources and tools for those walking this journey beside you.</p>
+<div class="flex flex-col gap-base"><button class="gradient-pill text-white py-3 px-6 rounded-full font-label-caps flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform"><span class="material-symbols-outlined text-[20px]">groups</span>Join Community</button></div>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]">volunteer_activism</span>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="flex flex-col items-center px-container-padding gap-element-gap w-full mb-12 bg-transparent">
+<p class="font-body-md text-body-md text-center italic text-on-surface-variant">
+                This platform does not provide medical diagnosis.
+            </p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary underline font-body-md text-[14px]" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary underline font-body-md text-[14px]" href="#">Terms of Service</a>
+<a class="text-primary font-bold hover:text-primary underline font-body-md text-[14px]" href="#">Emergency Help</a>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-container-padding py-base pb-safe bg-white border-t border-surface-container shadow-[0px_-4px_20px_0px_rgba(0,0,0,0.03)] rounded-t-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-2 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-caps text-[10px]">Resources</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-[10px]">Mental Health</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined">headset</span>
+<span class="font-label-caps text-[10px]">Hotline</span>
+</div>
+</nav>
+
+
+
+
+
+
+</body></html>

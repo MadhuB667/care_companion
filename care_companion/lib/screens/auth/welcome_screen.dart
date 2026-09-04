@@ -6,13 +6,15 @@ import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
-
-import '../mental_wellbeing/wellbeing_screen.dart';
-import '../resources/breast_cancer_screen.dart';
 import '../settings/settings_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  final ValueChanged<int>? onNavigate;
+
+  const WelcomeScreen({
+    super.key,
+    this.onNavigate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -64,16 +66,17 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            //------------------------------------------
-            // Breast Cancer Card
-            //------------------------------------------
+            // --------------------------------------------------
+            // BREAST CANCER CARD
+            // --------------------------------------------------
 
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
                 color: AppColors.surface,
-                borderRadius:
-                    BorderRadius.circular(AppConstants.cardRadius),
+                borderRadius: BorderRadius.circular(
+                  AppConstants.cardRadius,
+                ),
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
@@ -117,7 +120,9 @@ class WelcomeScreen extends StatelessWidget {
                         color: AppColors.primary,
                         size: 30,
                       ),
+
                       const SizedBox(width: AppSpacing.md),
+
                       Expanded(
                         child: Text(
                           "Breast Cancer Support",
@@ -130,7 +135,9 @@ class WelcomeScreen extends StatelessWidget {
                   const SizedBox(height: AppSpacing.md),
 
                   Text(
-                    "Access expert health information, screening trackers, specialized resources, and personalized guidance for your wellness journey.",
+                    "Access expert health information, screening trackers, "
+                    "specialized resources, and personalized guidance "
+                    "for your wellness journey.",
                     style: AppTextStyles.body,
                   ),
 
@@ -139,12 +146,7 @@ class WelcomeScreen extends StatelessWidget {
                   PrimaryGradientButton(
                     text: "Get Started",
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const BreastCancerScreen(),
-                        ),
-                      );
+                      onNavigate?.call(1);
                     },
                   ),
                 ],
@@ -153,16 +155,17 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            //------------------------------------------
-            // Mental Health Card
-            //------------------------------------------
+            // --------------------------------------------------
+            // MENTAL HEALTH CARD
+            // --------------------------------------------------
 
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
                 color: AppColors.surface,
-                borderRadius:
-                    BorderRadius.circular(AppConstants.cardRadius),
+                borderRadius: BorderRadius.circular(
+                  AppConstants.cardRadius,
+                ),
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
@@ -206,7 +209,9 @@ class WelcomeScreen extends StatelessWidget {
                         color: AppColors.secondary,
                         size: 30,
                       ),
+
                       const SizedBox(width: AppSpacing.md),
+
                       Expanded(
                         child: Text(
                           "Mental Health Support",
@@ -221,7 +226,9 @@ class WelcomeScreen extends StatelessWidget {
                   const SizedBox(height: AppSpacing.md),
 
                   Text(
-                    "Find emotional support, guided breathing exercises, mindfulness activities, and wellbeing resources throughout your care journey.",
+                    "Find emotional support, guided breathing exercises, "
+                    "mindfulness activities, and wellbeing resources "
+                    "throughout your care journey.",
                     style: AppTextStyles.body,
                   ),
 
@@ -230,13 +237,7 @@ class WelcomeScreen extends StatelessWidget {
                   PrimaryGradientButton(
                     text: "Explore Resources",
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              const MentalWellbeingScreen(),
-                        ),
-                      );
+                      onNavigate?.call(2);
                     },
                   ),
                 ],

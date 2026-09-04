@@ -1,0 +1,247 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CareCompanion - Mental Health Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Manrope:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#fff0f2",
+                        "surface-bright": "#fff8f8",
+                        "primary": "#964261",
+                        "on-primary-container": "#722544",
+                        "on-background": "#21191c",
+                        "tertiary-fixed-dim": "#8fd790",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#77be79",
+                        "on-surface-variant": "#534247",
+                        "secondary-fixed-dim": "#71d7cd",
+                        "on-tertiary-fixed": "#002106",
+                        "inverse-primary": "#ffb0c9",
+                        "on-primary-fixed-variant": "#792b4a",
+                        "outline": "#867277",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary": "#ffffff",
+                        "background": "#fff8f8",
+                        "primary-fixed-dim": "#ffb0c9",
+                        "inverse-on-surface": "#fdedf0",
+                        "surface-container-high": "#f4e4e7",
+                        "tertiary": "#266b31",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#faeaed",
+                        "surface-dim": "#e6d6d9",
+                        "on-tertiary-container": "#004d17",
+                        "inverse-surface": "#372e30",
+                        "on-tertiary-fixed-variant": "#04531b",
+                        "primary-fixed": "#ffd9e2",
+                        "surface-tint": "#964261",
+                        "surface-container-highest": "#eedfe1",
+                        "on-secondary-container": "#006f67",
+                        "outline-variant": "#d8c1c6",
+                        "on-primary-fixed": "#3e001e",
+                        "secondary-container": "#8bf1e6",
+                        "secondary": "#006a63",
+                        "on-surface": "#21191c",
+                        "surface-variant": "#eedfe1",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#aaf4aa",
+                        "surface": "#fff8f8",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "primary-container": "#f48fb1",
+                        "secondary-fixed": "#8ef4e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "section-gap": "40px",
+                        "element-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "h1": ["Plus Jakarta Sans"],
+                        "body-md": ["Manrope"],
+                        "h2": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .neumorphic-outset {
+            box-shadow: 5px 5px 20px 0px rgba(150, 66, 97, 0.05), -5px -5px 20px 0px rgba(255, 255, 255, 1);
+        }
+        .neumorphic-inset {
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05), inset -3px -3px 7px rgba(255,255,255,0.8);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(150, 66, 97, 0.2);
+            border: 2px solid #f48fb1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen pb-32" style="background-color: #FFFFFF;">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-container-padding py-base shadow-[5px_5px_20px_0px_rgba(150,66,97,0.05),-5px_-5px_20px_0px_rgba(255,255,255,1)] bg-white">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface">account_circle</span>
+</button>
+</header>
+<main class="pt-24 px-container-padding max-w-2xl mx-auto flex flex-col gap-section-gap">
+<!-- Greeting Section -->
+<section>
+<h2 class="font-h1 text-h1 text-on-background">Hello, Friend</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-base">Take a moment for yourself today.</p>
+</section>
+<!-- Mood Check-in Bento -->
+<section class="bg-white rounded-lg p-container-padding neumorphic-outset flex flex-col gap-gutter border border-pink-50">
+<h3 class="font-h2 text-h2">How are you feeling today?</h3>
+<div class="grid grid-cols-5 gap-base">
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg neumorphic-outset hover:scale-95 transition-transform active:neumorphic-inset bg-white">
+<span class="text-2xl">☹ </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Low</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg neumorphic-outset hover:scale-95 transition-transform active:neumorphic-inset bg-white">
+<span class="text-2xl">  </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Okay</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg neumorphic-outset active-glow bg-white">
+<span class="text-2xl">  </span>
+<span class="font-label-caps text-label-caps text-primary">Good</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg neumorphic-outset hover:scale-95 transition-transform active:neumorphic-inset bg-white">
+<span class="text-2xl">  </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Great</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-2 rounded-lg neumorphic-outset hover:scale-95 transition-transform active:neumorphic-inset bg-white">
+<span class="text-2xl">  </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Tired</span>
+</button>
+</div>
+</section>
+<!-- Breathing Exercise Card -->
+<section class="relative overflow-hidden bg-gradient-to-br from-secondary to-on-secondary-container rounded-lg p-container-padding text-on-secondary shadow-lg flex items-center justify-between">
+<div class="relative z-10">
+<h3 class="font-h2 text-h2 mb-2">Breathe &amp; Reset</h3>
+<p class="font-body-md text-body-md opacity-90 mb-4">A simple 1-minute exercise to calm your mind.</p>
+<button class="bg-surface-container-lowest text-secondary px-6 py-2 rounded-full font-label-caps text-label-caps shadow-md hover:scale-105 transition-transform">
+                    Start 1-Min Breathing
+                </button>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">air</span>
+</div>
+</section>
+<!-- Stress & Anxiety Quick Cards -->
+<section class="flex flex-col gap-gutter">
+<h3 class="font-h2 text-h2 px-2">Support Topics</h3>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="bg-surface-container rounded-lg p-container-padding neumorphic-outset flex flex-col gap-element-gap hover:scale-[1.02] transition-transform cursor-pointer bg-white">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<h4 class="font-h2 text-body-lg font-bold">Anxiety Relief</h4>
+<p class="font-label-caps text-on-surface-variant">5 Tools</p>
+</div>
+<div class="bg-surface-container rounded-lg p-container-padding neumorphic-outset flex flex-col gap-element-gap hover:scale-[1.02] transition-transform cursor-pointer bg-white">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">self_improvement</span>
+</div>
+<h4 class="font-h2 text-body-lg font-bold">Stress Guide</h4>
+<p class="font-label-caps text-on-surface-variant">3 Exercises</p>
+</div>
+</div>
+</section>
+<!-- Professional Resources Asymmetric -->
+<section class="flex flex-col gap-gutter">
+<div class="flex justify-between items-center px-2">
+<h3 class="font-h2 text-h2">Professional Care</h3>
+<a class="text-primary font-label-caps text-label-caps underline" href="#">See All</a>
+</div>
+<div class="flex flex-col gap-gutter">
+<div class="flex items-center gap-gutter p-gutter rounded-lg neumorphic-outset bg-white">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden shrink-0">
+<img alt="Therapist" class="w-full h-full object-cover" data-alt="A close-up portrait of a friendly and professional male therapist in a bright, modern office. The lighting is soft and warm, highlighting his kind expression and professional attire. The office background is minimalist with soft pastel colors and a calm, peaceful atmosphere, perfectly matching the compassionate clarity brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA99s2TujjPWTiKsz2CtkH5fZwErCGA4vlVGb05fwL_Gm_B1kIsfuhETN46GMh-wyU8dRl4US-2yyj2ueQIc5HV5fHm0_5naPWQcENTXFeSfp3mPqFvAo-jaxSX9-S9DxKOwCJO93F4qKC5i0tH3m5STBwBBP_FcQG2BVYSlH27NbS2DZAewkaNO3KCb4SA3gLP0EemWaujefwaQAorgPl9zo0MxapSZvKLFaJYh_OR7x0iXwCwWnW9uzwFdjp1Px9XQSy0tgvCdvA">
+</div>
+<div class="flex-1">
+<h4 class="font-h2 text-body-lg font-bold">Find a Therapist</h4>
+<p class="font-body-md text-on-surface-variant">Connect with licensed experts online.</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-gutter neumorphic-outset flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<span class="bg-tertiary-fixed-dim text-on-tertiary-fixed px-3 py-1 rounded-full font-label-caps text-[10px]">ARTICLE</span>
+</div>
+<h4 class="font-h2 text-body-lg font-bold">Managing Evening Anxiety</h4>
+<p class="font-body-md text-on-surface-variant">Simple routines for a better night's rest.</p>
+</div>
+</div>
+</section>
+<!-- Footer Shell -->
+<footer class="flex flex-col items-center px-container-padding gap-element-gap w-full mb-24">
+<p class="font-body-md text-body-md text-center italic text-on-surface-variant">This platform does not provide medical diagnosis.</p>
+<div class="flex gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Emergency Help</a>
+</div>
+</footer>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 bg-secondary text-on-secondary px-6 py-4 rounded-full flex items-center gap-2 shadow-lg active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label-caps text-label-caps">Get Help Now</span>
+</button>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-container-padding py-base pb-safe shadow-[0px_-4px_20px_0px_rgba(0,0,0,0.05)] rounded-t-lg bg-white">
+<!-- Home Active -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-2 shadow-lg active:scale-90 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-caps text-label-caps">Resources</span>
+</div><div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps">Mental Health</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 duration-150">
+<span class="material-symbols-outlined">headset_mic</span>
+<span class="font-label-caps text-label-caps">Hotline</span>
+</div>
+</nav>
+
+
+</body></html>

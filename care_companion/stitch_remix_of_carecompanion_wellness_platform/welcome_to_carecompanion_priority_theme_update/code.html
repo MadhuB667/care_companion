@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareCompanion - Support Choice</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Manrope:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#fff0f2",
+            "surface-bright": "#fff8f8",
+            "primary": "#964261",
+            "on-primary-container": "#722544",
+            "on-background": "#21191c",
+            "tertiary-fixed-dim": "#8fd790",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#77be79",
+            "on-surface-variant": "#534247",
+            "secondary-fixed-dim": "#71d7cd",
+            "on-tertiary-fixed": "#002106",
+            "inverse-primary": "#ffb0c9",
+            "on-primary-fixed-variant": "#792b4a",
+            "outline": "#867277",
+            "on-secondary-fixed": "#00201d",
+            "on-primary": "#ffffff",
+            "background": "#fff8f8",
+            "primary-fixed-dim": "#ffb0c9",
+            "inverse-on-surface": "#fdedf0",
+            "surface-container-high": "#f4e4e7",
+            "tertiary": "#266b31",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "surface-container": "#faeaed",
+            "surface-dim": "#e6d6d9",
+            "on-tertiary-container": "#004d17",
+            "inverse-surface": "#372e30",
+            "on-tertiary-fixed-variant": "#04531b",
+            "primary-fixed": "#ffd9e2",
+            "surface-tint": "#964261",
+            "surface-container-highest": "#eedfe1",
+            "on-secondary-container": "#006f67",
+            "outline-variant": "#d8c1c6",
+            "on-primary-fixed": "#3e001e",
+            "secondary-container": "#8bf1e6",
+            "secondary": "#006a63",
+            "on-surface": "#21191c",
+            "surface-variant": "#eedfe1",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#aaf4aa",
+            "surface": "#fff8f8",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00504a",
+            "primary-container": "#f48fb1",
+            "secondary-fixed": "#8ef4e9"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-padding": "24px",
+            "gutter": "16px",
+            "base": "8px",
+            "section-gap": "40px",
+            "element-gap": "12px"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope"],
+            "label-caps": ["Manrope"],
+            "h1": ["Plus Jakarta Sans"],
+            "body-md": ["Manrope"],
+            "h2": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+            "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .neumorphic-flat {
+      background: #fff8f8;
+      box-shadow: 10px 10px 20px 0px rgba(150, 66, 97, 0.04), -10px -10px 20px 0px rgba(255, 255, 255, 0.9);
+    }
+    .neumorphic-pressed {
+      background: #fff8f8;
+      box-shadow: inset 6px 6px 12px 0px rgba(150, 66, 97, 0.03), inset -6px -6px 12px 0px rgba(255, 255, 255, 0.8);
+    }
+    .neumorphic-card-hover:hover {
+      box-shadow: 15px 15px 30px 0px rgba(150, 66, 97, 0.08), -15px -15px 30px 0px rgba(255, 255, 255, 1);
+      transform: translateY(-2px);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col font-body-md" style="background-color: #FFFFFF;">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-container-padding py-base w-full fixed top-0 bg-background z-50 shadow-[5px_5px_20px_0px_rgba(150,66,97,0.05),-5px_-5px_20px_0px_rgba(255,255,255,1)]" style="background-color: #FFFFFF;"><div class="flex items-center gap-base"><img alt="CareCompanion Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzXyPxelmvceuKVVse9m3E0bL7FbpR-hz_Zxde4lZpD3XYUk99-Ixcwk_cV1nx6z2YyrogOTlTxiukobVLMaxyOWQfUQbvec3YAE3lBn5EnlTrZuIvP6B620NAeiV06cgWOfwDXXHG4muEuMQ_OjzI54P6i3XoISAwEf3kUZpiHM845c-DeO4MusrLzc_wLV9K6UNgfZojsna7pg4Kv3AFSUlw-j314E6ITaYioJcfCTH5EVMuZnMRr1C9kJ5P_Zk6rNQVCRyx7os"/></div><button class="material-symbols-outlined text-primary p-2 active:scale-95 transition-transform">account_circle</button></header>
+<!-- Hero Section -->
+<main class="flex-grow pt-32 pb-16 px-container-padding max-w-4xl mx-auto w-full">
+<section class="text-center mb-section-gap">
+<h1 class="font-h1 text-h1 text-on-background mb-base">Welcome to CareCompanion</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Support for Breast Health &amp; Mental Wellbeing</p>
+</section>
+<!-- Choice Selection Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-section-gap"><!-- Breast Cancer Support Choice -->
+<button class="neumorphic-flat neumorphic-card-hover transition-all duration-300 rounded-lg p-base flex flex-col text-left group">
+<div class="rounded-t-[1.5rem] overflow-hidden mb-gutter relative">
+<img class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A soft and gentle digital illustration of two hands holding a pink ribbon, surrounded by delicate cherry blossom petals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdkP8vEojKVcQJ9F1PrmEvbGir0VFJuXTXCCQiRQo6xomfkvRUsnpEW-3rzHpvcrDlw4bBayqXASbovQeNHt9dgzV3DjgjlzLq7Y5mAi2oPk08SS9-E89U_TrdizcdXjM9G6zSLQU5xOA4QMF4czQEO0W3nGNK_IFVtWjUuNVsRP1nPrF5FLp847EfqeP2VjvpnIweyano5xr1ffcYllk12zZrPV-n5y0P3eO1IHCR1uVm6LCbi1ZkWmtqOUc4JCoHK--YullzYfs"/>
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div class="px-gutter pb-gutter">
+<div class="flex items-center gap-base mb-base">
+<span class="material-symbols-outlined text-primary text-[32px]">favorite</span>
+<h2 class="font-h2 text-h2 text-primary">Breast Cancer Support</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-gutter">Access expert health information, screening trackers, and specialized care paths for your wellness.</p>
+<div class="flex items-center text-primary font-label-caps gap-2 group-hover:translate-x-2 transition-transform">
+            GET STARTED <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</button>
+<!-- Mental Health Support Choice -->
+<button class="neumorphic-flat neumorphic-card-hover transition-all duration-300 rounded-lg p-base flex flex-col text-left group">
+<div class="rounded-t-[1.5rem] overflow-hidden mb-gutter relative">
+<img class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A serene, minimalist digital art illustration showing a calm person meditating in a garden of soft teal and mint green plants." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA74y5nU3uhAL5wEmAML7jqlvt1w_6P7aRjCTAE_dYsdKWgtmS3heoWu1-8mWGNRwn2OvDv_ajOqOq0_VEJsLYDJVeDSaIzQQmcCKbmrXw_HjXNvtQkZ7xCXDPI0PSHC3edFQayT3D_Bu_dVHryRsOGIWrgP86lceqYIxwSWF7-wfVSY12XCipjNnnzxDaOZJKATBhTL5I5tzU6ApG_TkBMHn8nv--ZOxA7go2nhA6nQKQNSgHRxe1-rmV_2rM8HfeSCROZyY9-Nv4"/>
+<div class="absolute inset-0 bg-secondary/10 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div class="px-gutter pb-gutter">
+<div class="flex items-center gap-base mb-base">
+<span class="material-symbols-outlined text-secondary text-[32px]">psychology</span>
+<h2 class="font-h2 text-h2 text-secondary">Mental Health Support</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-gutter">Find emotional guidance, stress management tools, and a community that understands your journey.</p>
+<div class="flex items-center text-secondary font-label-caps gap-2 group-hover:translate-x-2 transition-transform">
+            EXPLORE RESOURCES <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</button></div>
+</main>
+<!-- Footer -->
+<footer class="flex flex-col items-center px-container-padding gap-element-gap w-full mb-24 bg-transparent mt-12">
+<p class="font-body-md text-body-md text-center italic text-on-surface-variant">
+      This platform does not provide medical diagnosis.
+    </p>
+<div class="flex flex-wrap justify-center gap-gutter text-on-surface-variant font-body-md">
+<a class="hover:text-primary underline transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary underline transition-colors" href="#">Terms of Service</a>
+<a class="text-primary font-bold hover:opacity-80 transition-opacity" href="#">Emergency Help</a>
+</div>
+</footer>
+<!-- BottomNavBar (Hidden on desktop as per rules, using MD:HIDDEN) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-container-padding py-base pb-safe bg-surface-container shadow-lg rounded-t-lg md:hidden"><div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-2 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-caps text-label-caps mt-1">Resources</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps mt-1">Mental Health</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">headset_mic</span>
+<span class="font-label-caps text-label-caps mt-1">Hotline</span>
+</div></nav>
+</body></html>

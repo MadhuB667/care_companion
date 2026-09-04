@@ -7,7 +7,9 @@ import '../auth/welcome_screen.dart';
 import '../mental_wellbeing/wellbeing_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
-  const MainNavigationScreen({super.key});
+  const MainNavigationScreen({
+    super.key,
+  });
 
   @override
   State<MainNavigationScreen> createState() =>
@@ -16,13 +18,33 @@ class MainNavigationScreen extends StatefulWidget {
 
 class _MainNavigationScreenState
     extends State<MainNavigationScreen> {
-
   int _currentIndex = 0;
 
   late final List<Widget> _screens = [
-    const WelcomeScreen(),
-    const BreastCancerScreen(),
-    const MentalWellbeingScreen(),
+    WelcomeScreen(
+      onNavigate: (index) {
+        setState(() {
+          _currentIndex = index;
+        });
+      },
+    ),
+
+    BreastCancerScreen(
+      onBackToHome: () {
+        setState(() {
+          _currentIndex = 0;
+        });
+      },
+    ),
+
+    MentalWellbeingScreen(
+      onBackToHome: () {
+        setState(() {
+          _currentIndex = 0;
+        });
+      },
+    ),
+
     const HotlineScreen(),
   ];
 

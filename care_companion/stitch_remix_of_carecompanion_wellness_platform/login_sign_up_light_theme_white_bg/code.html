@@ -1,0 +1,164 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Manrope:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#fff0f2",
+                        "secondary-fixed-dim": "#71d7cd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#722544",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb0c9",
+                        "surface-container-highest": "#eedfe1",
+                        "secondary-container": "#8bf1e6",
+                        "on-tertiary-fixed-variant": "#04531b",
+                        "surface": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#3e001e",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb0c9",
+                        "inverse-on-surface": "#fdedf0",
+                        "outline-variant": "#d8c1c6",
+                        "on-tertiary-fixed": "#002106",
+                        "surface-container-high": "#f4e4e7",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#faeaed",
+                        "surface-bright": "#ffffff",
+                        "secondary": "#006a63",
+                        "inverse-surface": "#372e30",
+                        "surface-tint": "#964261",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#266b31",
+                        "on-primary-fixed-variant": "#792b4a",
+                        "surface-variant": "#eedfe1",
+                        "primary-fixed": "#ffd9e2",
+                        "on-tertiary-container": "#004d17",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "primary-container": "#f48fb1",
+                        "surface-dim": "#e6d6d9",
+                        "on-secondary-fixed": "#00201d",
+                        "outline": "#867277",
+                        "on-surface": "#21191c",
+                        "on-secondary-container": "#006f67",
+                        "background": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#8fd790",
+                        "tertiary-container": "#77be79",
+                        "on-surface-variant": "#534247",
+                        "secondary-fixed": "#8ef4e9",
+                        "on-background": "#21191c",
+                        "primary": "#964261",
+                        "tertiary-fixed": "#aaf4aa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "element-gap": "12px",
+                        "container-padding": "24px",
+                        "section-gap": "40px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Manrope"],
+                        "h1": ["Plus Jakarta Sans"],
+                        "body-lg": ["Manrope"],
+                        "h2": ["Plus Jakarta Sans"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }</script>
+<style>
+        .neumorphic-extrusion {
+            background: #ffffff;
+            box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.05), -6px -6px 12px rgba(0, 0, 0, 0.01);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .neumorphic-inset {
+            background: #ffffff;
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eedfe1;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #964261 0%, #006a63 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md antialiased min-h-screen bg-white">
+<main class="max-w-md mx-auto px-container-padding flex flex-col min-h-screen py-12 pb-20 bg-white">
+<!-- Brand Identity Section -->
+<header class="flex flex-col items-center justify-center space-y-4 mb-20">
+<div class="w-24 h-24 rounded-xl neumorphic-extrusion flex items-center justify-center p-4 bg-white">
+<img alt="CareCompanion Brand Icon" class="w-full h-full object-contain" data-alt="A soft-edged, minimalist icon of a comforting heart merged with a medical cross, rendered in a gentle soft pink and calm teal gradient. The lighting is diffused and high-key, creating a clean and supportive medical sanctuary aesthetic. The style is modern, expert, and compassionate, with a glossy yet subtle finish." src="https://lh3.googleusercontent.com/aida/ADBb0uir_d8kyieqm5MGJqopjkeVp9DHFB9ZIR4P3k2UV9eKA1c9I-G_FBbLu9n6xa5BJRA80Y4XB2wWBkR6XWsveNtAOs1UZl9S0I5F-nUBOV7El9UNHhtbeZ6qshGiNODFGfo6yzSt_MIwMmhf_yWykLIW6yNP5X3kgUtFTQN_h0GhOJNg2KDy-gWDzVV2KeZNtwSEshu3MTCV9yhzRaUp_CWHOXTS4q51uJiTE8BvP-9PgHvjiCZ4NXEsS9M">
+</div>
+<div class="text-center">
+<h1 class="font-h1 text-h1 text-primary tracking-tight">CareCompanion</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Welcome to your support circle.</p>
+</div>
+</header>
+<!-- Auth Form Section -->
+<section class="flex-grow flex flex-col space-y-8">
+<!-- Mobile Number Input -->
+<div class="space-y-element-gap">
+<label class="font-label-caps text-label-caps text-on-surface-variant px-2">Mobile Number</label>
+<div class="neumorphic-inset rounded-lg p-1 flex items-center h-16">
+<div class="flex items-center space-x-2 px-4 border-r border-outline-variant/30 h-8">
+<span class="font-body-md text-on-surface font-bold text-lg">+1</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="expand_more">expand_more</span>
+</div>
+<input class="flex-grow bg-transparent border-none focus:ring-0 font-body-md text-on-surface text-lg px-4 placeholder:text-outline-variant" placeholder="000 000 0000" type="tel">
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="primary-gradient text-white font-h2 text-h2 py-4 rounded-lg shadow-lg active:scale-95 transition-transform duration-200">
+                Get Verification Code
+            </button>
+<!-- Social Login Divider -->
+<!-- Social Buttons -->
+</section>
+<!-- Footer / Legal Section -->
+<footer class="text-center px-4 mt-24">
+<p class="font-body-md text-on-surface-variant text-sm leading-relaxed">
+                By continuing, you agree to CareCompanion's 
+                <a class="text-primary font-bold hover:underline decoration-primary-container" href="#">Terms of Service</a> 
+                and 
+                <a class="text-primary font-bold hover:underline decoration-primary-container" href="#">Privacy Policy</a>.
+            </p>
+<div class="mt-8 flex justify-center space-x-6 text-on-surface-variant">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-teal-600 mb-1" data-icon="verified_user">verified_user</span>
+<span class="font-label-caps text-[10px] uppercase">Secure Login</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-teal-600 mb-1" data-icon="lock">lock</span>
+<span class="font-label-caps text-[10px] uppercase">Data Protected</span>
+</div>
+</div>
+</footer>
+</main>
+
+
+</body></html>

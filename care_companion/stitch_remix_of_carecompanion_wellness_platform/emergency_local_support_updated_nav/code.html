@@ -1,0 +1,253 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CareCompanion - Helplines &amp; Emergency</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Manrope:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .neumorphic-flat {
+      background: #ffffff;
+      box-shadow: 0 4px 20px 0 rgba(150, 66, 97, 0.08);
+      border: 1px solid #f3f4f6;
+    }
+    .neumorphic-pressed {
+      background: #ffffff;
+      box-shadow: inset 0 2px 4px 0 rgba(150, 66, 97, 0.05);
+    }
+    .gradient-primary {
+      background: linear-gradient(135deg, #964261 0%, #006a63 100%);
+    }
+    body {
+      min-height: max(884px, 100dvh);
+      background-color: #FFFFFF !important;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#fff0f2",
+            "surface-bright": "#fff8f8",
+            "primary": "#964261",
+            "on-primary-container": "#722544",
+            "on-background": "#21191c",
+            "tertiary-fixed-dim": "#8fd790",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#77be79",
+            "on-surface-variant": "#534247",
+            "secondary-fixed-dim": "#71d7cd",
+            "on-tertiary-fixed": "#002106",
+            "inverse-primary": "#ffb0c9",
+            "on-primary-fixed-variant": "#792b4a",
+            "outline": "#867277",
+            "on-secondary-fixed": "#00201d",
+            "on-primary": "#ffffff",
+            "background": "#fff8f8",
+            "primary-fixed-dim": "#ffb0c9",
+            "inverse-on-surface": "#fdedf0",
+            "surface-container-high": "#f4e4e7",
+            "tertiary": "#266b31",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "surface-container": "#faeaed",
+            "surface-dim": "#e6d6d9",
+            "on-tertiary-container": "#004d17",
+            "inverse-surface": "#372e30",
+            "on-tertiary-fixed-variant": "#04531b",
+            "primary-fixed": "#ffd9e2",
+            "surface-tint": "#964261",
+            "surface-container-highest": "#eedfe1",
+            "on-secondary-container": "#006f67",
+            "outline-variant": "#d8c1c6",
+            "on-primary-fixed": "#3e001e",
+            "secondary-container": "#8bf1e6",
+            "secondary": "#006a63",
+            "on-surface": "#21191c",
+            "surface-variant": "#eedfe1",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#aaf4aa",
+            "surface": "#fff8f8",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00504a",
+            "primary-container": "#f48fb1",
+            "secondary-fixed": "#8ef4e9"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-padding": "24px",
+            "gutter": "16px",
+            "base": "8px",
+            "section-gap": "40px",
+            "element-gap": "12px"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope"],
+            "label-caps": ["Manrope"],
+            "h1": ["Plus Jakarta Sans"],
+            "body-md": ["Manrope"],
+            "h2": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+            "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .neumorphic-flat {
+      background: #ffffff;
+      box-shadow: 0 4px 20px 0 rgba(150, 66, 97, 0.08);
+      border: 1px solid #f3f4f6;
+    }
+    .neumorphic-pressed {
+      background: #ffffff;
+      box-shadow: inset 0 2px 4px 0 rgba(150, 66, 97, 0.05);
+    }
+    .gradient-primary {
+      background: linear-gradient(135deg, #964261 0%, #006a63 100%);
+    }
+    body {
+      min-height: max(884px, 100dvh);
+      background-color: #FFFFFF !important;
+    }
+  </style></head>
+<body class="text-on-background min-h-screen" style="background-color: #FFFFFF;">
+<header class="shadow-[5px_5px_20px_0px_rgba(150,66,97,0.05),-5px_-5px_20px_0px_rgba(255,255,255,1)] docked full-width top-0 sticky z-50 bg-white">
+<div class="flex items-center justify-between px-container-padding py-base w-full">
+<div class="flex items-center gap-base">
+<button class="active:scale-95 transition-transform p-2">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+</div>
+<button class="active:scale-95 transition-transform p-2"><span class="material-symbols-outlined text-primary">account_circle</span></button>
+</div>
+</header>
+<main class="px-container-padding pb-32">
+<section class="mt-section-gap">
+<div class="grid grid-cols-1 gap-element-gap">
+<button class="flex items-center justify-between p-6 bg-error-container text-on-error-container rounded-lg neumorphic-flat active:scale-95 transition-all border-2 border-transparent hover:border-primary/20">
+<div class="flex flex-col items-start">
+<span class="font-label-caps text-label-caps uppercase opacity-70">Immediate Danger</span>
+<span class="font-h1 text-h1">108 Emergency</span>
+</div>
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</button>
+<button class="flex items-center justify-between p-6 bg-surface-container-low text-primary rounded-lg neumorphic-flat active:scale-95 transition-all">
+<div class="flex flex-col items-start">
+<span class="font-label-caps text-label-caps uppercase opacity-70">Crisis Support</span>
+<span class="font-h2 text-h2 leading-tight">National Suicide Prevention Lifeline</span>
+</div>
+<span class="material-symbols-outlined text-[32px]">call_quality</span>
+</button>
+</div>
+</section>
+<section class="mt-section-gap space-y-gutter">
+<div class="neumorphic-flat rounded-lg p-container-padding">
+<div class="flex items-center gap-base mb-element-gap">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h4 class="font-h2 text-[20px] text-on-surface">Mental Health Hotlines</h4>
+</div>
+<ul class="space-y-element-gap"><li class="flex justify-between items-center py-base border-b border-outline-variant">
+<span class="font-body-lg text-body-lg text-on-surface-variant">Vandrevala Foundation</span>
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1 active:scale-90">1860-266-2345 <span class="material-symbols-outlined text-sm">call</span></button>
+</li>
+<li class="flex justify-between items-center py-base border-b border-outline-variant">
+<span class="font-body-lg text-body-lg text-on-surface-variant">iCall (TISS)</span>
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1 active:scale-90">022-25521111 <span class="material-symbols-outlined text-sm">call</span></button>
+</li>
+<li class="flex justify-between items-center py-base border-b border-outline-variant">
+<span class="font-body-lg text-body-lg text-on-surface-variant">Kiran (National Helpline)</span>
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1 active:scale-90">1800-599-0019 <span class="material-symbols-outlined text-sm">call</span></button>
+</li></ul>
+</div>
+<div class="neumorphic-flat rounded-lg p-container-padding">
+<div class="flex items-center gap-base mb-element-gap">
+<span class="material-symbols-outlined text-primary">local_hospital</span>
+<h4 class="font-h2 text-[20px] text-on-surface">Local Hospitals</h4>
+</div>
+<ul class="space-y-element-gap"><li class="flex justify-between items-center py-base border-b border-outline-variant">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">Tata Memorial Hospital</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">Mumbai</span>
+</div>
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1 active:scale-90">Navigate <span class="material-symbols-outlined text-sm">directions</span></button>
+</li>
+<li class="flex justify-between items-center py-base border-b border-outline-variant">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">AIIMS Oncology</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">New Delhi</span>
+</div>
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1 active:scale-90">Navigate <span class="material-symbols-outlined text-sm">directions</span></button>
+</li>
+<li class="flex justify-between items-center py-base border-b border-outline-variant">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">HCG Cancer Centre</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">Bangalore</span>
+</div>
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1 active:scale-90">Navigate <span class="material-symbols-outlined text-sm">directions</span></button>
+</li></ul>
+</div>
+<div class="neumorphic-flat rounded-lg p-container-padding">
+<div class="flex items-center gap-base mb-element-gap">
+<span class="material-symbols-outlined text-primary">volunteer_activism</span>
+<h4 class="font-h2 text-[20px] text-on-surface">Oncology Support</h4>
+</div>
+<ul class="space-y-element-gap">
+<li class="flex justify-between items-center py-base border-b border-outline-variant">
+<span class="font-body-lg text-body-lg text-on-surface-variant">Cancer Support Community</span>
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1 active:scale-90">1800-22-1951 <span class="material-symbols-outlined text-sm">call</span></button>
+</li>
+</ul>
+</div>
+</section>
+<footer class="flex flex-col items-center px-container-padding gap-element-gap w-full mb-24 mt-section-gap">
+<p class="font-body-md text-body-md text-center italic text-on-surface-variant">This platform does not provide medical diagnosis.</p>
+<div class="flex gap-gutter">
+<a class="text-on-surface-variant hover:text-primary underline font-body-md text-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary underline font-body-md text-body-md" href="#">Terms of Service</a>
+<a class="text-primary font-bold font-body-md text-body-md" href="#">Emergency Help</a>
+</div>
+</footer>
+</main>
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-container-padding py-base pb-safe bg-surface-container shadow-[0px_-4px_20px_0px_rgba(0,0,0,0.05)] rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-caps text-label-caps">Resources</span>
+</a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps">Mental Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">headphones</span><span class="font-label-caps text-label-caps">Hotline</span></a>
+</nav>
+
+
+</body></html>

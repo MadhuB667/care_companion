@@ -38,12 +38,27 @@ class TreatmentCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Top Image
-          Image.asset(
-            imagePath,
+          // Top Image / Gradient Placeholder
+          Container(
             height: 180,
             width: double.infinity,
-            fit: BoxFit.cover,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF964261),
+                  Color(0xFF71D7CD),
+                ],
+              ),
+            ),
+            child: const Center(
+              child: Icon(
+                Icons.medical_services_rounded,
+                color: Colors.white,
+                size: 60,
+              ),
+            ),
           ),
 
           Padding(

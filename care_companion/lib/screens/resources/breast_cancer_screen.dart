@@ -12,7 +12,12 @@ import '../../widgets/cards/treatment_card.dart';
 import '../settings/settings_screen.dart';
 
 class BreastCancerScreen extends StatelessWidget {
-  const BreastCancerScreen({super.key});
+  final VoidCallback? onBackToHome;
+
+  const BreastCancerScreen({
+    super.key,
+    this.onBackToHome,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +25,7 @@ class BreastCancerScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: "Resources",
         showBackButton: true,
+        onBackPressed: onBackToHome,
         showProfile: true,
         onProfilePressed: () {
           Navigator.push(

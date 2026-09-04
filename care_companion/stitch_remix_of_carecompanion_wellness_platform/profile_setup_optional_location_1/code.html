@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareCompanion - Profile Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .neumorphic-extrusion {
+            box-shadow: -8px -8px 20px rgba(255, 255, 255, 0.8), 8px 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        .neumorphic-inset {
+            box-shadow: inset -4px -4px 10px rgba(255, 255, 255, 0.7), inset 4px 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-primary-container": "#722544",
+                "on-background": "#21191c",
+                "on-error-container": "#93000a",
+                "on-tertiary-container": "#004d17",
+                "outline": "#867277",
+                "surface-container-high": "#f4e4e7",
+                "surface-bright": "#ffffff",
+                "secondary-fixed-dim": "#71d7cd",
+                "secondary-container": "#8bf1e6",
+                "on-primary-fixed-variant": "#792b4a",
+                "surface-variant": "#f3f4f6",
+                "on-secondary-fixed-variant": "#00504a",
+                "on-secondary-fixed": "#00201d",
+                "tertiary-fixed-dim": "#8fd790",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-highest": "#f9fafb",
+                "primary": "#964261",
+                "on-secondary": "#ffffff",
+                "primary-fixed": "#ffd9e2",
+                "on-secondary-container": "#006f67",
+                "error-container": "#ffdad6",
+                "on-surface-variant": "#534247",
+                "outline-variant": "#d1d5db",
+                "primary-container": "#f48fb1",
+                "inverse-on-surface": "#ffffff",
+                "inverse-surface": "#372e30",
+                "secondary": "#006a63",
+                "background": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface": "#ffffff",
+                "on-error": "#ffffff",
+                "surface-tint": "#964261",
+                "tertiary-fixed": "#aaf4aa",
+                "on-tertiary-fixed-variant": "#04531b",
+                "on-primary-fixed": "#3e001e",
+                "tertiary-container": "#77be79",
+                "error": "#ba1a1a",
+                "on-surface": "#21191c",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed": "#002106",
+                "primary-fixed-dim": "#ffb0c9",
+                "secondary-fixed": "#8ef4e9",
+                "surface-container": "#f9fafb",
+                "surface-dim": "#f3f4f6",
+                "surface-container-low": "#ffffff",
+                "inverse-primary": "#ffb0c9",
+                "tertiary": "#266b31"
+              },
+              "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "section-gap": "40px",
+                "element-gap": "12px",
+                "container-padding": "24px",
+                "base": "8px",
+                "gutter": "16px"
+              },
+              "fontFamily": {
+                "h2": ["Plus Jakarta Sans"],
+                "body-md": ["Manrope"],
+                "h1": ["Plus Jakarta Sans"],
+                "label-caps": ["Manrope"],
+                "body-lg": ["Manrope"]
+              },
+              "fontSize": {
+                "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen font-body-md flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between px-gutter w-full h-16 bg-white border-b border-outline-variant/30 sticky top-0 z-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary active:scale-95 transition-transform cursor-pointer" data-icon="arrow_back">arrow_back</span>
+<span class="font-h2 text-h2 text-primary tracking-tight">CareCompanion</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-container-padding py-base overflow-y-auto">
+<section class="mt-element-gap">
+<h1 class="font-h1 text-h1 text-on-surface mb-2">Profile Setup</h1>
+<p class="font-body-lg text-on-surface-variant mb-section-gap">Let's personalize your care journey.</p>
+</section>
+<!-- Profile Picture Section (Optional) -->
+<section class="flex flex-col items-center mb-section-gap">
+<div class="relative">
+<div class="w-32 h-32 rounded-full bg-white border-4 border-surface-container-highest shadow-sm flex items-center justify-center overflow-hidden">
+<img alt="Profile Preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBihLWCDjAthclCpWgmSC9S9EbxktU3cdfdtaHZzKGmcLkkTSoszDR6MsT0Q8S0EAiM1iqw7bnwPSbNMH4qhuvhXgV6tpXxeGNooac_VsLlJPPWzOi1Gig07L6AyCUolPqmAzYosuhzUEhkWlN27kdAK3IV--uer4judFSQ1obbbVz3iEDSvok86DORx1A9Y1oVZs6p4VSHawfxy9dggZVCsTC6a1dA-VTQ39bcOx9JwgH6_eKpTxRm5ahQnhnNbh54JaTKPcZIekg"/>
+</div>
+<button class="absolute bottom-0 right-0 w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="photo_camera">photo_camera</span>
+</button>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-4">UPLOAD PROFILE PICTURE (OPTIONAL)</p>
+</section>
+<!-- Input Fields Section -->
+<section class="space-y-6 mb-section-gap">
+<!-- Full Name (Required) -->
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 ml-4">FULL NAME <span class="text-primary">*</span></label>
+<div class="bg-white border border-outline-variant rounded-xl px-4 py-4 focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-outline-variant" placeholder="Enter your full name" required="" type="text"/>
+</div>
+</div>
+<!-- Age & Blood Group (Required) -->
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 ml-4">AGE <span class="text-primary">*</span></label>
+<div class="bg-white border border-outline-variant rounded-xl px-4 py-4 focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-outline-variant" placeholder="Years" required="" type="number"/>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 ml-4">BLOOD GROUP <span class="text-primary">*</span></label>
+<div class="bg-white border border-outline-variant rounded-xl px-4 py-4 focus-within:border-primary transition-colors">
+<select class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface appearance-none pr-8" required="">
+<option disabled="" selected="" value="">Select</option>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Email Address (Optional) -->
+<div class="flex flex-col">
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 ml-4">EMAIL ADDRESS (OPTIONAL)</label>
+<div class="bg-white border border-outline-variant rounded-xl px-4 py-4 focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-outline-variant" placeholder="example@email.com" type="email"/>
+</div>
+</div>
+</section>
+<!-- Location Permissions (Required Step) -->
+<section class="mb-section-gap">
+<div class="bg-white rounded-lg p-container-padding border border-outline-variant shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl flex items-center justify-center bg-surface-variant">
+<span class="material-symbols-outlined text-secondary" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div>
+<h3 class="font-h2 text-h2 text-on-surface">Location Permissions</h3>
+<p class="text-[12px] font-bold tracking-widest text-on-surface-variant">(OPTIONAL)</p>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6">Enabling location helps us instantly find nearby clinics, emergency centers, and wellness specialists tailored to your current area.</p>
+<div class="flex flex-col gap-4">
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-secondary to-tertiary text-on-primary font-h2 text-h2 shadow-md active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="near_me">near_me</span>
+                        Enable Location
+                    </button>
+</div>
+</div>
+</section>
+<!-- Helpful Context Section -->
+<section class="mb-section-gap">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+<div>
+<p class="font-body-md font-semibold text-on-primary-container">Your data is secure</p>
+<p class="text-[14px] leading-relaxed text-on-surface-variant">We use industry-standard encryption to ensure your personal health data stays private and accessible only to you.</p>
+</div>
+</div>
+</section>
+<!-- Bottom Spacing -->
+<div class="h-32"></div>
+</main>
+<!-- Bottom Action Anchor -->
+<footer class="fixed bottom-0 left-0 w-full p-container-padding bg-white/90 backdrop-blur-md z-50 border-t border-outline-variant/30">
+<button class="w-full py-5 rounded-xl bg-primary text-on-primary font-h2 text-h2 shadow-xl active:scale-[0.98] transition-transform hover:bg-on-primary-fixed-variant duration-300">
+            Complete Setup
+        </button>
+</footer>
+</body></html>

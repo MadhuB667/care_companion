@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Manrope:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#21191c",
+                    "surface-container-highest": "#eedfe1",
+                    "primary-fixed-dim": "#ffb0c9",
+                    "surface-variant": "#eedfe1",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#f48fb1",
+                    "tertiary-fixed": "#aaf4aa",
+                    "secondary-container": "#8bf1e6",
+                    "on-primary-container": "#722544",
+                    "tertiary-fixed-dim": "#8fd790",
+                    "outline": "#867277",
+                    "surface-container-high": "#f4e4e7",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fff8f8",
+                    "inverse-primary": "#ffb0c9",
+                    "on-tertiary-fixed": "#002106",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#71d7cd",
+                    "on-tertiary-container": "#004d17",
+                    "on-secondary-fixed": "#00201d",
+                    "surface-container": "#faeaed",
+                    "tertiary-container": "#77be79",
+                    "tertiary": "#266b31",
+                    "surface-container-low": "#fff0f2",
+                    "inverse-surface": "#372e30",
+                    "on-primary-fixed": "#3e001e",
+                    "on-background": "#21191c",
+                    "outline-variant": "#d8c1c6",
+                    "primary": "#964261",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "on-primary-fixed-variant": "#792b4a",
+                    "surface": "#fff8f8",
+                    "secondary": "#006a63",
+                    "inverse-on-surface": "#fdedf0",
+                    "on-tertiary-fixed-variant": "#04531b",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fff8f8",
+                    "secondary-fixed": "#8ef4e9",
+                    "on-surface-variant": "#534247",
+                    "surface-tint": "#964261",
+                    "surface-dim": "#e6d6d9",
+                    "primary-fixed": "#ffd9e2",
+                    "on-secondary-container": "#006f67",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "container-padding": "24px",
+                    "section-gap": "40px",
+                    "element-gap": "12px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Manrope"],
+                    "h1": ["Plus Jakarta Sans"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "h2": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #FFFFFF !important; }
+        .neumorphic-card { 
+            background: #FFFFFF; 
+            box-shadow: 12px 12px 20px 0px rgba(0,0,0,0.04), -12px -12px 20px 0px rgba(255,255,255,0.9); 
+            border: 1px solid rgba(0,0,0,0.05); 
+        }
+        .neumorphic-card:active { 
+            box-shadow: inset 6px 6px 12px 0px rgba(0,0,0,0.04), inset -6px -6px 12px 0px rgba(255,255,255,0.9); 
+            transform: scale(0.98); 
+            transition: all 0.2s ease; 
+        }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav-item {
+            background-color: #f48fb1;
+            color: #722544;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-[#FFFFFF] text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#FFFFFF] flex justify-between items-center px-container-padding py-4">
+<button class="active:scale-95 transition-transform hover:opacity-80">
+<span class="material-symbols-outlined text-primary text-[28px]">arrow_back</span>
+</button>
+<div class="flex items-center">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+</header>
+<main class="px-container-padding pt-base space-y-section-gap">
+<!-- Hero Section -->
+<section class="space-y-element-gap">
+<h1 class="font-h1 text-h1 text-primary">Stress Guide</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">Personalized practices to help you find your inner calm and release tension.</p>
+</section>
+<!-- Quick Relief -->
+<section class="space-y-element-gap">
+<div class="flex items-center justify-between">
+<h2 class="font-h2 text-h2 text-primary">Quick Relief</h2>
+<span class="font-label-caps text-label-caps text-secondary uppercase">2-5 MIN</span>
+</div>
+<div class="grid grid-cols-1 gap-gutter">
+<div class="neumorphic-card p-gutter rounded-lg flex items-center gap-4 border-l-4 border-primary">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">air</span>
+</div>
+<div class="flex-1">
+<h3 class="font-h2 text-[18px] text-on-surface">Deep Breathing</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant">The 4-7-8 calming rhythm</p>
+</div>
+<div class="text-right">
+<span class="font-label-caps text-[10px] block text-primary">3</span>
+<span class="font-label-caps text-[10px] block text-primary">MIN</span>
+</div>
+</div>
+<div class="neumorphic-card p-gutter rounded-lg flex items-center gap-4 border-l-4 border-secondary">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">accessibility_new</span>
+</div>
+<div class="flex-1">
+<h3 class="font-h2 text-[18px] text-on-surface">Muscle Relaxation</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant">Systematic tension release</p>
+</div>
+<div class="text-right">
+<span class="font-label-caps text-[10px] block text-secondary">5</span>
+<span class="font-label-caps text-[10px] block text-secondary">MIN</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Mind & Body -->
+<section class="space-y-element-gap">
+<h2 class="font-h2 text-h2 text-primary">Mind &amp; Body</h2>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="neumorphic-card p-gutter rounded-lg space-y-4 flex flex-col justify-between h-36">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">self_improvement</span>
+</div>
+<div>
+<h3 class="font-h2 text-[16px] text-on-surface">Gentle Yoga</h3>
+<p class="font-body-md text-[12px] text-on-surface-variant">Focus on tension</p>
+</div>
+</div>
+<div class="neumorphic-card p-gutter rounded-lg space-y-4 flex flex-col justify-between h-36">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">directions_walk</span>
+</div>
+<div>
+<h3 class="font-h2 text-[16px] text-on-surface">Mindful Walking</h3>
+<p class="font-body-md text-[12px] text-on-surface-variant">Sensory focus guide</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Physical Activity -->
+<section class="space-y-element-gap">
+<h2 class="font-h2 text-h2 text-primary">Physical Activity</h2>
+<div class="space-y-gutter">
+<div class="relative overflow-hidden rounded-lg neumorphic-card flex h-32">
+<div class="w-1/3 h-full">
+<img alt="Yoga stretch" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaUkHr89Feb3VOrieWpOgEvtAEei0BeLd_Q_6qg5Y0rjr1hMoL-iMycbVAdAsOq7TQGGcimujZpONQyTZxEmunVWSr9aOn6Fd_qNH5XYJQx1xZMIOwQSP0mvrPSBS2kBk8bjrulC5Rv4_Z9NO1H1T8RfVe_4D1OjhnBexEnm8xheTMofMK96eyY63RWJobul-H8KwpLDA3EAvtwn7eSaxiaRWXKfl-LnCPbDjlcAdT5Fo_ZNuYQezfA9KyClQXI-34ejrCsNfplbPb"/>
+</div>
+<div class="w-2/3 p-gutter flex flex-col justify-center">
+<h3 class="font-h2 text-[18px] text-on-surface">Stretching Routine</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant">Quick 5-minute full body flow</p>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-lg neumorphic-card flex h-32">
+<div class="w-1/3 h-full">
+<img alt="Cardio sneakers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1-QxIPjFyYTUq-AK_V-l2AQPX2iobDiXdb-bm6mNljkmF3CGMLfp3j5-iBB8uj-uIZA1ivmWXkXhMdFB4L-6XneTErDekXFxR-LMf7H_NpAAfqRihl8whmWKunxhBwLoGvI94kU3Rnza-U8LKEmCcgLalc-DDFrIH5tCKFQ67iNp2B3-koj-uAkYdirQIA4QQjfuq7eY2pMiMPLFw7kve5qMrguFMyzjqfoAx1JD9qwQPy6kxhDRMQpLWqUgsQ90nFCrtlf6ryJEM"/>
+</div>
+<div class="w-2/3 p-gutter flex flex-col justify-center">
+<h3 class="font-h2 text-[18px] text-on-surface">Low-Impact Cardio</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant">Gentle energy movement</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Soothing Rituals -->
+<section class="space-y-element-gap">
+<h2 class="font-h2 text-h2 text-primary">Soothing Rituals</h2>
+<div class="grid grid-cols-1 gap-gutter">
+<div class="neumorphic-card p-gutter rounded-lg flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">coffee</span>
+</div>
+<div>
+<h3 class="font-h2 text-[18px] text-on-surface">Tea Meditation</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant">Savor the moment</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="neumorphic-card p-gutter rounded-lg flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+</div>
+<div>
+<h3 class="font-h2 text-[18px] text-on-surface">Journaling Prompts</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant">Release your thoughts</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white/90 backdrop-blur-md border-t border-surface-container shadow-lg pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-caps text-[10px] mt-0.5">Resources</span>
+</a>
+<a class="flex flex-col items-center justify-center active-nav-item px-6 py-2 active:scale-95 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-caps text-[10px] mt-0.5">Mental Health</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-2 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">headset</span>
+<span class="font-label-caps text-[10px] mt-0.5">Hotline</span>
+</a>
+</nav>
+</body></html>

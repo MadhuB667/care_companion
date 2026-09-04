@@ -1,0 +1,272 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e6d6d9",
+                    "on-tertiary-fixed-variant": "#04531b",
+                    "background": "#fff8f8",
+                    "surface-container-low": "#fff0f2",
+                    "on-surface-variant": "#534247",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "on-secondary-container": "#006f67",
+                    "surface-bright": "#fff8f8",
+                    "primary-fixed-dim": "#ffb0c9",
+                    "on-background": "#21191c",
+                    "tertiary-fixed-dim": "#8fd790",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#8ef4e9",
+                    "tertiary-fixed": "#aaf4aa",
+                    "tertiary-container": "#77be79",
+                    "on-secondary-fixed": "#00201d",
+                    "primary-fixed": "#ffd9e2",
+                    "on-primary-container": "#722544",
+                    "primary-container": "#f48fb1",
+                    "surface-container": "#faeaed",
+                    "on-primary-fixed": "#3e001e",
+                    "on-secondary": "#ffffff",
+                    "primary": "#964261",
+                    "surface-container-high": "#f4e4e7",
+                    "secondary-fixed-dim": "#71d7cd",
+                    "on-surface": "#21191c",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#8bf1e6",
+                    "outline-variant": "#d8c1c6",
+                    "inverse-on-surface": "#fdedf0",
+                    "outline": "#867277",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#eedfe1",
+                    "secondary": "#006a63",
+                    "on-tertiary-container": "#004d17",
+                    "inverse-surface": "#372e30",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#792b4a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#266b31",
+                    "surface-tint": "#964261",
+                    "surface-container-highest": "#eedfe1",
+                    "surface": "#fff8f8",
+                    "on-tertiary-fixed": "#002106",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#ffb0c9",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "element-gap": "12px",
+                    "container-padding": "24px",
+                    "section-gap": "40px",
+                    "base": "8px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "h1": ["Plus Jakarta Sans"],
+                    "label-caps": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "h2": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .premium-card {
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 20px -2px rgba(150, 66, 97, 0.05);
+        }
+        .premium-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px -2px rgba(150, 66, 97, 0.08);
+        }
+        .glass-bg {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mesh {
+            background-color: #fff8f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(150, 66, 97, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 106, 99, 0.05) 0px, transparent 50%);
+        }
+        body {
+          min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-[#FFFFFF] min-h-screen flex flex-col font-body-md text-on-surface">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-40 flex items-center justify-between px-container-padding py-base border-b border-surface-variant/20 bg-white">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<span class="font-h1 text-[20px] text-primary tracking-tight">CareCompanion</span>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200 w-10 h-10 rounded-full flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[28px]" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<main class="flex-1 px-container-padding pb-32">
+<!-- Hero Section -->
+<section class="mt-8 mb-10">
+<div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary font-label-caps mb-4">RESOURCES</div>
+<h1 class="font-h1 text-h1 text-on-background mb-4 leading-tight">Understanding Risk Factors</h1>
+<p class="font-body-lg text-on-surface-variant leading-relaxed opacity-90">
+            Awareness is the first step toward health. While some factors increase risk, knowledge empowers you to take proactive care.
+        </p>
+</section>
+<!-- Risk Factors Grid -->
+<section class="mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Age -->
+<div class="premium-card rounded-2xl p-5 flex flex-col gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="hourglass_empty">hourglass_empty</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface text-lg">Age</h3>
+<p class="text-body-md text-on-surface-variant leading-snug">Risk naturally increases as we grow older, particularly after age 50.</p>
+</div>
+</div>
+<!-- Family History -->
+<div class="premium-card rounded-2xl p-5 flex flex-col gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="family_restroom">family_restroom</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface text-lg">Family History</h3>
+<p class="text-body-md text-on-surface-variant leading-snug">Close genetic relatives with history can influence your personal risk profile.</p>
+</div>
+</div>
+<!-- Genetic Mutations -->
+<div class="premium-card rounded-2xl p-5 flex flex-col gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary/10 flex items-center justify-center"><img alt="Genetics" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujEw-UmvxI-hnSfi2qcKRMdmb3saAlPpQZ2pNXz2roUaU12uaL4mw2YzORXnJv4S3KpzydTu18lHeLLzmIaBcH9GQVRnIydx4sjim7Fnrd-0XpNbXW_XB8E_tksegrGrBVk4dGMLJ66x06gmIiaYnfodIvwljnB6tnuvHgVAFX1AHuKLVdXAV4Q-KzbvImv2Q9Z5E6di0xwUm4qikSZnH3aIXkyIx0UDFPcYAvLzO4cPA3CojSSGTMm1KBs"></div>
+<div>
+<h3 class="font-bold text-on-surface text-lg">Genetics</h3>
+<p class="text-body-md text-on-surface-variant leading-snug">Inherited gene changes like <span class="text-primary font-semibold">BRCA1 &amp; BRCA2</span> play a significant role.</p>
+</div>
+</div>
+<!-- Lifestyle -->
+<div class="premium-card rounded-2xl p-5 flex flex-col gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="self_improvement">self_improvement</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface text-lg">Lifestyle</h3>
+<p class="text-body-md text-on-surface-variant leading-snug">Factors like smoking, activity levels, and alcohol consumption are within your control.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Preventive Measures -->
+<section class="mb-section-gap p-6 bg-tertiary-container/10 rounded-3xl border border-tertiary-container/20 relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-tertiary-container/20 rounded-full blur-3xl"></div>
+<h2 class="font-h2 text-h2 text-tertiary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px]" data-icon="verified_user">verified_user</span>
+            Reducing Risk
+        </h2>
+<div class="grid grid-cols-2 gap-y-4 gap-x-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="check_circle">check_circle</span>
+<span class="text-body-md font-medium">Daily Exercise</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="check_circle">check_circle</span>
+<span class="text-body-md font-medium">Healthy Weight</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="check_circle">check_circle</span>
+<span class="text-body-md font-medium">Balanced Diet</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="check_circle">check_circle</span>
+<span class="text-body-md font-medium">No Smoking</span>
+</div>
+<div class="flex items-center gap-2 col-span-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="check_circle">check_circle</span>
+<span class="text-body-md font-medium">Regular Checkups</span>
+</div>
+</div>
+</section>
+<!-- Early Detection -->
+<section class="mb-section-gap">
+<div class="premium-card rounded-3xl p-6 bg-white border-primary/5">
+<h2 class="font-h2 text-h2 text-primary mb-2">Early Detection</h2>
+<p class="text-body-md text-on-surface-variant mb-6">Regular screening is the most effective tool for successful treatment outcomes.</p>
+<div class="space-y-3">
+<div class="bg-surface-container-low p-4 rounded-2xl gap-4"><div class="flex items-center gap-4 mb-3">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined" data-icon="front_hand">front_hand</span>
+</div>
+<span class="font-bold text-on-surface">Self-Awareness</span>
+</div>
+<ul class="ml-14 space-y-2 text-body-md text-on-surface-variant list-disc">
+<li class="">Regular monthly check-ups</li>
+<li class="">Look for changes in shape or size</li>
+<li class="">Feel for lumps or thickening</li>
+<li class="">Check for skin changes or discharge</li>
+</ul></div>
+<div class="bg-surface-container-low p-4 rounded-2xl gap-4"><div class="flex items-center gap-4 mb-3"><div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm"><span class="material-symbols-outlined" data-icon="stethoscope">stethoscope</span></div><span class="font-bold text-on-surface">Clinical Exams</span></div><ul class="ml-14 space-y-2 text-body-md text-on-surface-variant list-disc"><li class="">Performed by a specialist</li><li class="">Annual check-up recommended</li><li class="">Comprehensive physical exam</li></ul></div>
+<div class="bg-surface-container-low p-4 rounded-2xl gap-4"><div class="flex items-center gap-4 mb-3"><div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm"><span class="material-symbols-outlined" data-icon="medical_services">medical_services</span></div><span class="font-bold text-on-surface">Mammograms</span></div><ul class="ml-14 space-y-2 text-body-md text-on-surface-variant list-disc"><li class="">Standard screening tool</li><li class="">High-resolution imaging</li><li class="">Essential for early detection</li></ul></div>
+</div>
+<div class="mt-6 p-4 bg-error-container/10 rounded-2xl border border-error/10 flex gap-3">
+<span class="material-symbols-outlined text-error shrink-0" data-icon="info">info</span>
+<p class="text-body-md text-on-error-container italic leading-tight">
+                    Consult a professional if you notice lumps, skin changes, or persistent pain.
+                </p>
+</div>
+</div>
+</section>
+<!-- Visual Banner -->
+<div class="rounded-3xl overflow-hidden h-56 relative group shadow-lg">
+<img alt="Healthcare professional" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene, professional medical environment with soft sunlight streaming through a window. A compassionate healthcare professional is gently holding a digital tablet showing health data. The aesthetic is clean, high-key, and modern with a palette of soft pinks, teals, and whites, reflecting a sense of safety and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3GMUW6dH2O4Bi45sidOnyYC-8_K7Fuvs5ysSb9ThEbiQ0Yf72rCtKyaWo-X664daogwgxCPYD6BQMK4SMbThzZhEL0fp_O2IJvBSe5LacpbUK4Pq5U0rLetjw3fuyO96Xp8OzIWRdzYRgoR-lTSb-w7SWxIAJrZ7nJ6R7JyT76nX-mI6HRHcvKFuwMCjUFkQDSSM8t4E7-lmelXUwaB-p9U0qqJuPVuzMhM0RfasDmdCs-aV55OP0JUzz6122eqI1ON41N83C9EuB">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent flex items-end p-6">
+<span class="text-white font-bold text-lg">Your health is our priority.</span>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 glass-bg border-t border-surface-variant/20 rounded-t-[2rem]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]" data-icon="home">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-2xl px-5 py-2 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined text-[26px]" data-icon="library_books" style="font-variation-settings: 'FILL' 1;">library_books</span>
+<span class="font-label-caps text-[10px] mt-1">Resources</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-[10px] mt-1">Mental</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[26px]" data-icon="headset_mic">headset_mic</span>
+<span class="font-label-caps text-[10px] mt-1">Hotline</span>
+</a>
+</nav>
+
+
+</body></html>

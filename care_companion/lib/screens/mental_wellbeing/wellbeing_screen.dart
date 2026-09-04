@@ -8,7 +8,12 @@ import 'evening_anxiety_screen.dart';
 import 'therapist_screen.dart';
 
 class MentalWellbeingScreen extends StatefulWidget {
-  const MentalWellbeingScreen({super.key});
+  final VoidCallback? onBackToHome;
+
+  const MentalWellbeingScreen({
+    super.key,
+    this.onBackToHome,
+  });
 
   @override
   State<MentalWellbeingScreen> createState() =>
@@ -62,7 +67,11 @@ class _MentalWellbeingScreenState
             color: Colors.black87,
           ),
           onPressed: () {
-            Navigator.pop(context);
+            if (widget.onBackToHome != null) {
+              widget.onBackToHome!();
+            } else {
+              Navigator.pop(context);
+            }
           },
         ),
 
@@ -446,7 +455,7 @@ class _MentalWellbeingScreenState
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.025),
+                      color: Colors.black.withValues(alpha: 0.025),
                       blurRadius: 8,
                     ),
                   ],
@@ -610,7 +619,10 @@ class _MentalWellbeingScreenState
               alignment: Alignment.centerRight,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  // Connect to emergency/help screen later.
+                  // Navigate to hotline tab (index 3)
+                  if (widget.onBackToHome != null) {
+                    widget.onBackToHome!();
+                  }
                 },
                 icon: const Icon(
                   Icons.local_hospital_outlined,
@@ -643,37 +655,7 @@ class _MentalWellbeingScreenState
         ),
       ),
 
-      // --------------------------------------------------
-      // BOTTOM NAVIGATION
-      // --------------------------------------------------
-
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 2,
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFFFF7FA8),
-        unselectedItemColor: const Color(0xFF6E6568),
-        selectedFontSize: 9,
-        unselectedFontSize: 8,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book_outlined),
-            label: "Resources",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.psychology_outlined),
-            label: "Mental Health",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.headset_mic_outlined),
-            label: "Hotline",
-          ),
-        ],
-      ),
+      // Bottom navigation is handled by MainNavigationScreen
     );
   }
 }

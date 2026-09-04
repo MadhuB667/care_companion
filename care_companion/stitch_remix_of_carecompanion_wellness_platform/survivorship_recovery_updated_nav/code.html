@@ -1,0 +1,209 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#fff0f2",
+            "surface-bright": "#fff8f8",
+            "primary": "#964261",
+            "on-primary-container": "#722544",
+            "on-background": "#21191c",
+            "tertiary-fixed-dim": "#8fd790",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#77be79",
+            "on-surface-variant": "#534247",
+            "secondary-fixed-dim": "#71d7cd",
+            "on-tertiary-fixed": "#002106",
+            "inverse-primary": "#ffb0c9",
+            "on-primary-fixed-variant": "#792b4a",
+            "outline": "#867277",
+            "on-secondary-fixed": "#00201d",
+            "on-primary": "#ffffff",
+            "background": "#fff8f8",
+            "primary-fixed-dim": "#ffb0c9",
+            "inverse-on-surface": "#fdedf0",
+            "surface-container-high": "#f4e4e7",
+            "tertiary": "#266b31",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "surface-container": "#faeaed",
+            "surface-dim": "#e6d6d9",
+            "on-tertiary-container": "#004d17",
+            "inverse-surface": "#372e30",
+            "on-tertiary-fixed-variant": "#04531b",
+            "primary-fixed": "#ffd9e2",
+            "surface-tint": "#964261",
+            "surface-container-highest": "#eedfe1",
+            "on-secondary-container": "#006f67",
+            "outline-variant": "#d8c1c6",
+            "on-primary-fixed": "#3e001e",
+            "secondary-container": "#8bf1e6",
+            "secondary": "#006a63",
+            "on-surface": "#21191c",
+            "surface-variant": "#eedfe1",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#aaf4aa",
+            "surface": "#fff8f8",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#00504a",
+            "primary-container": "#f48fb1",
+            "secondary-fixed": "#8ef4e9"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-padding": "24px",
+            "gutter": "16px",
+            "base": "8px",
+            "section-gap": "40px",
+            "element-gap": "12px"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope"],
+            "label-caps": ["Manrope"],
+            "h1": ["Plus Jakarta Sans"],
+            "body-md": ["Manrope"],
+            "h2": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+            "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .neumorphic-flat {
+      background: #fff8f8;
+      box-shadow: 5px 5px 20px 0px rgba(150, 66, 97, 0.05), -5px -5px 20px 0px rgba(255, 255, 255, 1);
+    }
+    .neumorphic-inset {
+      background: #fff8f8;
+      box-shadow: inset 4px 4px 10px rgba(150, 66, 97, 0.05), inset -4px -4px 10px rgba(255, 255, 255, 1);
+    }
+    .gradient-primary {
+      background: linear-gradient(135deg, #964261 0%, #006a63 100%);
+    }
+    .glass-card {
+      background: rgba(255, 248, 248, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style data-stitch-cursor=""></style><style data-stitch-scroll-lock=""></style></head>
+<body class="bg-background font-body-md text-on-background min-h-screen">
+<nav class="bg-background dark:bg-background docked full-width top-0 flex items-center justify-between px-container-padding py-base w-full fixed z-50 shadow-[5px_5px_20px_0px_rgba(150,66,97,0.05),-5px_-5px_20px_0px_rgba(255,255,255,1)]">
+<div class="flex items-center gap-base">
+<button class="hover:opacity-80 Active: scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</div>
+<div class="hidden md:flex gap-gutter">
+<a class="text-on-surface-variant hover:opacity-80" href="#">Home</a>
+<a class="text-primary font-bold hover:opacity-80" href="#">Resources</a>
+<a class="text-on-surface-variant hover:opacity-80" href="#">Community</a>
+</div>
+<button class="hover:opacity-80 active:scale-95 transition-transform text-primary md:hidden"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button></nav>
+<main class="pt-24 pb-32 px-container-padding space-y-section-gap max-w-4xl mx-auto">
+<header class="text-center space-y-base">
+<div class="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps mb-4">
+        SURVIVORSHIP JOURNEY
+      </div>
+<h2 class="font-h1 text-h1 text-on-background">Your Next Chapter Starts Here</h2>
+<p class="text-body-lg text-on-surface-variant max-w-xl mx-auto">Focusing on your long-term wellness, strength, and the beautiful life ahead of you.</p>
+</header>
+<section class="space-y-gutter">
+<div class="flex items-center justify-between">
+<h3 class="font-h2 text-h2">Mental Wellbeing Check-in</h3>
+<span class="material-symbols-outlined text-primary">favorite</span>
+</div>
+<p class="text-body-md text-on-surface-variant">How are you feeling in your body and mind today?</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<button class="neumorphic-flat p-6 rounded-lg flex flex-col items-center gap-base hover:opacity-90 active:scale-95 transition-all border-2 border-transparent focus:border-primary-container focus:neumorphic-inset">
+<span class="material-symbols-outlined text-4xl text-primary">self_improvement</span>
+<span class="font-bold">Peaceful</span>
+</button>
+<button class="neumorphic-flat p-6 rounded-lg flex flex-col items-center gap-base hover:opacity-90 active:scale-95 transition-all border-2 border-transparent focus:border-primary-container focus:neumorphic-inset">
+<span class="material-symbols-outlined text-4xl text-primary">fitness_center</span>
+<span class="font-bold">Strong</span>
+</button>
+<button class="neumorphic-flat p-6 rounded-lg flex flex-col items-center gap-base hover:opacity-90 active:scale-95 transition-all border-2 border-transparent focus:border-primary-container focus:neumorphic-inset">
+<span class="material-symbols-outlined text-4xl text-primary">psychology</span>
+<span class="font-bold">Reflective</span>
+</button>
+<button class="neumorphic-flat p-6 rounded-lg flex flex-col items-center gap-base hover:opacity-90 active:scale-95 transition-all border-2 border-transparent focus:border-primary-container focus:neumorphic-inset">
+<span class="material-symbols-outlined text-4xl text-primary">celebration</span>
+<span class="font-bold">Grateful</span>
+</button>
+</div>
+</section>
+<section class="space-y-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="neumorphic-flat p-6 rounded-lg flex flex-col justify-between">
+<img src="{{DATA:IMAGE:IMAGE_109}}" alt="Genetics and DNA Icon" class="w-[30px] h-[30px] object-contain">
+<div class="mt-4">
+<h5 class="font-bold">Genetics &amp; Personalization</h5>
+<p class="text-on-surface-variant text-sm">Understanding your unique path to wellness.</p>
+</div>
+</div>
+<div class="neumorphic-flat p-6 rounded-lg flex flex-col justify-between border-2 border-primary-container/20">
+<span class="material-symbols-outlined text-primary text-3xl">directions_run</span>
+<div class="mt-4">
+<h5 class="font-bold">Gentle Movement</h5>
+<p class="text-on-surface-variant text-sm">Low-impact exercises to rebuild stamina.</p>
+</div>
+</div>
+</div>
+</section>
+<footer class="flex flex-col items-center px-container-padding gap-element-gap w-full mb-24 bg-transparent">
+<p class="font-body-md text-body-md text-center italic text-on-surface-variant">This platform does not provide medical diagnosis.</p>
+<div class="flex gap-gutter">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Emergency Help</a>
+</div>
+</footer>
+</main>
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-container-padding py-base pb-safe bg-surface-container dark:bg-surface-container shadow-lg rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary transition-colors Active: scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-2 hover:text-primary transition-colors Active: scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-caps text-label-caps">Resources</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary transition-colors Active: scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps">Mental Health</span>
+</a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:text-primary transition-colors Active: scale-90 duration-150" href="#"><span class="material-symbols-outlined">headset_mic</span>
+<span class="font-label-caps text-label-caps">Hotline</span></a></nav>
+
+
+</body></html>
