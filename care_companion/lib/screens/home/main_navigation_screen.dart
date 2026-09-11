@@ -20,32 +20,50 @@ class _MainNavigationScreenState
     extends State<MainNavigationScreen> {
   int _currentIndex = 0;
 
+  void _navigateToTab(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+  }
+
   late final List<Widget> _screens = [
+    // ============================================================
+    // HOME
+    // ============================================================
+
     WelcomeScreen(
-      onNavigate: (index) {
-        setState(() {
-          _currentIndex = index;
-        });
-      },
+      onNavigate: _navigateToTab,
     ),
+
+    // ============================================================
+    // RESOURCES
+    // ============================================================
 
     BreastCancerScreen(
       onBackToHome: () {
-        setState(() {
-          _currentIndex = 0;
-        });
+        _navigateToTab(0);
       },
+      onNavigate: _navigateToTab,
     ),
+
+    // ============================================================
+    // MENTAL WELLBEING
+    // ============================================================
 
     MentalWellbeingScreen(
       onBackToHome: () {
-        setState(() {
-          _currentIndex = 0;
-        });
+        _navigateToTab(0);
       },
+      onNavigate: _navigateToTab,
     ),
 
-    const HotlineScreen(),
+    // ============================================================
+    // HOTLINE
+    // ============================================================
+
+    HotlineScreen(
+      onNavigate: _navigateToTab,
+    ),
   ];
 
   @override
@@ -58,11 +76,7 @@ class _MainNavigationScreenState
 
       bottomNavigationBar: CareCompanionBottomNavigation(
         currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+        onTap: _navigateToTab,
       ),
     );
   }

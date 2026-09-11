@@ -1,9 +1,9 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FirestoreService {
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  final SupabaseClient _supabase = Supabase.instance.client;
 
-  /// Save or update user profile data in Firestore
+  /// Save or update user profile data in Supabase profiles table
   Future<void> saveUserProfile({
     required String uid,
     required String name,
@@ -11,23 +11,30 @@ class FirestoreService {
     required String bloodGroup,
     required String email,
   }) async {
-    await _db.collection('users').doc(uid).set(
-      {
-        'name': name,
-        'age': age,
-        'bloodGroup': bloodGroup,
-        'email': email,
-        'updatedAt': FieldValue.serverTimestamp(),
-        'createdAt': FieldValue.serverTimestamp(),
-      },
-      SetOptions(merge: true),
-    );
+    await _supabase.from('profiles').upsert({
+      'id': uid,
+      'name': name,
+      'age': age,
+      'blood_group': bloodGroup,
+      'email': email,
+      'updated_at': DateTime.now().toIso8601String(),
+    });
   }
 
   /// Get user profile data
   Future<Map<String, dynamic>?> getUserProfile(String uid) async {
-    final doc = await _db.collection('users').doc(uid).get();
-    return doc.exists ? doc.data() : null;
+    final data = await _supabase
+        .from('profiles')
+        .select()
+        .eq('id', uid)
+        .maybeSingle();
+
+    if (data == null) return null;
+
+    return {
+      ...data,
+      'bloodGroup': data['blood_group'] ?? data['bloodGroup'],
+    };
   }
 
   /// Save risk assessment result
@@ -36,16 +43,13 @@ class FirestoreService {
     required Map<int, String> answers,
     required int score,
   }) async {
-    await _db
-        .collection('users')
-        .doc(uid)
-        .collection('risk_assessments')
-        .add({
+    await _supabase.from('risk_assessments').insert({
+      'user_id': uid,
       'answers': answers.map(
         (key, value) => MapEntry(key.toString(), value),
       ),
       'score': score,
-      'takenAt': FieldValue.serverTimestamp(),
+      'created_at': DateTime.now().toIso8601String(),
     });
   }
 
@@ -54,13 +58,10 @@ class FirestoreService {
     required String uid,
     required String mood,
   }) async {
-    await _db
-        .collection('users')
-        .doc(uid)
-        .collection('mood_checkins')
-        .add({
+    await _supabase.from('journal_entries').insert({
+      'user_id': uid,
       'mood': mood,
-      'timestamp': FieldValue.serverTimestamp(),
+      'created_at': DateTime.now().toIso8601String(),
     });
   }
 }

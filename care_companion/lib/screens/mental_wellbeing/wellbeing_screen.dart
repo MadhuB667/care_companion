@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/constants/app_text_styles.dart';
+import '../../widgets/app_bar/custom_app_bar.dart';
 import '../settings/settings_screen.dart';
 import 'anxiety_relief_screen.dart';
 import 'stress_guide_screen.dart';
@@ -9,10 +13,12 @@ import 'therapist_screen.dart';
 
 class MentalWellbeingScreen extends StatefulWidget {
   final VoidCallback? onBackToHome;
+  final ValueChanged<int>? onNavigate;
 
   const MentalWellbeingScreen({
     super.key,
     this.onBackToHome,
+    this.onNavigate,
   });
 
   @override
@@ -20,379 +26,128 @@ class MentalWellbeingScreen extends StatefulWidget {
       _MentalWellbeingScreenState();
 }
 
-class _MentalWellbeingScreenState
-    extends State<MentalWellbeingScreen> {
-  String selectedMood = "Good";
+class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
+  String selectedMood = 'Good';
 
   final List<Map<String, dynamic>> moods = [
-    {
-      "label": "Low",
-      "icon": Icons.sentiment_dissatisfied_outlined,
-    },
-    {
-      "label": "Okay",
-      "icon": Icons.sentiment_neutral_outlined,
-    },
-    {
-      "label": "Good",
-      "icon": Icons.sentiment_satisfied_outlined,
-    },
-    {
-      "label": "Great",
-      "icon": Icons.sentiment_very_satisfied_outlined,
-    },
-    {
-      "label": "Tired",
-      "icon": Icons.sentiment_dissatisfied_outlined,
-    },
+    {'label': 'Low', 'icon': Icons.sentiment_dissatisfied_outlined},
+    {'label': 'Okay', 'icon': Icons.sentiment_neutral_outlined},
+    {'label': 'Good', 'icon': Icons.sentiment_satisfied_outlined},
+    {'label': 'Great', 'icon': Icons.sentiment_very_satisfied_outlined},
+    {'label': 'Tired', 'icon': Icons.sentiment_dissatisfied_outlined},
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF9FA),
-
-      // --------------------------------------------------
-      // TOP APP BAR
-      // --------------------------------------------------
-
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18,
-            color: Colors.black87,
-          ),
-          onPressed: () {
-            if (widget.onBackToHome != null) {
-              widget.onBackToHome!();
-            } else {
-              Navigator.pop(context);
-            }
-          },
-        ),
-
-        actions: [
-          IconButton(
-            icon: const Icon(
-              Icons.account_circle_outlined,
-              color: Colors.black87,
+      backgroundColor: AppColors.background,
+      appBar: CustomAppBar(
+        title: 'Mental Wellbeing',
+        showBackButton: true,
+        showProfile: true,
+        onBackPressed: () {
+          widget.onBackToHome?.call();
+          if (widget.onBackToHome == null) {
+            Navigator.of(context).pop();
+          }
+        },
+        onProfilePressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => SettingsScreen(
+                onNavigate: widget.onNavigate,
+              ),
             ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const SettingsScreen(),
-                ),
-              );
-            },
-          ),
-        ],
+          );
+        },
       ),
-
-      // --------------------------------------------------
-      // BODY
-      // --------------------------------------------------
-
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.lg,
+          AppSpacing.lg,
+          AppSpacing.xxl,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // --------------------------------------------------
-            // GREETING
-            // --------------------------------------------------
-
-            const Text(
-              "Hello, Friend",
-              style: TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
+            Text(
+              'Hello, Friend',
+              style: AppTextStyles.pageTitle.copyWith(fontSize: 23),
             ),
-
-            const SizedBox(height: 4),
-
-            const Text(
-              "Take a moment for yourself today.",
-              style: TextStyle(
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'Take a moment for yourself today.',
+              style: AppTextStyles.body.copyWith(
                 fontSize: 13,
-                color: Color(0xFF9A6B78),
+                color: AppColors.textSecondary,
               ),
             ),
+            const SizedBox(height: AppSpacing.xl),
 
-            const SizedBox(height: 28),
-
-            // --------------------------------------------------
-            // MOOD CHECK-IN
-            // --------------------------------------------------
-
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(
-                16,
-                18,
-                16,
-                16,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(
-                  color: const Color(0xFFFFEEF2),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.025),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "How are you feeling\ntoday?",
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      height: 1.25,
-                    ),
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  Row(
-                    mainAxisAlignment:
-                        MainAxisAlignment.spaceBetween,
-                    children: moods.map((mood) {
-                      final String label = mood["label"];
-                      final IconData icon = mood["icon"];
-                      final bool selected =
-                          selectedMood == label;
-
-                      return GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            selectedMood = label;
-                          });
-                        },
-                        child: Column(
-                          children: [
-                            AnimatedContainer(
-                              duration:
-                                  const Duration(milliseconds: 180),
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                                border: selected
-                                    ? Border.all(
-                                        color:
-                                            const Color(0xFFFF7FA8),
-                                        width: 1.5,
-                                      )
-                                    : Border.all(
-                                        color:
-                                            Colors.transparent,
-                                      ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black
-                                        .withValues(alpha: 0.025),
-                                    blurRadius: 5,
-                                  ),
-                                ],
-                              ),
-                              child: Icon(
-                                icon,
-                                size: 20,
-                                color: selected
-                                    ? const Color(0xFFFF4F83)
-                                    : const Color(0xFFB88C99),
-                              ),
-                            ),
-
-                            const SizedBox(height: 4),
-
-                            Text(
-                              label,
-                              style: TextStyle(
-                                fontSize: 9,
-                                color: selected
-                                    ? const Color(0xFF8E5266)
-                                    : const Color(0xFF6F6065),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                ],
-              ),
+            _MoodCard(
+              selectedMood: selectedMood,
+              moods: moods,
+              onSelected: (mood) {
+                setState(() => selectedMood = mood);
+              },
             ),
 
-            const SizedBox(height: 26),
+            const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
-            // BREATHE & RESET
-            // --------------------------------------------------
-
-            Container(
-              width: double.infinity,
-              height: 116,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: const Color(0xFF00877D),
-                borderRadius: BorderRadius.circular(22),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF00877D)
-                        .withValues(alpha: 0.20),
-                    blurRadius: 10,
-                    offset: const Offset(0, 5),
+            _BreathingCard(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const BreathingScreen(),
                   ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  Positioned(
-                    right: -5,
-                    bottom: -15,
-                    child: Icon(
-                      Icons.waves_rounded,
-                      size: 75,
-                      color: Colors.white.withValues(alpha: 0.15),
-                    ),
-                  ),
-
-                  Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        "Breathe & Reset",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(height: 4),
-
-                      const Text(
-                        "A simple 1-minute exercise to calm your\nmind.",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          height: 1.3,
-                        ),
-                      ),
-
-                      const Spacer(),
-
-                      SizedBox(
-                        height: 27,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) =>
-                                    const BreathingScreen(),
-                              ),
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor:
-                                const Color(0xFF007A70),
-                            elevation: 0,
-                            padding:
-                                const EdgeInsets.symmetric(
-                              horizontal: 14,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius:
-                                  BorderRadius.circular(20),
-                            ),
-                          ),
-                          child: const Text(
-                            "Start 1-Min Breathing",
-                            style: TextStyle(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                );
+              },
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
-            // SUPPORT TOPICS
-            // --------------------------------------------------
-
-            const Padding(
-              padding: EdgeInsets.only(left: 5),
-              child: Text(
-                "Support Topics",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
+            Text(
+              'Support Topics',
+              style: AppTextStyles.sectionTitle.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
               ),
             ),
-
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
 
             Row(
               children: [
                 Expanded(
-                  child: _SupportTopicCard(
+                  child: _TopicCard(
                     icon: Icons.psychology_outlined,
-                    iconColor: const Color(0xFFFF8EAA),
-                    title: "Anxiety\nRelief",
-                    subtitle: "5 Tools",
+                    iconColor: AppColors.primary,
+                    title: 'Anxiety\nRelief',
+                    subtitle: '5 Tools',
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              const AnxietyReliefScreen(),
+                          builder: (_) => const AnxietyReliefScreen(),
                         ),
                       );
                     },
                   ),
                 ),
-
-                const SizedBox(width: 12),
-
+                const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: _SupportTopicCard(
+                  child: _TopicCard(
                     icon: Icons.self_improvement_outlined,
-                    iconColor: const Color(0xFF56DAD1),
-                    title: "Stress Guide",
-                    subtitle: "3 Exercises",
+                    iconColor: AppColors.secondary,
+                    title: 'Stress Guide',
+                    subtitle: '3 Exercises',
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              const StressGuideScreen(),
+                          builder: (_) => const StressGuideScreen(),
                         ),
                       );
                     },
@@ -401,44 +156,39 @@ class _MentalWellbeingScreenState
               ],
             ),
 
-            const SizedBox(height: 26),
-
-            // --------------------------------------------------
-            // PROFESSIONAL CARE
-            // --------------------------------------------------
+            const SizedBox(height: AppSpacing.xl),
 
             Row(
-              mainAxisAlignment:
-                  MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(left: 5),
-                  child: Text(
-                    "Professional Care",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
+                Text(
+                  'Professional Care',
+                  style: AppTextStyles.sectionTitle.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
-
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const TherapistScreen(),
+                      ),
+                    );
+                  },
                   child: const Text(
-                    "See All",
+                    'See All',
                     style: TextStyle(
-                      fontSize: 9,
-                      color: Color(0xFFAD4866),
+                      fontSize: 10,
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 4),
-
-            // Therapist card
-            GestureDetector(
+            _ProfessionalCard(
               onTap: () {
                 Navigator.push(
                   context,
@@ -447,72 +197,11 @@ class _MentalWellbeingScreenState
                   ),
                 );
               },
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.025),
-                      blurRadius: 8,
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    const CircleAvatar(
-                      radius: 24,
-                      backgroundColor: Color(0xFFE9F0EE),
-                      child: Icon(
-                        Icons.person,
-                        color: Color(0xFF00877D),
-                      ),
-                    ),
-
-                    const SizedBox(width: 10),
-
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Find a Therapist",
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-
-                          SizedBox(height: 2),
-
-                          Text(
-                            "Connect with licensed\nexperts online.",
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: Color(0xFF9A7A83),
-                              height: 1.2,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      size: 20,
-                      color: Color(0xFF8A6670),
-                    ),
-                  ],
-                ),
-              ),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.md),
 
-            // Article
-            GestureDetector(
+            _ArticleCard(
               onTap: () {
                 Navigator.push(
                   context,
@@ -521,158 +210,244 @@ class _MentalWellbeingScreenState
                   ),
                 );
               },
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFEEF3),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // ARTICLE LABEL
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF8BE19C),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: const Text(
-                        "ARTICLE",
-                        style: TextStyle(
-                          fontSize: 8,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF277438),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    // TITLE
-                    const Text(
-                      "Managing Evening Anxiety",
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                    const SizedBox(height: 4),
-
-                    // DESCRIPTION
-                    const Text(
-                      "Simple routines for a better night's rest.",
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Color(0xFF9A7A83),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
-            // DISCLAIMER
-            // --------------------------------------------------
-
-            const Center(
+            Center(
               child: Text(
-                "This platform does not provide medical\ndiagnosis.",
+                'This platform does not provide medical\ndiagnosis.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: AppTextStyles.body.copyWith(
                   fontSize: 9,
                   fontStyle: FontStyle.italic,
-                  color: Color(0xFF9B707D),
+                  color: AppColors.textSecondary,
                   height: 1.4,
                 ),
               ),
             ),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
 
-            const Center(
+            Center(
               child: Text(
-                "Privacy Policy    Emergency Help",
-                style: TextStyle(
+                'Privacy Policy    Emergency Help',
+                style: AppTextStyles.body.copyWith(
                   fontSize: 9,
                   decoration: TextDecoration.underline,
-                  color: Color(0xFF9B6575),
+                  color: AppColors.primary,
                 ),
               ),
             ),
 
-            const SizedBox(height: 30),
-
-            // --------------------------------------------------
-            // GET HELP BUTTON
-            // --------------------------------------------------
+            const SizedBox(height: AppSpacing.xl),
 
             Align(
               alignment: Alignment.centerRight,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  // Navigate to hotline tab (index 3)
-                  if (widget.onBackToHome != null) {
-                    widget.onBackToHome!();
-                  }
-                },
+                onPressed: () => widget.onNavigate?.call(3),
                 icon: const Icon(
                   Icons.local_hospital_outlined,
-                  size: 15,
+                  size: 18,
                 ),
-                label: const Text(
-                  "Get Help Now",
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                label: const Text('Get Help Now'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00877D),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
-                  elevation: 4,
+                  elevation: 0,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 15,
-                    vertical: 11,
+                    horizontal: 18,
+                    vertical: 12,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(24),
                   ),
                 ),
               ),
             ),
-
-            const SizedBox(height: 18),
           ],
         ),
       ),
-
-      // Bottom navigation is handled by MainNavigationScreen
     );
   }
 }
 
+class _MoodCard extends StatelessWidget {
+  final String selectedMood;
+  final List<Map<String, dynamic>> moods;
+  final ValueChanged<String> onSelected;
 
-// ============================================================
-// SUPPORT TOPIC CARD
-// ============================================================
+  const _MoodCard({
+    required this.selectedMood,
+    required this.moods,
+    required this.onSelected,
+  });
 
-class _SupportTopicCard extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'How are you feeling\ntoday?',
+            style: AppTextStyles.cardTitle.copyWith(
+              fontSize: 17,
+              fontWeight: FontWeight.w600,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: moods.map((mood) {
+              final label = mood['label'] as String;
+              final icon = mood['icon'] as IconData;
+              final selected = selectedMood == label;
+
+              return GestureDetector(
+                onTap: () => onSelected(label),
+                child: Column(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: selected
+                              ? AppColors.primary
+                              : Colors.transparent,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Icon(
+                        icon,
+                        size: 20,
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 9,
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BreathingCard extends StatelessWidget {
+  final VoidCallback onPressed;
+
+  const _BreathingCard({required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: AppColors.secondary,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.secondary.withValues(alpha: 0.20),
+            blurRadius: 10,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            right: -5,
+            bottom: -15,
+            child: Icon(
+              Icons.waves_rounded,
+              size: 75,
+              color: Colors.white.withValues(alpha: 0.15),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Breathe & Reset',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 5),
+              const Text(
+                'A simple 1-minute exercise to calm your\nmind.',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  height: 1.3,
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 32,
+                child: ElevatedButton(
+                  onPressed: onPressed,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.secondary,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                  child: const Text(
+                    'Start 1-Min Breathing',
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TopicCard extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
 
-  const _SupportTopicCard({
+  const _TopicCard({
     required this.icon,
     required this.iconColor,
     required this.title,
@@ -688,14 +463,9 @@ class _SupportTopicCard extends StatelessWidget {
         height: 126,
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.025),
-              blurRadius: 8,
-            ),
-          ],
+          border: Border.all(color: AppColors.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -704,34 +474,152 @@ class _SupportTopicCard extends StatelessWidget {
               width: 31,
               height: 31,
               decoration: BoxDecoration(
-                color: iconColor.withValues(alpha: 0.18),
+                color: iconColor.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                size: 17,
-                color: iconColor,
-              ),
+              child: Icon(icon, size: 17, color: iconColor),
             ),
-
             const Spacer(),
-
             Text(
               title,
-              style: const TextStyle(
+              style: AppTextStyles.cardTitle.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 height: 1.3,
               ),
             ),
-
-            const SizedBox(height: 5),
-
+            const SizedBox(height: AppSpacing.xs),
             Text(
               subtitle,
-              style: const TextStyle(
+              style: AppTextStyles.body.copyWith(
                 fontSize: 9,
-                color: Color(0xFF9A7A83),
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfessionalCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _ProfessionalCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Row(
+          children: [
+            const CircleAvatar(
+              radius: 24,
+              backgroundColor: Color(0xFFE9F0EE),
+              child: Icon(
+                Icons.person,
+                color: AppColors.secondary,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Find a Therapist',
+                    style: AppTextStyles.cardTitle.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Connect with licensed\nexperts online.',
+                    style: AppTextStyles.body.copyWith(
+                      fontSize: 10,
+                      color: AppColors.textSecondary,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: AppColors.textSecondary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ArticleCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _ArticleCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.primary.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: AppColors.primary.withValues(alpha: 0.08),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 8,
+                vertical: 4,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.success.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Text(
+                'ARTICLE',
+                style: TextStyle(
+                  fontSize: 8,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.success,
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              'Managing Evening Anxiety',
+              style: AppTextStyles.cardTitle.copyWith(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              "Simple routines for a better night's rest.",
+              style: AppTextStyles.body.copyWith(
+                fontSize: 10,
+                color: AppColors.textSecondary,
               ),
             ),
           ],

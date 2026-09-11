@@ -1,8 +1,8 @@
-// Notification service stub — to be implemented with firebase_messaging
+// Notification service stub
 class NotificationService {
   /// Initialize notification service
   Future<void> initialize() async {
-    // TODO: Initialize firebase_messaging when added to pubspec
+    // TODO: Initialize notification service
   }
 
   /// Request notification permissions

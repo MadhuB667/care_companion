@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
@@ -19,7 +19,12 @@ import 'privacy_policy_screen.dart';
 import 'terms_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+  final ValueChanged<int>? onNavigate;
+
+  const SettingsScreen({
+    super.key,
+    this.onNavigate,
+  });
 
   void _navigate(BuildContext context, Widget screen) {
     Navigator.push(
@@ -28,6 +33,15 @@ class SettingsScreen extends StatelessWidget {
         builder: (_) => screen,
       ),
     );
+  }
+
+  void _goToHotline(BuildContext context) {
+    // Tell MainNavigationScreen to switch to the Hotline tab.
+    onNavigate?.call(3);
+
+    // Close Contact Us and Settings.
+    Navigator.of(context).pop();
+    Navigator.of(context).pop();
   }
 
   @override
@@ -45,7 +59,6 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             /// Account Settings
             const SectionHeader(
               title: "Account Settings",
@@ -53,7 +66,6 @@ class SettingsScreen extends StatelessWidget {
 
             SettingsGroup(
               children: [
-
                 SettingsTile(
                   icon: Icons.person_outline_rounded,
                   title: "Edit Profile",
@@ -83,7 +95,6 @@ class SettingsScreen extends StatelessWidget {
 
             SettingsGroup(
               children: [
-
                 SettingsTile(
                   icon: Icons.notifications_none_rounded,
                   title: "Notification Preferences",
@@ -103,7 +114,6 @@ class SettingsScreen extends StatelessWidget {
 
             SettingsGroup(
               children: [
-
                 SettingsTile(
                   icon: Icons.privacy_tip_outlined,
                   title: "Privacy Policy",
@@ -134,7 +144,6 @@ class SettingsScreen extends StatelessWidget {
 
             SettingsGroup(
               children: [
-
                 SettingsTile(
                   icon: Icons.help_outline_rounded,
                   title: "Help Center",
@@ -150,7 +159,9 @@ class SettingsScreen extends StatelessWidget {
                   showDivider: false,
                   onTap: () => _navigate(
                     context,
-                    const ContactUsScreen(),
+                    ContactUsScreen(
+                      onGoToHotline: () => _goToHotline(context),
+                    ),
                   ),
                 ),
               ],
@@ -158,6 +169,7 @@ class SettingsScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xxl),
 
+            /// Logout
             PrimaryGradientButton(
               text: "Logout",
               icon: Icons.logout_rounded,
@@ -178,14 +190,18 @@ class SettingsScreen extends StatelessWidget {
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text(
                           'Logout',
-                          style: TextStyle(color: Colors.redAccent),
+                          style: TextStyle(
+                            color: Colors.redAccent,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 );
+
                 if (confirm == true) {
-                  await FirebaseAuth.instance.signOut();
+                  await Supabase.instance.client.auth.signOut();
+
                   if (context.mounted) {
                     Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(

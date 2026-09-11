@@ -1,6 +1,10 @@
-import '../data/assessment_questions.dart';
+//import '../data/assessment_questions.dart';
 
-enum RiskLevel { low, moderate, high }
+enum RiskLevel {
+  low,
+  moderate,
+  high,
+}
 
 class RiskAssessmentResult {
   final int score;
@@ -21,67 +25,76 @@ class RiskAssessmentResult {
 }
 
 class RiskAssessmentService {
-  /// Calculate risk score from answers map {questionId: selectedOption}
-  RiskAssessmentResult calculateRisk(Map<int, String> answers) {
-    int score = 0;
+  /// Generates an educational summary from questionnaire responses.
+  ///
+  /// This does NOT calculate or claim to calculate medical breast
+  /// cancer risk. The previous weighted scoring system has been removed.
+  RiskAssessmentResult calculateRisk(
+    Map<int, String> answers, {
+    Map<int, List<String>> multipleAnswers = const {},
+  }) {
+    final bool hasSymptoms = answers[2] == 'Yes';
+    final bool symptomsChecked = answers[4] == 'Yes';
+    final bool hasPreviousCondition = answers[5] == 'Yes';
+    final bool hasFamilyHistory = answers[7] == 'Yes';
 
-    for (final question in assessmentQuestions) {
-      final answer = answers[question.id];
-      if (answer == 'Yes') {
-        score += question.weight;
-      }
+    final List<String> recommendations = [];
+
+    String summary;
+
+    if (hasSymptoms && !symptomsChecked) {
+      summary =
+          'You reported breast changes or symptoms that have not yet been checked by a healthcare professional. New or persistent breast changes should be evaluated by a healthcare professional.';
+      
+      recommendations.add(
+        'Arrange an appointment with a healthcare professional to discuss your symptoms.',
+      );
+      recommendations.add(
+        'Seek medical advice promptly if a new or persistent breast change concerns you.',
+      );
+    } else if (hasSymptoms) {
+      summary =
+          'You reported breast changes or symptoms and indicated that they have been checked by a healthcare professional. Continue following the advice and follow-up recommended by your healthcare team.';
+
+      recommendations.add(
+        'Continue any follow-up recommended by your healthcare professional.',
+      );
+      recommendations.add(
+        'Keep track of any new or persistent changes and report them when appropriate.',
+      );
+    } else {
+      summary =
+          'Your questionnaire did not identify any current breast symptoms. Continue being aware of changes in your breast health and discuss appropriate screening with a healthcare professional.';
+
+      recommendations.add(
+        'Stay aware of any new or persistent breast changes.',
+      );
+      recommendations.add(
+        'Discuss appropriate breast screening with your healthcare professional.',
+      );
     }
 
-    final maxScore = assessmentQuestions.fold<int>(
-      0,
-      (sum, q) => sum + q.weight,
+    if (hasPreviousCondition) {
+      recommendations.add(
+        'Tell your healthcare professional about your previous breast condition during relevant appointments.',
+      );
+    }
+
+    if (hasFamilyHistory) {
+      recommendations.add(
+        'Discuss your family history of breast or ovarian cancer with a healthcare professional.',
+      );
+    }
+
+    recommendations.add(
+      'Use this questionnaire as an educational tool, not as a diagnosis.',
     );
 
-    final RiskLevel level;
-    final String summary;
-    final List<String> recommendations;
-
-    final double ratio = maxScore > 0 ? score / maxScore : 0;
-
-    if (ratio < 0.33) {
-      level = RiskLevel.low;
-      summary =
-          'Based on your responses, your current risk indicators appear to be in the lower range. Continue with regular screenings and healthy lifestyle practices.';
-      recommendations = [
-        'Schedule annual clinical breast exams',
-        'Perform monthly self-examinations',
-        'Maintain a healthy, balanced diet',
-        'Stay physically active — aim for 30 min/day',
-        'Limit alcohol consumption',
-      ];
-    } else if (ratio < 0.66) {
-      level = RiskLevel.moderate;
-      summary =
-          'Your responses indicate some risk factors that warrant closer attention. We recommend consulting with a healthcare professional for a personalized screening plan.';
-      recommendations = [
-        'Consult your doctor about screening frequency',
-        'Consider genetic counseling if family history exists',
-        'Schedule a mammogram as advised by your doctor',
-        'Monitor and manage hormonal factors',
-        'Adopt stress management practices',
-      ];
-    } else {
-      level = RiskLevel.high;
-      summary =
-          'Your responses indicate multiple risk factors. Please consult a healthcare professional promptly for a comprehensive evaluation and personalized care plan.';
-      recommendations = [
-        'Seek immediate consultation with an oncologist',
-        'Discuss genetic testing options (BRCA1/BRCA2)',
-        'Get a comprehensive mammogram / MRI',
-        'Explore preventive medications with your doctor',
-        'Connect with a breast cancer support group',
-      ];
-    }
-
     return RiskAssessmentResult(
-      score: score,
-      maxScore: maxScore,
-      riskLevel: level,
+      // The old numerical scoring system has intentionally been removed.
+      score: 0,
+      maxScore: 0,
+      riskLevel: RiskLevel.low,
       summary: summary,
       recommendations: recommendations,
     );
@@ -90,11 +103,11 @@ class RiskAssessmentService {
   String riskLevelLabel(RiskLevel level) {
     switch (level) {
       case RiskLevel.low:
-        return 'Lower Risk';
+        return 'Educational Guidance';
       case RiskLevel.moderate:
-        return 'Moderate Risk';
+        return 'Educational Guidance';
       case RiskLevel.high:
-        return 'Higher Risk';
+        return 'Educational Guidance';
     }
   }
 }

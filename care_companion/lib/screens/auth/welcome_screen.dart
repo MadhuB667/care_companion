@@ -25,11 +25,18 @@ class WelcomeScreen extends StatelessWidget {
         title: "CareCompanion",
         showBackButton: false,
         showProfile: true,
+
+        // --------------------------------------------------
+        // PROFILE → SETTINGS
+        // --------------------------------------------------
+
         onProfilePressed: () {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => const SettingsScreen(),
+              builder: (_) => SettingsScreen(
+                onNavigate: onNavigate,
+              ),
             ),
           );
         },
@@ -41,6 +48,10 @@ class WelcomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: AppSpacing.md),
+
+            // ============================================================
+            // WELCOME HEADER
+            // ============================================================
 
             Center(
               child: Column(
@@ -66,9 +77,9 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
+            // ============================================================
             // BREAST CANCER CARD
-            // --------------------------------------------------
+            // ============================================================
 
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
@@ -155,9 +166,9 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
+            // ============================================================
             // MENTAL HEALTH CARD
-            // --------------------------------------------------
+            // ============================================================
 
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),

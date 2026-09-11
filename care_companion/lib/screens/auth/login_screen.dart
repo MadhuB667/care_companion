@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
+import '../home/main_navigation_screen.dart';
 import 'otp_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -24,13 +26,16 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _sendOtp() async {
     final phone = _phoneController.text.trim();
 
-    // Validate phone number
     if (phone.isEmpty) {
       _showError('Please enter your mobile number.');
       return;
     }
-    if (phone.length != 10 || !RegExp(r'^[6-9]\d{9}$').hasMatch(phone)) {
-      _showError('Please enter a valid 10-digit Indian mobile number.');
+
+    if (phone.length != 10 ||
+        !RegExp(r'^[6-9]\d{9}$').hasMatch(phone)) {
+      _showError(
+        'Please enter a valid 10-digit Indian mobile number.',
+      );
       return;
     }
 
@@ -42,7 +47,9 @@ class _LoginScreenState extends State<LoginScreen> {
       phoneNumber: phoneNumber,
       codeSent: (verificationId) {
         if (!mounted) return;
+
         setState(() => _isLoading = false);
+
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -55,9 +62,22 @@ class _LoginScreenState extends State<LoginScreen> {
       },
       verificationFailed: (e) {
         if (!mounted) return;
+
         setState(() => _isLoading = false);
-        _showError(e.message ?? 'Verification failed. Please try again.');
+
+        _showError(
+          e.message ?? 'Verification failed. Please try again.',
+        );
       },
+    );
+  }
+
+  void _skipLoginForDemo() {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const MainNavigationScreen(),
+      ),
     );
   }
 
@@ -85,7 +105,10 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const SizedBox(height: 40),
 
-                /// LOGO SECTION
+                // -----------------------------------------
+                // LOGO
+                // -----------------------------------------
+
                 Container(
                   width: 110,
                   height: 110,
@@ -114,7 +137,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 28),
 
-                /// APP NAME
+                // -----------------------------------------
+                // APP NAME
+                // -----------------------------------------
+
                 const Text(
                   'CareCompanion',
                   style: TextStyle(
@@ -136,7 +162,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 70),
 
-                /// MOBILE LABEL
+                // -----------------------------------------
+                // MOBILE LABEL
+                // -----------------------------------------
+
                 const Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -152,13 +181,20 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 12),
 
-                /// PHONE INPUT
+                // -----------------------------------------
+                // PHONE INPUT
+                // -----------------------------------------
+
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFF6F8),
                     borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: const Color(0xFFEADADF)),
+                    border: Border.all(
+                      color: const Color(0xFFEADADF),
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -199,13 +235,18 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 36),
 
-                /// LOGIN BUTTON
+                // -----------------------------------------
+                // LOGIN BUTTON
+                // -----------------------------------------
+
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _sendOtp,
                     style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 18,
+                      ),
                       backgroundColor: const Color(0xFF964261),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(22),
@@ -231,9 +272,63 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 90),
+                // -----------------------------------------
+                // DEBUG DEMO LOGIN
+                // -----------------------------------------
 
-                /// FOOTER
+                if (kDebugMode) ...[
+                  const SizedBox(height: 18),
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: _isLoading
+                          ? null
+                          : _skipLoginForDemo,
+                      icon: const Icon(
+                        Icons.play_arrow_rounded,
+                        color: Color(0xFF964261),
+                      ),
+                      label: const Text(
+                        'Skip Login (Demo)',
+                        style: TextStyle(
+                          color: Color(0xFF964261),
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 16,
+                        ),
+                        side: const BorderSide(
+                          color: Color(0xFFEADADF),
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(22),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  const Text(
+                    'Demo mode — available only during development',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: Colors.black45,
+                    ),
+                  ),
+                ],
+
+                const SizedBox(height: 70),
+
+                // -----------------------------------------
+                // FOOTER
+                // -----------------------------------------
+
                 const Text(
                   "By continuing, you agree to CareCompanion's Terms of Service and Privacy Policy.",
                   textAlign: TextAlign.center,
@@ -246,7 +341,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 30),
 
-                /// SECURITY ICONS
+                // -----------------------------------------
+                // SECURITY ICONS
+                // -----------------------------------------
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

@@ -2,26 +2,27 @@ class AssessmentQuestion {
   final int id;
   final String question;
   final List<String> options;
-  final int weight;
 
-  /// Determines which question should appear next based on
-  /// the selected answer.
+  /// Whether the user can select more than one option.
+  final bool allowMultiple;
+
+  /// Determines the next question based on the selected answer.
   ///
-  /// Example:
+  /// For example:
   /// {
-  ///   "Yes": 2,
-  ///   "No": 3,
+  ///   "Yes": 3,
+  ///   "No": 5,
   /// }
   ///
-  /// If an answer isn't present in this map, the questionnaire
-  /// follows the normal sequential order.
+  /// If an answer isn't present, the questionnaire continues
+  /// to the next question in the list.
   final Map<String, int> nextQuestionByAnswer;
 
   const AssessmentQuestion({
     required this.id,
     required this.question,
     required this.options,
-    required this.weight,
+    this.allowMultiple = false,
     this.nextQuestionByAnswer = const {},
   });
 }

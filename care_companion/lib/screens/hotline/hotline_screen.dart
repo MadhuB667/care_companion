@@ -10,39 +10,72 @@ import '../../widgets/sections/support_section.dart';
 import '../settings/settings_screen.dart';
 
 class HotlineScreen extends StatelessWidget {
-  const HotlineScreen({super.key});
+  final ValueChanged<int>? onNavigate;
+
+  const HotlineScreen({
+    super.key,
+    this.onNavigate,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
 
+      // ============================================================
+      // APP BAR
+      // ============================================================
+
       appBar: CustomAppBar(
         title: "Emergency & Support",
         showProfile: true,
+
         onProfilePressed: () {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => const SettingsScreen(),
+              builder: (_) => SettingsScreen(
+                onNavigate: onNavigate,
+              ),
             ),
           );
         },
       ),
 
+      // ============================================================
+      // BODY
+      // ============================================================
+
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.screenPadding),
+        padding: const EdgeInsets.all(
+          AppSpacing.screenPadding,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // ========================================================
+            // EMERGENCY
+            // ========================================================
 
             const EmergencyCard(),
 
-            const SizedBox(height: AppSpacing.sectionSpacing),
+            const SizedBox(
+              height: AppSpacing.sectionSpacing,
+            ),
+
+            // ========================================================
+            // DOCTOR SUPPORT
+            // ========================================================
 
             const DoctorCard(),
 
-            const SizedBox(height: AppSpacing.sectionSpacing),
+            const SizedBox(
+              height: AppSpacing.sectionSpacing,
+            ),
+
+            // ========================================================
+            // MENTAL HEALTH HOTLINES
+            // ========================================================
 
             SupportSection(
               title: "Mental Health Hotlines",
@@ -69,7 +102,13 @@ class HotlineScreen extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: AppSpacing.sectionSpacing),
+            const SizedBox(
+              height: AppSpacing.sectionSpacing,
+            ),
+
+            // ========================================================
+            // BLOOD DONATION
+            // ========================================================
 
             SupportSection(
               title: "Blood Donation Centres",
@@ -96,7 +135,13 @@ class HotlineScreen extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: AppSpacing.sectionSpacing),
+            const SizedBox(
+              height: AppSpacing.sectionSpacing,
+            ),
+
+            // ========================================================
+            // CANCER TREATMENT HOSPITALS
+            // ========================================================
 
             SupportSection(
               title: "Cancer Treatment Hospitals",
@@ -129,11 +174,19 @@ class HotlineScreen extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: AppSpacing.sectionSpacing),
+            const SizedBox(
+              height: AppSpacing.sectionSpacing,
+            ),
+
+            // ========================================================
+            // DISCLAIMER
+            // ========================================================
 
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: const EdgeInsets.all(
+                AppSpacing.lg,
+              ),
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
@@ -142,8 +195,10 @@ class HotlineScreen extends StatelessWidget {
                 ),
               ),
               child: const Text(
-                "This platform does not provide medical diagnosis or emergency medical services.\n\n"
-                "Always contact your nearest emergency service during a medical emergency.",
+                "This platform does not provide medical diagnosis "
+                "or emergency medical services.\n\n"
+                "Always contact your nearest emergency service "
+                "during a medical emergency.",
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body,
               ),

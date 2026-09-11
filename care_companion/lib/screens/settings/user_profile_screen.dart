@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
+import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 
 class UserProfileScreen extends StatefulWidget {
@@ -24,15 +24,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   }
 
   Future<void> _loadProfile() async {
-    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final uid = Supabase.instance.client.auth.currentUser?.id;
     if (uid != null) {
-      final doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .get();
+      final profile = await FirestoreService().getUserProfile(uid);
       if (mounted) {
         setState(() {
-          _userData = doc.data();
+          _userData = profile;
           _isLoading = false;
         });
       }
