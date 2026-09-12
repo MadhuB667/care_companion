@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
@@ -6,17 +7,51 @@ import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
 import '../settings/settings_screen.dart';
+import 'self_exam_guide_screen.dart';
+import 'understanding_risks_screen.dart';
 
 class PreventionAwarenessScreen extends StatelessWidget {
   const PreventionAwarenessScreen({super.key});
+
+  Future<void> _findOncologist(BuildContext context) async {
+    final uri = Uri.parse(
+      'https://www.google.com/maps/search/oncologist+near+me',
+    );
+
+    try {
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!launched && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Unable to open Maps. Please search for an oncology specialist nearby.',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Unable to open Maps. Please search for an oncology specialist nearby.',
+            ),
+          ),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFDF9FA),
-
       appBar: CustomAppBar(
-        title: "Resources",
+        title: 'Resources',
         showBackButton: true,
         showProfile: true,
         onProfilePressed: () {
@@ -28,83 +63,84 @@ class PreventionAwarenessScreen extends StatelessWidget {
           );
         },
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // --------------------------------------------------
-            // PAGE TITLE
-            // --------------------------------------------------
-
             const Text(
-              "Awareness & Care",
+              'Awareness & Care',
               style: AppTextStyles.pageTitle,
             ),
 
             const SizedBox(height: AppSpacing.sm),
 
             const Text(
-              "Early detection is one of the most powerful tools "
-              "for protecting your health. Learn about risk factors, "
-              "self-awareness, and screening.",
+              'Early detection is one of the most powerful tools '
+              'for protecting your health. Learn about risk factors, '
+              'self-awareness, and screening.',
               style: AppTextStyles.body,
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
             // UNDERSTANDING RISKS
-            // --------------------------------------------------
-
             _ResourceCard(
               icon: Icons.info_outline,
               iconColor: AppColors.primary,
-              title: "Understanding Risks",
+              title: 'Understanding Risks',
               description:
-                  "Identify lifestyle factors, genetics, and "
-                  "environmental variables that may influence "
-                  "long-term breast health.",
-              actionText: "LEARN MORE",
-              onPressed: () {},
+                  'Learn about factors that may influence breast '
+                  'cancer risk, including age, family history, '
+                  'genetics, and lifestyle.',
+              actionText: 'LEARN MORE',
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const UnderstandingRisksScreen(),
+                  ),
+                );
+              },
             ),
 
             const SizedBox(height: AppSpacing.lg),
 
-            // --------------------------------------------------
-            // SELF-EXAM GUIDE
-            // --------------------------------------------------
-
+            // BREAST SELF-AWARENESS
             _ResourceCard(
               icon: Icons.accessibility_new,
               iconColor: const Color(0xFF55CFC7),
-              title: "Self-Exam Guide",
+              title: 'Breast Self-Awareness',
               description:
-                  "A step-by-step interactive walkthrough on "
-                  "how to perform monthly checks with confidence.",
-              actionText: "START GUIDE",
-              onPressed: () {},
+                  'Learn how to become familiar with the normal '
+                  'look and feel of your breasts and recognise '
+                  'changes that should be checked.',
+              actionText: 'START GUIDE',
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const SelfExamGuideScreen(),
+                  ),
+                );
+              },
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
             // MYTH VS FACT
-            // --------------------------------------------------
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  "Myth vs. Fact",
+                  'Myth vs. Fact',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 Text(
-                  "3 CARDS REMAINING",
+                  '3 CARDS REMAINING',
                   style: TextStyle(
                     fontSize: 9,
                     color: AppColors.primary,
@@ -117,50 +153,43 @@ class PreventionAwarenessScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
 
             _MythFactCard(
-              label: "MYTH",
-              text: "Deodorants cause breast cancer.",
+              label: 'MYTH',
+              text: 'Deodorants cause breast cancer.',
               isFact: false,
             ),
 
             const SizedBox(height: AppSpacing.sm),
 
             _MythFactCard(
-              label: "MYTH",
-              text: "Only family history matters.",
+              label: 'MYTH',
+              text: 'Only family history matters.',
               isFact: false,
             ),
 
             const SizedBox(height: AppSpacing.sm),
 
             _MythFactCard(
-              label: "THE FACT",
+              label: 'THE FACT',
               text:
-                  "While family history can increase risk, "
-                  "many breast cancer cases occur in women "
-                  "without a family history.",
+                  'Family history is one factor among many. '
+                  'Breast cancer can also occur in people without '
+                  'a known family history.',
               isFact: true,
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
             // FIND ONCOLOGIST
-            // --------------------------------------------------
-
             PrimaryGradientButton(
-              text: "Find Oncologist",
-              onPressed: () {},
+              text: 'Find Oncologist',
+              onPressed: () => _findOncologist(context),
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
-            // --------------------------------------------------
-            // DISCLAIMER
-            // --------------------------------------------------
-
             const Center(
               child: Text(
-                "This platform does not provide medical\ndiagnosis.",
+                'This platform does not provide medical\ndiagnosis.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 9,
@@ -175,7 +204,7 @@ class PreventionAwarenessScreen extends StatelessWidget {
 
             const Center(
               child: Text(
-                "Privacy Policy    Terms of Service    Emergency Help",
+                'Privacy Policy    Terms of Service    Emergency Help',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 9,
@@ -322,9 +351,7 @@ class _MythFactCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: isFact
-            ? const Color(0xFFF0FAF8)
-            : Colors.white,
+        color: isFact ? const Color(0xFFF0FAF8) : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: isFact
             ? Border.all(

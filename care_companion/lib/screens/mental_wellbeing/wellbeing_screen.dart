@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../settings/settings_screen.dart';
+import '../settings/privacy_policy_screen.dart';
 import 'anxiety_relief_screen.dart';
 import 'stress_guide_screen.dart';
 import 'breathing_screen.dart';
@@ -51,6 +53,34 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
       'icon': Icons.sentiment_dissatisfied_outlined,
     },
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadMood();
+  }
+
+  Future<void> _loadMood() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedMood = prefs.getString('selected_mood');
+
+    if (!mounted) return;
+
+    setState(() {
+      selectedMood = savedMood;
+    });
+  }
+
+  Future<void> _saveMood(String mood) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('selected_mood', mood);
+
+    if (!mounted) return;
+
+    setState(() {
+      selectedMood = mood;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -107,11 +137,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
             _MoodCard(
               selectedMood: selectedMood,
               moods: moods,
-              onSelected: (mood) {
-                setState(() {
-                  selectedMood = mood;
-                });
-              },
+              onSelected: _saveMood,
             ),
 
             const SizedBox(height: AppSpacing.xl),
@@ -250,13 +276,69 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
             const SizedBox(height: AppSpacing.sm),
 
             Center(
-              child: Text(
-                'Privacy Policy    Emergency Help',
-                style: AppTextStyles.body.copyWith(
-                  fontSize: 9,
-                  decoration: TextDecoration.underline,
-                  color: AppColors.primary,
-                ),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const PrivacyPolicyScreen(),
+                        ),
+                      );
+                    },
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                      ),
+                      minimumSize: Size.zero,
+                      tapTargetSize:
+                          MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: const Text(
+                      'Privacy Policy',
+                      style: TextStyle(
+                        fontSize: 9,
+                        decoration: TextDecoration.underline,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 6,
+                    ),
+                    child: Text(
+                      '  •  ',
+                      style: TextStyle(
+                        fontSize: 9,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      widget.onNavigate?.call(3);
+                    },
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                      ),
+                      minimumSize: Size.zero,
+                      tapTargetSize:
+                          MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: const Text(
+                      'Emergency Help',
+                      style: TextStyle(
+                        fontSize: 9,
+                        decoration: TextDecoration.underline,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -265,7 +347,9 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: ElevatedButton.icon(
-                onPressed: () => widget.onNavigate?.call(3),
+                onPressed: () {
+                  widget.onNavigate?.call(3);
+                },
                 icon: const Icon(
                   Icons.local_hospital_outlined,
                   size: 18,
@@ -327,10 +411,8 @@ class _MoodCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-
           Row(
-            mainAxisAlignment:
-                MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: moods.map((mood) {
               final label = mood['label'] as String;
               final icon = mood['icon'] as IconData;
@@ -341,8 +423,9 @@ class _MoodCard extends StatelessWidget {
                 child: Column(
                   children: [
                     AnimatedContainer(
-                      duration:
-                          const Duration(milliseconds: 180),
+                      duration: const Duration(
+                        milliseconds: 180,
+                      ),
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
@@ -385,7 +468,6 @@ class _MoodCard extends StatelessWidget {
               );
             }).toList(),
           ),
-
           if (selectedMood != null) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -442,8 +524,7 @@ class _BreathingCard extends StatelessWidget {
             ),
           ),
           Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
                 'Breathe & Reset',
@@ -469,17 +550,13 @@ class _BreathingCard extends StatelessWidget {
                   onPressed: onPressed,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor:
-                        AppColors.secondary,
+                    foregroundColor: AppColors.secondary,
                     elevation: 0,
-                    padding:
-                        const EdgeInsets.symmetric(
+                    padding: const EdgeInsets.symmetric(
                       horizontal: 14,
                     ),
-                    shape:
-                        RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(20),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
                     ),
                   ),
                   child: const Text(
@@ -529,8 +606,7 @@ class _TopicCard extends StatelessWidget {
           ),
         ),
         child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               width: 31,
@@ -605,13 +681,11 @@ class _ProfessionalCard extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Find a Therapist',
-                    style:
-                        AppTextStyles.cardTitle.copyWith(
+                    style: AppTextStyles.cardTitle.copyWith(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -666,8 +740,7 @@ class _ArticleCard extends StatelessWidget {
           ),
         ),
         child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               padding: const EdgeInsets.symmetric(
@@ -678,8 +751,7 @@ class _ArticleCard extends StatelessWidget {
                 color: AppColors.success.withValues(
                   alpha: 0.18,
                 ),
-                borderRadius:
-                    BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: const Text(
                 'ARTICLE',

@@ -10,6 +10,8 @@ import '../../widgets/cards/treatment_card.dart';
 import '../settings/settings_screen.dart';
 import 'prevention_awareness_screen.dart';
 import 'risk_intro_screen.dart';
+import 'survivorship_screen.dart';
+import 'treatment_support_screen.dart';
 
 class BreastCancerScreen extends StatelessWidget {
   final VoidCallback? onBackToHome;
@@ -58,7 +60,6 @@ class BreastCancerScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
 
-            // BREAST HEALTH ASSESSMENT CARD
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
@@ -122,7 +123,8 @@ class BreastCancerScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => const RiskIntroScreen(),
+                                builder: (_) =>
+                                    const RiskIntroScreen(),
                               ),
                             );
                           },
@@ -136,13 +138,13 @@ class BreastCancerScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            // PREVENTION & AWARENESS
             GestureDetector(
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const PreventionAwarenessScreen(),
+                    builder: (_) =>
+                        const PreventionAwarenessScreen(),
                   ),
                 );
               },
@@ -158,7 +160,6 @@ class BreastCancerScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.lg),
 
-            // DURING TREATMENT
             TreatmentCard(
               imagePath: 'assets/images/treatment.jpg',
               category: 'Support',
@@ -166,32 +167,56 @@ class BreastCancerScreen extends StatelessWidget {
               description:
                   'Guidance for treatment journeys, recovery care, '
                   'medication reminders, nutrition, and emotional wellness.',
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => TreatmentSupportScreen(
+                      onNavigate: onNavigate,
+                    ),
+                  ),
+                );
+              },
             ),
 
             const SizedBox(height: AppSpacing.lg),
 
-            // SURVIVORSHIP
-            const SupportCard(
-              icon: Icons.favorite,
-              iconColor: AppColors.primary,
-              title: 'Survivorship',
-              description:
-                  'Support for rebuilding confidence, lifestyle recovery, '
-                  'long-term monitoring, and emotional care.',
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => SurvivorshipScreen(
+                      onNavigate: onNavigate,
+                    ),
+                  ),
+                );
+              },
+              child: const SupportCard(
+                icon: Icons.favorite,
+                iconColor: AppColors.primary,
+                title: 'Survivorship',
+                description:
+                    'Support for rebuilding confidence, lifestyle recovery, '
+                    'long-term monitoring, and emotional care.',
+              ),
             ),
 
             const SizedBox(height: AppSpacing.lg),
 
-            // MENTAL WELLBEING
-            const SupportCard(
-              icon: Icons.psychology,
-              iconColor: AppColors.primary,
-              title: 'Mental Wellbeing',
-              description:
-                  'Emotional support resources, stress management tools, '
-                  'guided breathing exercises, and mental wellbeing guidance '
-                  'throughout recovery.',
+            GestureDetector(
+              onTap: () {
+                onNavigate?.call(2);
+              },
+              child: const SupportCard(
+                icon: Icons.psychology,
+                iconColor: AppColors.primary,
+                title: 'Mental Wellbeing',
+                description:
+                    'Emotional support resources, stress management tools, '
+                    'guided breathing exercises, and mental wellbeing guidance '
+                    'throughout recovery.',
+              ),
             ),
 
             const SizedBox(height: AppSpacing.xl),

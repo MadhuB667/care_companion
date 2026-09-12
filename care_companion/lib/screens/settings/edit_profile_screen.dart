@@ -1,4 +1,4 @@
-
+//import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,8 +9,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
-import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../services/firestore_service.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -21,6 +21,7 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
+
   final _nameController = TextEditingController();
   final _ageController = TextEditingController();
   final _emailController = TextEditingController();
@@ -32,7 +33,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   bool _isLoading = true;
   bool _isSaving = false;
   bool _isUploadingPhoto = false;
-
   bool _locationEnabled = false;
   bool _locationLoading = false;
 
@@ -64,60 +64,50 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
-  // ---------------------------------------------------------------------------
-  // LOAD PROFILE
-  // ---------------------------------------------------------------------------
-
   Future<void> _loadProfile() async {
     try {
       final user = Supabase.instance.client.auth.currentUser;
 
       if (user == null) {
         if (mounted) {
-          setState(() {
-            _isLoading = false;
-          });
+          setState(() => _isLoading = false);
         }
         return;
       }
 
-      final profile = await FirestoreService().getUserProfile(user.id);
+      final profile =
+          await FirestoreService().getUserProfile(user.id);
 
       if (profile != null && mounted) {
-        _nameController.text = profile['name']?.toString() ?? '';
-        _ageController.text = profile['age']?.toString() ?? '';
-        _emailController.text = profile['email']?.toString() ?? '';
+        _nameController.text =
+            profile['name']?.toString() ?? '';
+
+        _ageController.text =
+            profile['age']?.toString() ?? '';
+
+        _emailController.text =
+            profile['email']?.toString() ?? '';
 
         final bloodGroup =
             profile['bloodGroup']?.toString() ??
-            profile['blood_group']?.toString();
+                profile['blood_group']?.toString();
 
         if (_bloodGroups.contains(bloodGroup)) {
           _selectedBloodGroup = bloodGroup;
         }
 
-        // Load the private Supabase Storage image using its saved path.
-        final imagePath =
-            profile['profile_image_path']?.toString() ??
-            profile['profileImagePath']?.toString();
+        final imageUrl =
+            profile['profile_picture_url']?.toString() ??
+                profile['profilePictureUrl']?.toString() ??
+                profile['avatar_url']?.toString();
 
-        if (imagePath != null && imagePath.isNotEmpty) {
-          await _loadProfileImageFromStorage(imagePath);
-        } else {
-          // Keep compatibility with an older profile URL if one exists.
-          final oldImageUrl =
-              profile['profile_picture_url']?.toString() ??
-              profile['profilePictureUrl']?.toString() ??
-              profile['avatar_url']?.toString();
-
-          if (oldImageUrl != null && oldImageUrl.isNotEmpty) {
-            _profileImageUrl = oldImageUrl;
-          }
+        if (imageUrl != null && imageUrl.isNotEmpty) {
+          _profileImageUrl = imageUrl;
         }
 
         final locationValue =
             profile['location_enabled'] ??
-            profile['locationEnabled'];
+                profile['locationEnabled'];
 
         if (locationValue is bool) {
           _locationEnabled = locationValue;
@@ -136,31 +126,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       }
     } finally {
       if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
+        setState(() => _isLoading = false);
       }
-    }
-  }
-
-  Future<void> _loadProfileImageFromStorage(String imagePath) async {
-    try {
-      final supabase = Supabase.instance.client;
-
-      final signedUrl = await supabase.storage
-          .from('profile-images')
-          .createSignedUrl(
-            imagePath,
-            60 * 60,
-          );
-
-      if (!mounted) return;
-
-      setState(() {
-        _profileImageUrl = signedUrl;
-      });
-    } catch (e) {
-      debugPrint('Unable to load profile image: $e');
     }
   }
 
@@ -244,50 +211,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
           );
 
-      // Save the PRIVATE storage path, not a public URL.
+      final publicUrl = supabase.storage
+          .from('profile-images')
+          .getPublicUrl(storagePath);
+
       await supabase
           .from('profiles')
           .update({
-            'profile_image_path': storagePath,
+            'profile_picture_url': publicUrl,
           })
           .eq('id', user.id);
-
-      // Generate a temporary signed URL so the private image can be displayed.
-      final signedUrl = await supabase.storage
-          .from('profile-images')
-          .createSignedUrl(
-            storagePath,
-            60 * 60,
-          );
 
       if (!mounted) return;
 
       setState(() {
-        _profileImageUrl = signedUrl;
+        _profileImageUrl = publicUrl;
       });
 
       _showMessage(
         'Profile picture updated successfully.',
       );
-    } on StorageException catch (e) {
-      if (!mounted) return;
-
-      _showMessage(
-        'Unable to upload profile picture: ${e.message}',
-        isError: true,
-      );
-    } on PostgrestException catch (e) {
-      if (!mounted) return;
-
-      _showMessage(
-        'Image uploaded, but the profile could not be updated: ${e.message}',
-        isError: true,
-      );
     } catch (e) {
       if (!mounted) return;
 
       _showMessage(
-        'Unable to save your profile picture. Please try again.',
+        'Profile picture selected, but could not be saved online. '
+        'Please check the profile-images storage setup.',
         isError: true,
       );
     } finally {
@@ -303,15 +252,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final parts = fileName.split('.');
 
     if (parts.length > 1) {
-      final extension = parts.last.toLowerCase();
-
-      if (extension == 'png' ||
-          extension == 'jpg' ||
-          extension == 'jpeg' ||
-          extension == 'webp' ||
-          extension == 'gif') {
-        return extension;
-      }
+      return parts.last.toLowerCase();
     }
 
     return 'jpg';
@@ -321,10 +262,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     switch (extension) {
       case 'png':
         return 'image/png';
+
       case 'webp':
         return 'image/webp';
+
       case 'gif':
         return 'image/gif';
+
       case 'jpg':
       case 'jpeg':
       default:
@@ -358,7 +302,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           await Geolocator.checkPermission();
 
       if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
+        permission =
+            await Geolocator.requestPermission();
       }
 
       if (permission == LocationPermission.denied) {
@@ -374,8 +319,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         return;
       }
 
-      final position = await Geolocator.getCurrentPosition();
+      final position =
+          await Geolocator.getCurrentPosition();
 
+      // We only use this to confirm that location access works.
+      // We do not store the user's exact coordinates.
       debugPrint(
         'Location permission enabled: '
         '${position.latitude}, ${position.longitude}',
@@ -386,6 +334,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       setState(() {
         _locationEnabled = true;
       });
+
+      // Save the location preference immediately.
+      await _saveLocationPreference(true);
+
+      if (!mounted) return;
 
       _showMessage(
         'Location access enabled successfully.',
@@ -403,6 +356,66 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           _locationLoading = false;
         });
       }
+    }
+  }
+
+  Future<void> _disableLocation() async {
+    if (_locationLoading) return;
+
+    setState(() {
+      _locationLoading = true;
+      _locationEnabled = false;
+    });
+
+    try {
+      await _saveLocationPreference(false);
+
+      if (!mounted) return;
+
+      _showMessage(
+        'Location access disabled.',
+      );
+    } catch (_) {
+      if (!mounted) return;
+
+      _showMessage(
+        'Could not update location preference.',
+        isError: true,
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _locationLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _saveLocationPreference(
+    bool enabled,
+  ) async {
+    final user =
+        Supabase.instance.client.auth.currentUser;
+
+    if (user == null) {
+      return;
+    }
+
+    try {
+      await Supabase.instance.client
+          .from('profiles')
+          .update({
+            'location_enabled': enabled,
+          })
+          .eq('id', user.id);
+    } catch (e) {
+      // The location preference is optional.
+      //
+      // Do not break the rest of the profile screen if
+      // the location_enabled column is not available yet.
+      debugPrint(
+        'Unable to save location preference: $e',
+      );
     }
   }
 
@@ -474,7 +487,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       return;
     }
 
-    final user = Supabase.instance.client.auth.currentUser;
+    final user =
+        Supabase.instance.client.auth.currentUser;
 
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -503,17 +517,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         email: _emailController.text.trim(),
       );
 
-      // Save location preference separately.
-      try {
-        await Supabase.instance.client
-            .from('profiles')
-            .update({
-              'location_enabled': _locationEnabled,
-            })
-            .eq('id', user.id);
-      } catch (_) {
-        // Optional column. Do not fail the entire profile save.
-      }
+      // Save location preference as part of the profile as well.
+      // Only the enabled/disabled preference is stored.
+      await _saveLocationPreference(
+        _locationEnabled,
+      );
 
       if (!mounted) return;
 
@@ -570,10 +578,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
+
       appBar: const CustomAppBar(
         title: 'Edit Profile',
         showBackButton: true,
       ),
+
       body: _isLoading
           ? const Center(
               child: CircularProgressIndicator(
@@ -582,13 +592,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             )
           : Form(
               key: _formKey,
+
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(
                   AppSpacing.lg,
                 ),
+
                 child: Column(
                   crossAxisAlignment:
                       CrossAxisAlignment.start,
+
                   children: [
                     // ---------------------------------------------------------
                     // PROFILE PHOTO
@@ -601,6 +614,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           Container(
                             width: 120,
                             height: 120,
+
                             decoration: BoxDecoration(
                               color: AppColors.surface,
                               shape: BoxShape.circle,
@@ -609,44 +623,57 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 width: 2,
                               ),
                             ),
+
                             child: ClipOval(
                               child: _buildProfileImage(),
                             ),
                           ),
+
                           Positioned(
                             right: -2,
                             bottom: -2,
+
                             child: GestureDetector(
                               onTap: _isUploadingPhoto
                                   ? null
                                   : _pickProfilePhoto,
+
                               child: Container(
                                 width: 40,
                                 height: 40,
+
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary,
+                                  color:
+                                      AppColors.primary,
                                   shape: BoxShape.circle,
                                   border: Border.all(
                                     color: Colors.white,
                                     width: 3,
                                   ),
                                 ),
-                                child: _isUploadingPhoto
-                                    ? const Padding(
-                                        padding:
-                                            EdgeInsets.all(9),
-                                        child:
-                                            CircularProgressIndicator(
-                                          color: Colors.white,
-                                          strokeWidth: 2,
-                                        ),
-                                      )
-                                    : const Icon(
-                                        Icons
-                                            .camera_alt_rounded,
-                                        color: Colors.white,
-                                        size: 19,
-                                      ),
+
+                                child:
+                                    _isUploadingPhoto
+                                        ? const Padding(
+                                            padding:
+                                                EdgeInsets.all(
+                                              9,
+                                            ),
+                                            child:
+                                                CircularProgressIndicator(
+                                              color:
+                                                  Colors.white,
+                                              strokeWidth:
+                                                  2,
+                                            ),
+                                          )
+                                        : const Icon(
+                                            Icons
+                                                .camera_alt_rounded,
+                                            color:
+                                                Colors.white,
+                                            size: 19,
+                                          ),
                               ),
                             ),
                           ),
@@ -662,7 +689,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color:
+                              AppColors.textSecondary,
                         ),
                       ),
                     ),
@@ -672,7 +700,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     const Center(
                       child: Text(
                         'Your Profile',
-                        style: AppTextStyles.sectionTitle,
+                        style:
+                            AppTextStyles.sectionTitle,
                       ),
                     ),
 
@@ -687,8 +716,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     const SizedBox(height: 8),
 
                     _buildTextField(
-                      controller: _nameController,
-                      hint: 'Enter your full name',
+                      controller:
+                          _nameController,
+                      hint:
+                          'Enter your full name',
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
@@ -714,9 +745,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     const SizedBox(height: 8),
 
                     _buildTextField(
-                      controller: _ageController,
+                      controller:
+                          _ageController,
                       hint: 'Enter your age',
-                      keyboardType: TextInputType.number,
+                      keyboardType:
+                          TextInputType.number,
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
@@ -724,7 +757,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         }
 
                         final age =
-                            int.tryParse(value.trim());
+                            int.tryParse(
+                          value.trim(),
+                        );
 
                         if (age == null ||
                             age < 1 ||
@@ -742,15 +777,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     // BLOOD GROUP
                     // ---------------------------------------------------------
 
-                    _buildLabel('BLOOD GROUP'),
+                    _buildLabel(
+                      'BLOOD GROUP',
+                    ),
 
                     const SizedBox(height: 8),
 
                     DropdownButtonFormField<String>(
-                      initialValue: _selectedBloodGroup,
-                      decoration: _inputDecoration(
+                      initialValue:
+                          _selectedBloodGroup,
+
+                      decoration:
+                          _inputDecoration(
                         'Select blood group',
                       ),
+
                       validator: (value) {
                         if (value == null ||
                             value.isEmpty) {
@@ -759,18 +800,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                         return null;
                       },
+
                       items: _bloodGroups
                           .map(
                             (group) =>
-                                DropdownMenuItem<String>(
+                                DropdownMenuItem<
+                                    String>(
                               value: group,
-                              child: Text(group),
+                              child:
+                                  Text(group),
                             ),
                           )
                           .toList(),
+
                       onChanged: (value) {
                         setState(() {
-                          _selectedBloodGroup = value;
+                          _selectedBloodGroup =
+                              value;
                         });
                       },
                     ),
@@ -781,23 +827,29 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     // EMAIL
                     // ---------------------------------------------------------
 
-                    _buildLabel('EMAIL ADDRESS'),
+                    _buildLabel(
+                      'EMAIL ADDRESS',
+                    ),
 
                     const SizedBox(height: 8),
 
                     _buildTextField(
-                      controller: _emailController,
-                      hint: 'example@email.com',
+                      controller:
+                          _emailController,
+                      hint:
+                          'example@email.com',
                       keyboardType:
-                          TextInputType.emailAddress,
+                          TextInputType
+                              .emailAddress,
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
                           return null;
                         }
 
-                        final emailRegex = RegExp(
-                          r'^[\w\-.]+@([\w-]+\.)+[\w-]{2,4}$',
+                        final emailRegex =
+                            RegExp(
+                          r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
                         );
 
                         if (!emailRegex.hasMatch(
@@ -826,33 +878,47 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(
+
+                      padding:
+                          const EdgeInsets.all(
                         AppSpacing.lg,
                       ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFF0F2),
+
+                      decoration:
+                          BoxDecoration(
+                        color:
+                            const Color(0xFFFFF0F2),
                         borderRadius:
-                            BorderRadius.circular(20),
+                            BorderRadius.circular(
+                          20,
+                        ),
                         border: Border.all(
-                          color: const Color(0xFFF4B6C2),
+                          color:
+                              const Color(0xFFF4B6C2),
                         ),
                       ),
+
                       child: const Row(
                         crossAxisAlignment:
                             CrossAxisAlignment.start,
+
                         children: [
                           Icon(
-                            Icons.verified_user_outlined,
-                            color: AppColors.primary,
+                            Icons
+                                .verified_user_outlined,
+                            color:
+                                AppColors.primary,
                           ),
+
                           SizedBox(width: 12),
+
                           Expanded(
                             child: Text(
                               'Your profile information is stored securely and is used to personalize your CareCompanion experience.',
                               style: TextStyle(
                                 fontSize: 13,
-                                color:
-                                    AppColors.textSecondary,
+                                color: AppColors
+                                    .textSecondary,
                                 height: 1.5,
                               ),
                             ),
@@ -869,27 +935,37 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                     SizedBox(
                       width: double.infinity,
+
                       child: ElevatedButton(
-                        onPressed:
-                            _isSaving ? null : _saveProfile,
-                        style: ElevatedButton.styleFrom(
+                        onPressed: _isSaving
+                            ? null
+                            : _saveProfile,
+
+                        style:
+                            ElevatedButton.styleFrom(
                           backgroundColor:
                               AppColors.primary,
-                          foregroundColor: Colors.white,
+                          foregroundColor:
+                              Colors.white,
                           disabledBackgroundColor:
-                              AppColors.primary.withValues(
+                              AppColors.primary
+                                  .withValues(
                             alpha: 0.5,
                           ),
                           padding:
-                              const EdgeInsets.symmetric(
+                              const EdgeInsets
+                                  .symmetric(
                             vertical: 18,
                           ),
                           shape:
                               RoundedRectangleBorder(
                             borderRadius:
-                                BorderRadius.circular(20),
+                                BorderRadius.circular(
+                              20,
+                            ),
                           ),
                         ),
+
                         child: _isSaving
                             ? const SizedBox(
                                 height: 24,
@@ -957,9 +1033,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget _buildLocationCard() {
     return Container(
       width: double.infinity,
+
       padding: const EdgeInsets.all(
         AppSpacing.lg,
       ),
+
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
@@ -967,13 +1045,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           color: AppColors.border,
         ),
       ),
+
       child: Row(
         crossAxisAlignment:
             CrossAxisAlignment.center,
+
         children: [
           Container(
             width: 46,
             height: 46,
+
             decoration: BoxDecoration(
               color: _locationEnabled
                   ? const Color(0xFFEAF8F6)
@@ -981,6 +1062,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               borderRadius:
                   BorderRadius.circular(14),
             ),
+
             child: Icon(
               _locationEnabled
                   ? Icons.location_on_rounded
@@ -990,11 +1072,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   : AppColors.primary,
             ),
           ),
+
           const SizedBox(width: 14),
+
           Expanded(
             child: Column(
               crossAxisAlignment:
                   CrossAxisAlignment.start,
+
               children: [
                 Text(
                   _locationEnabled
@@ -1002,30 +1087,38 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       : 'Enable Location',
                   style: const TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    fontWeight:
+                        FontWeight.w600,
+                    color:
+                        AppColors.textPrimary,
                   ),
                 ),
+
                 const SizedBox(height: 4),
+
                 Text(
                   _locationEnabled
                       ? 'Location access is enabled on this device.'
                       : 'Allow location access when you need location-based features.',
                   style: const TextStyle(
                     fontSize: 13,
-                    color: AppColors.textSecondary,
+                    color:
+                        AppColors.textSecondary,
                     height: 1.4,
                   ),
                 ),
               ],
             ),
           ),
+
           const SizedBox(width: 8),
+
           if (_locationLoading)
             const SizedBox(
               width: 24,
               height: 24,
-              child: CircularProgressIndicator(
+              child:
+                  CircularProgressIndicator(
                 strokeWidth: 2.5,
                 color: AppColors.primary,
               ),
@@ -1033,14 +1126,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           else
             Switch(
               value: _locationEnabled,
-              activeThumbColor: AppColors.primary,
+              activeThumbColor:
+                  AppColors.primary,
               onChanged: (value) {
                 if (value) {
                   _enableLocation();
                 } else {
-                  setState(() {
-                    _locationEnabled = false;
-                  });
+                  _disableLocation();
                 }
               },
             ),
@@ -1052,6 +1144,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget _buildLabel(String text) {
     return Text(
       text,
+
       style: const TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.bold,
@@ -1082,16 +1175,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       hintText: hint,
       filled: true,
       fillColor: AppColors.surface,
+
       contentPadding:
           const EdgeInsets.symmetric(
         horizontal: 18,
         vertical: 17,
       ),
+
       border: OutlineInputBorder(
         borderRadius:
             BorderRadius.circular(18),
         borderSide: BorderSide.none,
       ),
+
       enabledBorder:
           OutlineInputBorder(
         borderRadius:
@@ -1100,6 +1196,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           color: AppColors.border,
         ),
       ),
+
       focusedBorder:
           OutlineInputBorder(
         borderRadius:
@@ -1109,6 +1206,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           width: 1.5,
         ),
       ),
+
       errorBorder:
           OutlineInputBorder(
         borderRadius:
@@ -1117,6 +1215,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           color: AppColors.error,
         ),
       ),
+
       focusedErrorBorder:
           OutlineInputBorder(
         borderRadius:

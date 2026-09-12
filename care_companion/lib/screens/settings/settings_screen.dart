@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
@@ -18,13 +19,51 @@ import 'notification_screen.dart';
 import 'privacy_policy_screen.dart';
 import 'terms_screen.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   final ValueChanged<int>? onNavigate;
 
   const SettingsScreen({
     super.key,
     this.onNavigate,
   });
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  static const String _languageKey = 'selected_language';
+
+  String _selectedLanguage = 'English (US)';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLanguage();
+  }
+
+  Future<void> _loadLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    if (!mounted) return;
+
+    setState(() {
+      _selectedLanguage =
+          prefs.getString(_languageKey) ?? 'English (US)';
+    });
+  }
+
+  Future<void> _openLanguageScreen(BuildContext context) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const LanguageScreen(),
+      ),
+    );
+
+    // Refresh the displayed language after returning.
+    await _loadLanguage();
+  }
 
   void _navigate(BuildContext context, Widget screen) {
     Navigator.push(
@@ -37,7 +76,7 @@ class SettingsScreen extends StatelessWidget {
 
   void _goToHotline(BuildContext context) {
     // Tell MainNavigationScreen to switch to the Hotline tab.
-    onNavigate?.call(3);
+    widget.onNavigate?.call(3);
 
     // Close Contact Us and Settings.
     Navigator.of(context).pop();
@@ -78,12 +117,9 @@ class SettingsScreen extends StatelessWidget {
                 SettingsTile(
                   icon: Icons.language_rounded,
                   title: "Language",
-                  trailingText: "English (US)",
+                  trailingText: _selectedLanguage,
                   showDivider: false,
-                  onTap: () => _navigate(
-                    context,
-                    const LanguageScreen(),
-                  ),
+                  onTap: () => _openLanguageScreen(context),
                 ),
               ],
             ),
@@ -160,7 +196,8 @@ class SettingsScreen extends StatelessWidget {
                   onTap: () => _navigate(
                     context,
                     ContactUsScreen(
-                      onGoToHotline: () => _goToHotline(context),
+                      onGoToHotline: () =>
+                          _goToHotline(context),
                     ),
                   ),
                 ),
@@ -183,11 +220,13 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     actions: [
                       TextButton(
-                        onPressed: () => Navigator.pop(ctx, false),
+                        onPressed: () =>
+                            Navigator.pop(ctx, false),
                         child: const Text('Cancel'),
                       ),
                       TextButton(
-                        onPressed: () => Navigator.pop(ctx, true),
+                        onPressed: () =>
+                            Navigator.pop(ctx, true),
                         child: const Text(
                           'Logout',
                           style: TextStyle(

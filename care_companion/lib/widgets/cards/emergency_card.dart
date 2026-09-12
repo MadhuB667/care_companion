@@ -1,10 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 
 class EmergencyCard extends StatelessWidget {
   const EmergencyCard({super.key});
+
+  Future<void> _callEmergency(BuildContext context) async {
+    final uri = Uri.parse('tel:108');
+
+    try {
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      } else {
+        if (!context.mounted) return;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Unable to open the phone dialer.'),
+          ),
+        );
+      }
+    } catch (_) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Unable to make the emergency call.'),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +68,7 @@ class EmergencyCard extends StatelessWidget {
               ),
               SizedBox(width: AppSpacing.sm),
               Text(
-                "Emergency",
+                'Emergency',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 16,
@@ -52,7 +79,7 @@ class EmergencyCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const Text(
-            "108 Emergency",
+            '108 Emergency',
             style: TextStyle(
               color: Colors.white,
               fontSize: 28,
@@ -61,7 +88,7 @@ class EmergencyCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           const Text(
-            "Immediate medical assistance\navailable 24/7",
+            'Immediate medical assistance\navailable 24/7',
             style: TextStyle(
               color: Colors.white70,
               fontSize: 16,
@@ -73,7 +100,7 @@ class EmergencyCard extends StatelessWidget {
             width: double.infinity,
             height: 50,
             child: ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: () => _callEmergency(context),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.secondary,
                 foregroundColor: AppColors.primary,
@@ -84,7 +111,7 @@ class EmergencyCard extends StatelessWidget {
               ),
               icon: const Icon(Icons.call_rounded),
               label: const Text(
-                "CALL NOW",
+                'CALL NOW',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
