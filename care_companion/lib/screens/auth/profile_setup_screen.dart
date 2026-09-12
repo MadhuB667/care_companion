@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../services/firestore_service.dart';
+import '../../widgets/common/profile_avatar_picker.dart';
 import '../home/main_navigation_screen.dart';
 import '../settings/notification_screen.dart';
 
@@ -15,14 +17,16 @@ class ProfileSetupScreen extends StatefulWidget {
       _ProfileSetupScreenState();
 }
 
-class _ProfileSetupScreenState
-    extends State<ProfileSetupScreen> {
+class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _nameController = TextEditingController();
   final _ageController = TextEditingController();
   final _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  final ImagePicker _imagePicker = ImagePicker();
+
   String? _selectedBloodGroup;
+  XFile? _selectedProfileImage;
 
   bool _isSaving = false;
   bool _locationEnabled = false;
@@ -45,6 +49,88 @@ class _ProfileSetupScreenState
     _ageController.dispose();
     _emailController.dispose();
     super.dispose();
+  }
+
+  // ---------------------------------------------------------------------------
+  // PROFILE PHOTO
+  // ---------------------------------------------------------------------------
+
+  Future<void> _pickProfilePhoto() async {
+    try {
+      final image = await _imagePicker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 85,
+        maxWidth: 1200,
+        maxHeight: 1200,
+      );
+
+      if (image == null || !mounted) return;
+
+      setState(() {
+        _selectedProfileImage = image;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Unable to select the profile picture. Please try again.',
+          ),
+          backgroundColor: AppColors.error,
+        ),
+      );
+    }
+  }
+
+  Future<void> _uploadProfilePhoto(String uid) async {
+    final image = _selectedProfileImage;
+
+    if (image == null) return;
+
+    final bytes = await image.readAsBytes();
+
+    final extension = image.name.contains('.')
+        ? image.name.split('.').last.toLowerCase()
+        : 'jpg';
+
+    final filePath =
+        '$uid/profile_${DateTime.now().millisecondsSinceEpoch}.$extension';
+
+    final storage = Supabase.instance.client.storage;
+
+    await storage.from('profile-images').uploadBinary(
+      filePath,
+      bytes,
+      fileOptions: FileOptions(
+        upsert: true,
+        contentType: _contentType(extension),
+      ),
+    );
+
+    final imageUrl = storage
+        .from('profile-images')
+        .getPublicUrl(filePath);
+
+    await Supabase.instance.client
+        .from('profiles')
+        .update({
+          'profile_picture_url': imageUrl,
+        })
+        .eq('id', uid);
+  }
+
+  String _contentType(String extension) {
+    switch (extension) {
+      case 'png':
+        return 'image/png';
+      case 'webp':
+        return 'image/webp';
+      case 'gif':
+        return 'image/gif';
+      default:
+        return 'image/jpeg';
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -94,10 +180,8 @@ class _ProfileSetupScreenState
         return;
       }
 
-      // Confirm that the device/browser actually allows
-      // location access.
-      //
-      // We do NOT store the latitude or longitude.
+      // Confirm that location access actually works.
+      // Exact coordinates are NOT stored.
       await Geolocator.getCurrentPosition();
 
       if (!mounted) return;
@@ -130,9 +214,7 @@ class _ProfileSetupScreenState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text(
-            'Location is turned off',
-          ),
+          title: const Text('Location is turned off'),
           content: const Text(
             'Please turn on location services on your device '
             'or browser and try again.',
@@ -147,7 +229,6 @@ class _ProfileSetupScreenState
             TextButton(
               onPressed: () async {
                 Navigator.pop(dialogContext);
-
                 await Geolocator.openLocationSettings();
               },
               child: const Text('Open Settings'),
@@ -181,7 +262,6 @@ class _ProfileSetupScreenState
             TextButton(
               onPressed: () async {
                 Navigator.pop(dialogContext);
-
                 await Geolocator.openAppSettings();
               },
               child: const Text('Open Settings'),
@@ -232,7 +312,7 @@ class _ProfileSetupScreenState
           email: _emailController.text.trim(),
         );
 
-        // Save only the user's location preference.
+        // Save only the location preference.
         // Exact coordinates are intentionally not stored.
         try {
           await Supabase.instance.client
@@ -243,7 +323,23 @@ class _ProfileSetupScreenState
               .eq('id', uid);
         } catch (_) {
           // Optional column may not exist yet.
-          // Don't prevent profile setup from completing.
+        }
+
+        // Profile picture is optional.
+        if (_selectedProfileImage != null) {
+          try {
+            await _uploadProfilePhoto(uid);
+          } catch (_) {
+            if (!mounted) return;
+
+            setState(() => _isSaving = false);
+
+            await _showPhotoUploadError();
+
+            if (!mounted) return;
+
+            setState(() => _isSaving = true);
+          }
         }
       }
 
@@ -268,6 +364,30 @@ class _ProfileSetupScreenState
         ),
       );
     }
+  }
+
+  Future<void> _showPhotoUploadError() async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Profile picture not saved'),
+          content: const Text(
+            'Your profile was saved successfully, but the '
+            'profile picture could not be uploaded. You can '
+            'add it later from Edit Profile.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+              },
+              child: const Text('Continue'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -449,7 +569,7 @@ class _ProfileSetupScreenState
                               Navigator.pop(context),
                           icon: const Icon(
                             Icons.arrow_back,
-                            color: Color(0xFF964261),
+                            color: AppColors.primary,
                           ),
                         ),
                         const Text(
@@ -457,7 +577,7 @@ class _ProfileSetupScreenState
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF964261),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -487,51 +607,10 @@ class _ProfileSetupScreenState
 
                     // PROFILE PHOTO
                     Center(
-                      child: Stack(
-                        children: [
-                          Container(
-                            width: 130,
-                            height: 130,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius:
-                                  BorderRadius.circular(65),
-                              boxShadow: [
-                                BoxShadow(
-                                  color:
-                                      Colors.black.withValues(
-                                    alpha: 0.05,
-                                  ),
-                                  blurRadius: 12,
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.person,
-                              size: 70,
-                              color: Color(0xFF964261),
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            right: 0,
-                            child: Container(
-                              width: 42,
-                              height: 42,
-                              decoration: BoxDecoration(
-                                color:
-                                    const Color(0xFF964261),
-                                borderRadius:
-                                    BorderRadius.circular(21),
-                              ),
-                              child: const Icon(
-                                Icons.camera_alt,
-                                color: Colors.white,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                        ],
+                      child: ProfileAvatarPicker(
+                        selectedImage:
+                            _selectedProfileImage,
+                        onTap: _pickProfilePhoto,
                       ),
                     ),
 
@@ -637,8 +716,7 @@ class _ProfileSetupScreenState
                     ),
                     const SizedBox(height: 10),
                     _buildTextFormField(
-                      controller:
-                          _emailController,
+                      controller: _emailController,
                       hint: 'example@email.com',
                       keyboardType:
                           TextInputType.emailAddress,
@@ -686,7 +764,7 @@ class _ProfileSetupScreenState
                           Icon(
                             Icons.verified_user,
                             color:
-                                Color(0xFF964261),
+                                AppColors.primary,
                           ),
                           SizedBox(width: 16),
                           Expanded(
@@ -739,7 +817,7 @@ class _ProfileSetupScreenState
                     style:
                         ElevatedButton.styleFrom(
                       backgroundColor:
-                          const Color(0xFF964261),
+                          AppColors.primary,
                       disabledBackgroundColor:
                           const Color(0xFFB98A99),
                       padding:
@@ -820,12 +898,10 @@ class _ProfileSetupScreenState
                       : Icons.location_off,
                   color: _locationEnabled
                       ? const Color(0xFF006A63)
-                      : const Color(0xFF964261),
+                      : AppColors.primary,
                 ),
               ),
-
               const SizedBox(width: 16),
-
               const Expanded(
                 child: Column(
                   crossAxisAlignment:
@@ -964,7 +1040,7 @@ class _ProfileSetupScreenState
           borderRadius:
               BorderRadius.circular(20),
           borderSide: const BorderSide(
-            color: Color(0xFF964261),
+            color: AppColors.primary,
             width: 1.5,
           ),
         ),
@@ -1014,7 +1090,7 @@ class _ProfileSetupScreenState
           borderRadius:
               BorderRadius.circular(20),
           borderSide: const BorderSide(
-            color: Color(0xFF964261),
+            color: AppColors.primary,
             width: 1.5,
           ),
         ),
