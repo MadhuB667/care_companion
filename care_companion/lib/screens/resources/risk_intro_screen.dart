@@ -15,9 +15,8 @@ class RiskIntroScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: CustomAppBar(
-        title: "Risk Assessment",
+        title: 'Breast Health Assessment',
         showBackButton: true,
         showProfile: true,
         onProfilePressed: () {
@@ -29,7 +28,6 @@ class RiskIntroScreen extends StatelessWidget {
           );
         },
       ),
-
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -45,7 +43,7 @@ class RiskIntroScreen extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    Icons.analytics_outlined,
+                    Icons.health_and_safety_outlined,
                     color: AppColors.primary,
                     size: 60,
                   ),
@@ -55,15 +53,16 @@ class RiskIntroScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.xl),
 
               const Text(
-                "Personalized Risk Assessment",
+                'Personalized Breast Health Assessment',
                 style: AppTextStyles.pageTitle,
               ),
 
               const SizedBox(height: AppSpacing.md),
 
               const Text(
-                "Answer a few questions about your health and lifestyle. "
-                "Based on your responses, CareCompanion will provide an educational risk summary and personalized wellness recommendations.",
+                'Answer a few important questions about your breast health '
+                'and personal history. Your answers will help CareCompanion '
+                'provide an educational health summary and relevant guidance.',
                 style: AppTextStyles.body,
               ),
 
@@ -78,28 +77,52 @@ class RiskIntroScreen extends StatelessWidget {
                 child: const Column(
                   children: [
                     ListTile(
+                      contentPadding: EdgeInsets.zero,
                       leading: Icon(
                         Icons.schedule,
                         color: AppColors.primary,
                       ),
-                      title: Text("Takes less than 5 minutes"),
+                      title: Text(
+                        'Takes only a few minutes',
+                      ),
                     ),
+
                     Divider(),
+
                     ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(
+                        Icons.filter_alt_outlined,
+                        color: AppColors.primary,
+                      ),
+                      title: Text(
+                        'Questions adapt to your answers',
+                      ),
+                    ),
+
+                    Divider(),
+
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
                       leading: Icon(
                         Icons.lock_outline,
                         color: AppColors.primary,
                       ),
-                      title: Text("Your responses remain private"),
+                      title: Text(
+                        'Your responses are kept private',
+                      ),
                     ),
+
                     Divider(),
+
                     ListTile(
+                      contentPadding: EdgeInsets.zero,
                       leading: Icon(
                         Icons.medical_information_outlined,
                         color: AppColors.primary,
                       ),
                       title: Text(
-                        "This assessment does not replace medical advice",
+                        'For awareness and education, not diagnosis',
                       ),
                     ),
                   ],
@@ -109,7 +132,7 @@ class RiskIntroScreen extends StatelessWidget {
               const Spacer(),
 
               PrimaryGradientButton(
-                text: "Start Assessment",
+                text: 'Start Assessment',
                 onPressed: () {
                   Navigator.push(
                     context,

@@ -15,6 +15,7 @@ Future<void> main() async {
 
   runApp(const CareCompanionApp());
 }
+
 class CareCompanionApp extends StatelessWidget {
   const CareCompanionApp({super.key});
 
@@ -24,7 +25,6 @@ class CareCompanionApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'CareCompanion',
       theme: AppTheme.lightTheme,
-
       home: const LoginScreen(),
     );
   }

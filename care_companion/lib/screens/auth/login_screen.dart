@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
@@ -13,8 +12,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _phoneController = TextEditingController();
   final AuthService _authService = AuthService();
+  final TextEditingController _phoneController = TextEditingController();
+
   bool _isLoading = false;
 
   @override
@@ -26,11 +26,6 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _sendOtp() async {
     final phone = _phoneController.text.trim();
 
-    if (phone.isEmpty) {
-      _showError('Please enter your mobile number.');
-      return;
-    }
-
     if (phone.length != 10 ||
         !RegExp(r'^[6-9]\d{9}$').hasMatch(phone)) {
       _showError(
@@ -39,35 +34,38 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+    });
 
     final phoneNumber = '+91$phone';
 
     await _authService.sendOtp(
       phoneNumber: phoneNumber,
-      codeSent: (verificationId) {
+      codeSent: (phone) {
         if (!mounted) return;
 
-        setState(() => _isLoading = false);
+        setState(() {
+          _isLoading = false;
+        });
 
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (_) => OtpScreen(
-              verificationId: verificationId,
-              phoneNumber: phoneNumber,
+              phoneNumber: phone,
             ),
           ),
         );
       },
-      verificationFailed: (e) {
+      verificationFailed: (message) {
         if (!mounted) return;
 
-        setState(() => _isLoading = false);
+        setState(() {
+          _isLoading = false;
+        });
 
-        _showError(
-          e.message ?? 'Verification failed. Please try again.',
-        );
+        _showError(message);
       },
     );
   }
@@ -97,34 +95,24 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 20,
-            ),
+            padding: const EdgeInsets.all(24),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 40),
+                const SizedBox(height: 50),
 
-                // -----------------------------------------
-                // LOGO
-                // -----------------------------------------
-
+                // LOGO / ICON
                 Container(
                   width: 110,
                   height: 110,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(28),
+                    color: const Color(0xFFFDF1F4),
+                    borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 12,
-                        offset: const Offset(4, 4),
-                      ),
-                      BoxShadow(
-                        color: Colors.white.withValues(alpha: 0.8),
-                        blurRadius: 12,
-                        offset: const Offset(-4, -4),
+                        offset: const Offset(0, 4),
                       ),
                     ],
                   ),
@@ -135,121 +123,102 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 28),
+                const SizedBox(height: 35),
 
-                // -----------------------------------------
-                // APP NAME
-                // -----------------------------------------
-
+                // TITLE
                 const Text(
-                  'CareCompanion',
+                  'Welcome to CareCompanion',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 34,
+                    fontSize: 30,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF964261),
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
 
                 const Text(
-                  'Welcome to your support circle.',
+                  'Your trusted companion for breast health awareness, '
+                  'guidance and support.',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 17,
+                    fontSize: 16,
                     color: Colors.black54,
+                    height: 1.5,
                   ),
                 ),
 
-                const SizedBox(height: 70),
+                const SizedBox(height: 55),
 
-                // -----------------------------------------
-                // MOBILE LABEL
-                // -----------------------------------------
-
+                // PHONE LABEL
                 const Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'MOBILE NUMBER',
+                    'Mobile Number',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black54,
-                      letterSpacing: 1,
+                      color: Colors.black87,
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
 
-                // -----------------------------------------
                 // PHONE INPUT
-                // -----------------------------------------
-
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF6F8),
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(
-                      color: const Color(0xFFEADADF),
+                TextField(
+                  controller: _phoneController,
+                  keyboardType: TextInputType.phone,
+                  maxLength: 10,
+                  decoration: InputDecoration(
+                    prefixText: '+91 ',
+                    prefixStyle: const TextStyle(
+                      fontSize: 16,
+                      color: Colors.black87,
+                      fontWeight: FontWeight.w500,
                     ),
-                  ),
-                  child: Row(
-                    children: [
-                      const Text(
-                        '+91',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    hintText: 'Enter 10-digit mobile number',
+                    counterText: '',
+                    filled: true,
+                    fillColor: const Color(0xFFFFF6F8),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: const BorderSide(
+                        color: Color(0xFFEADADF),
                       ),
-                      const SizedBox(width: 8),
-                      const Icon(
-                        Icons.keyboard_arrow_down,
-                        color: Colors.grey,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: const BorderSide(
+                        color: Color(0xFFEADADF),
                       ),
-                      const SizedBox(width: 12),
-                      Container(
-                        width: 1,
-                        height: 30,
-                        color: Colors.grey.shade300,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: const BorderSide(
+                        color: Color(0xFF964261),
+                        width: 2,
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextField(
-                          controller: _phoneController,
-                          keyboardType: TextInputType.phone,
-                          maxLength: 10,
-                          decoration: const InputDecoration(
-                            hintText: '000 000 0000',
-                            border: InputBorder.none,
-                            counterText: '',
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
 
-                const SizedBox(height: 36),
+                const SizedBox(height: 35),
 
-                // -----------------------------------------
-                // LOGIN BUTTON
-                // -----------------------------------------
-
+                // SEND OTP BUTTON
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _sendOtp,
                     style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF964261),
+                      disabledBackgroundColor: Colors.grey.shade400,
                       padding: const EdgeInsets.symmetric(
                         vertical: 18,
                       ),
-                      backgroundColor: const Color(0xFF964261),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                     ),
                     child: _isLoading
@@ -257,12 +226,15 @@ class _LoginScreenState extends State<LoginScreen> {
                             height: 22,
                             width: 22,
                             child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2.5,
+                              strokeWidth: 2,
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
                             ),
                           )
                         : const Text(
-                            'Get Verification Code',
+                            'Send OTP',
                             style: TextStyle(
                               fontSize: 18,
                               color: Colors.white,
@@ -272,65 +244,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                // -----------------------------------------
-                // DEBUG DEMO LOGIN
-                // -----------------------------------------
+                const SizedBox(height: 30),
 
-                if (kDebugMode) ...[
-                  const SizedBox(height: 18),
-
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: _isLoading
-                          ? null
-                          : _skipLoginForDemo,
-                      icon: const Icon(
-                        Icons.play_arrow_rounded,
-                        color: Color(0xFF964261),
-                      ),
-                      label: const Text(
-                        'Skip Login (Demo)',
-                        style: TextStyle(
-                          color: Color(0xFF964261),
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16,
-                        ),
-                        side: const BorderSide(
-                          color: Color(0xFFEADADF),
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(22),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  const Text(
-                    'Demo mode — available only during development',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Colors.black45,
-                    ),
-                  ),
-                ],
-
-                const SizedBox(height: 70),
-
-                // -----------------------------------------
-                // FOOTER
-                // -----------------------------------------
-
+                // PRIVACY / SECURITY MESSAGE
                 const Text(
-                  "By continuing, you agree to CareCompanion's Terms of Service and Privacy Policy.",
+                  'By continuing, you agree to use CareCompanion '
+                  'for health awareness and support.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
@@ -341,50 +260,51 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 30),
 
-                // -----------------------------------------
-                // SECURITY ICONS
-                // -----------------------------------------
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Column(
-                      children: [
-                        Icon(
-                          Icons.verified_user,
-                          color: Colors.teal.shade600,
-                        ),
-                        const SizedBox(height: 6),
-                        const Text(
-                          'Secure Login',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(width: 40),
-                    Column(
-                      children: [
-                        Icon(
-                          Icons.lock,
-                          color: Colors.teal.shade600,
-                        ),
-                        const SizedBox(height: 6),
-                        const Text(
-                          'Data Protected',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                const Text(
+                  'Your information is handled securely.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Colors.black45,
+                  ),
                 ),
 
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
+
+                // DEVELOPMENT DEMO LOGIN
+                OutlinedButton(
+                  onPressed: _isLoading ? null : _skipLoginForDemo,
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 12,
+                    ),
+                    side: const BorderSide(
+                      color: Color(0xFFEADADF),
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  child: const Text(
+                    'Skip Login (Demo)',
+                    style: TextStyle(
+                      color: Color(0xFF964261),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                const Text(
+                  'Demo mode — available during development',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Colors.black45,
+                  ),
+                ),
               ],
             ),
           ),

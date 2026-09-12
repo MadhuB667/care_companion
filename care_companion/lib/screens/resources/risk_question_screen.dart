@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
-import '../../data/assessment_questions.dart';
-import '../../models/assessment_question.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
 import '../settings/settings_screen.dart';
@@ -17,84 +16,257 @@ class RiskQuestionScreen extends StatefulWidget {
 }
 
 class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
-  int _currentQuestionId = 1;
+  int _currentQuestionIndex = 0;
 
-  /// Stores single-choice answers.
-  final Map<int, String> _answers = {};
+  final Map<String, dynamic> _answers = {};
 
-  /// Stores multi-select answers.
-  final Map<int, List<String>> _multipleAnswers = {};
+  bool _isSaving = false;
 
-  AssessmentQuestion get _currentQuestion {
-    return assessmentQuestions.firstWhere(
-      (question) => question.id == _currentQuestionId,
-    );
+  final List<_Question> _questions = [
+    _Question(
+      id: 'age',
+      question: 'What is your age?',
+      options: [
+        'Under 30',
+        '30–39',
+        '40–49',
+        '50–59',
+        '60+',
+      ],
+    ),
+    _Question(
+      id: 'current_symptoms',
+      question:
+          'Are you currently experiencing any breast changes or symptoms?',
+      options: ['Yes', 'No'],
+    ),
+    _Question(
+      id: 'symptoms',
+      question: 'Which breast changes or symptoms are you experiencing?',
+      options: [
+        'New lump or thickening',
+        'Change in breast size or shape',
+        'Skin dimpling or pulling',
+        'Nipple inversion',
+        'Unusual nipple discharge',
+        'Persistent breast pain',
+        'Redness or other skin changes',
+        'Lump or swelling in the underarm',
+        'Other',
+      ],
+      isMultiSelect: true,
+    ),
+    _Question(
+      id: 'symptoms_checked',
+      question:
+          'Have these symptoms been checked by a healthcare professional?',
+      options: ['Yes', 'No'],
+    ),
+    _Question(
+      id: 'previous_condition',
+      question:
+          'Have you ever been diagnosed with breast cancer or another breast condition?',
+      options: ['Yes', 'No', 'Not sure'],
+    ),
+    _Question(
+      id: 'previous_condition_type',
+      question: 'What type of breast condition were you diagnosed with?',
+      options: [
+        'Breast cancer',
+        'Previous lump or cyst',
+        'Abnormal biopsy',
+        'Other',
+        'Not sure',
+      ],
+    ),
+    _Question(
+      id: 'family_history',
+      question: 'Has a close family member had breast or ovarian cancer?',
+      options: ['Yes', 'No', 'Not sure'],
+    ),
+    _Question(
+      id: 'family_members',
+      question:
+          'Which close family members have had breast or ovarian cancer?',
+      options: [
+        'Mother',
+        'Sister',
+        'Daughter',
+        'Grandmother',
+        'Aunt',
+        'More than one close relative',
+        'Not sure',
+      ],
+      isMultiSelect: true,
+    ),
+    _Question(
+      id: 'ever_pregnant',
+      question: 'Have you ever been pregnant?',
+      options: ['Yes', 'No', 'Not sure'],
+    ),
+    _Question(
+      id: 'first_full_term_pregnancy',
+      question:
+          'How old were you when you had your first full-term pregnancy?',
+      options: [
+        'Under 25',
+        '25–29',
+        '30+',
+        'No full-term pregnancy',
+        'Not sure',
+      ],
+    ),
+    _Question(
+      id: 'menopause',
+      question: 'Have you gone through menopause?',
+      options: ['Yes', 'No', 'Not sure'],
+    ),
+    _Question(
+      id: 'hrt',
+      question:
+          'Have you used hormone replacement therapy (HRT) after menopause?',
+      options: ['Yes', 'No', 'Not sure'],
+    ),
+    _Question(
+      id: 'screening',
+      question:
+          'Have you ever had a mammogram or other breast cancer screening?',
+      options: ['Yes', 'No', 'Not sure'],
+    ),
+    _Question(
+      id: 'last_screening',
+      question: 'When was your last breast screening?',
+      options: [
+        'Within the last year',
+        '1–2 years ago',
+        'More than 2 years ago',
+        'I don’t remember',
+      ],
+    ),
+  ];
+
+  List<_Question> get _visibleQuestions {
+    final List<_Question> visible = [];
+
+    for (final question in _questions) {
+      switch (question.id) {
+        case 'symptoms':
+        case 'symptoms_checked':
+          if (_answers['current_symptoms'] == 'Yes') {
+            visible.add(question);
+          }
+          break;
+
+        case 'previous_condition_type':
+          if (_answers['previous_condition'] == 'Yes') {
+            visible.add(question);
+          }
+          break;
+
+        case 'family_members':
+          if (_answers['family_history'] == 'Yes') {
+            visible.add(question);
+          }
+          break;
+
+        case 'first_full_term_pregnancy':
+          if (_answers['ever_pregnant'] == 'Yes') {
+            visible.add(question);
+          }
+          break;
+
+        case 'hrt':
+          if (_answers['menopause'] == 'Yes') {
+            visible.add(question);
+          }
+          break;
+
+        case 'last_screening':
+          if (_answers['screening'] == 'Yes') {
+            visible.add(question);
+          }
+          break;
+
+        default:
+          visible.add(question);
+      }
+    }
+
+    return visible;
   }
 
-  int get _currentQuestionPosition {
-    return assessmentQuestions.indexWhere(
-          (question) => question.id == _currentQuestionId,
-        ) +
-        1;
+  _Question get _currentQuestion {
+    final questions = _visibleQuestions;
+
+    if (questions.isEmpty) {
+      return _questions.first;
+    }
+
+    if (_currentQuestionIndex >= questions.length) {
+      return questions.last;
+    }
+
+    return questions[_currentQuestionIndex];
   }
 
   double get _progress {
-    return _currentQuestionPosition / assessmentQuestions.length;
-  }
+    final questions = _visibleQuestions;
 
-  bool get _isMultipleChoice {
-    return _currentQuestion.allowMultiple;
-  }
-
-  bool get _hasAnswer {
-    if (_isMultipleChoice) {
-      return (_multipleAnswers[_currentQuestion.id] ?? []).isNotEmpty;
+    if (questions.isEmpty) {
+      return 0;
     }
 
-    return _answers[_currentQuestion.id] != null;
+    return (_currentQuestionIndex + 1) / questions.length;
   }
 
-  String? get _selectedAnswer {
-    return _answers[_currentQuestion.id];
+  bool get _isLastQuestion =>
+      _currentQuestionIndex == _visibleQuestions.length - 1;
+
+  bool get _hasAnswer {
+    final answer = _answers[_currentQuestion.id];
+
+    if (_currentQuestion.isMultiSelect) {
+      return answer is List && answer.isNotEmpty;
+    }
+
+    return answer != null;
   }
 
-  List<String> get _selectedMultipleAnswers {
-    return _multipleAnswers[_currentQuestion.id] ?? [];
-  }
+  bool _isSelected(String option) {
+    final answer = _answers[_currentQuestion.id];
 
-  // ------------------------------------------------------------
-  // SELECT SINGLE ANSWER
-  // ------------------------------------------------------------
-
-  void _selectAnswer(String answer) {
-    setState(() {
-      _answers[_currentQuestion.id] = answer;
-    });
-  }
-
-  // ------------------------------------------------------------
-  // SELECT MULTIPLE ANSWERS
-  // ------------------------------------------------------------
-
-  void _toggleMultipleAnswer(String answer) {
-    setState(() {
-      final selected = List<String>.from(
-        _multipleAnswers[_currentQuestion.id] ?? [],
+    if (_currentQuestion.isMultiSelect) {
+      final selectedList = List<String>.from(
+        answer ?? <String>[],
       );
 
-      if (selected.contains(answer)) {
-        selected.remove(answer);
-      } else {
-        selected.add(answer);
-      }
+      return selectedList.contains(option);
+    }
 
-      _multipleAnswers[_currentQuestion.id] = selected;
-    });
+    return answer == option;
   }
 
-  // ------------------------------------------------------------
-  // NEXT QUESTION
-  // ------------------------------------------------------------
+  void _selectAnswer(String answer) {
+    final question = _currentQuestion;
+
+    setState(() {
+      if (question.isMultiSelect) {
+        final currentAnswers = List<String>.from(
+          _answers[question.id] ?? <String>[],
+        );
+
+        if (currentAnswers.contains(answer)) {
+          currentAnswers.remove(answer);
+        } else {
+          currentAnswers.add(answer);
+        }
+
+        _answers[question.id] = currentAnswers;
+      } else {
+        _answers[question.id] = answer;
+      }
+    });
+  }
 
   void _nextQuestion() {
     if (!_hasAnswer) {
@@ -108,197 +280,130 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
       return;
     }
 
-    final question = _currentQuestion;
-
-    int? nextQuestionId;
-
-    if (question.allowMultiple) {
-      // Multi-select questions always continue sequentially.
-      nextQuestionId = _getSequentialNextQuestionId();
-    } else {
-      final answer = _answers[question.id];
-
-      if (answer != null) {
-        nextQuestionId = question.nextQuestionByAnswer[answer];
-      }
-
-      // If no branching rule exists, continue normally.
-      nextQuestionId ??= _getSequentialNextQuestionId();
-    }
-
-    // -1 means questionnaire is complete.
-    if (nextQuestionId == -1 || nextQuestionId == null) {
-      _showCompletionSummary();
+    if (_isLastQuestion) {
+      _saveAssessment();
       return;
     }
 
     setState(() {
-      _currentQuestionId = nextQuestionId!;
+      _currentQuestionIndex++;
     });
   }
-
-  // ------------------------------------------------------------
-  // FIND NEXT QUESTION SEQUENTIALLY
-  // ------------------------------------------------------------
-
-  int? _getSequentialNextQuestionId() {
-    final currentIndex = assessmentQuestions.indexWhere(
-      (question) => question.id == _currentQuestionId,
-    );
-
-    if (currentIndex == -1) {
-      return null;
-    }
-
-    if (currentIndex >= assessmentQuestions.length - 1) {
-      return -1;
-    }
-
-    return assessmentQuestions[currentIndex + 1].id;
-  }
-
-  // ------------------------------------------------------------
-  // PREVIOUS QUESTION
-  // ------------------------------------------------------------
 
   void _previousQuestion() {
-    if (_currentQuestionId == 1) {
-      Navigator.pop(context);
-      return;
-    }
-
-    final previousQuestionId = _findPreviousQuestionId();
-
-    if (previousQuestionId == null) {
+    if (_currentQuestionIndex == 0) {
       Navigator.pop(context);
       return;
     }
 
     setState(() {
-      _currentQuestionId = previousQuestionId;
+      _currentQuestionIndex--;
     });
   }
 
-  // ------------------------------------------------------------
-  // FIND PREVIOUS QUESTION
-  // ------------------------------------------------------------
-
-  int? _findPreviousQuestionId() {
-    final currentIndex = assessmentQuestions.indexWhere(
-      (question) => question.id == _currentQuestionId,
-    );
-
-    if (currentIndex <= 0) {
-      return null;
+  Future<void> _saveAssessment() async {
+    if (_isSaving) {
+      return;
     }
 
-    /*
-     * Because the questionnaire branches forward,
-     * we walk backwards and find the most recent question
-     * that could have led to the current question.
-     */
+    final user = Supabase.instance.client.auth.currentUser;
 
-    for (int index = currentIndex - 1; index >= 0; index--) {
-      final candidate = assessmentQuestions[index];
-
-      if (candidate.nextQuestionByAnswer.isEmpty) {
-        return candidate.id;
+    if (user == null) {
+      if (!mounted) {
+        return;
       }
 
-      if (candidate.allowMultiple) {
-        return candidate.id;
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Please sign in before completing the assessment.',
+          ),
+        ),
+      );
 
-      final possibleNextQuestions =
-          candidate.nextQuestionByAnswer.values.toSet();
-
-      if (possibleNextQuestions.contains(_currentQuestionId)) {
-        return candidate.id;
-      }
+      return;
     }
 
-    return assessmentQuestions[currentIndex - 1].id;
+    setState(() {
+      _isSaving = true;
+    });
+
+    try {
+      final cleanedAnswers = <String, dynamic>{};
+
+      _answers.forEach((key, value) {
+        if (value is List) {
+          cleanedAnswers[key] = List<String>.from(value);
+        } else {
+          cleanedAnswers[key] = value;
+        }
+      });
+
+      await Supabase.instance.client
+          .from('questionnaire_responses')
+          .insert({
+        'user_id': user.id,
+        'answers': cleanedAnswers,
+        'completed_at': DateTime.now().toIso8601String(),
+      });
+
+      if (!mounted) {
+        return;
+      }
+
+      _showCompletionMessage();
+    } on PostgrestException catch (e) {
+      if (!mounted) {
+        return;
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Unable to save your assessment: ${e.message}',
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) {
+        return;
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Something went wrong while saving your assessment.',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+      }
+    }
   }
 
-  // ------------------------------------------------------------
-  // COMPLETION
-  // ------------------------------------------------------------
-
-  void _showCompletionSummary() {
-    final hasSymptoms =
-        _answers[2] == 'Yes';
-
-    final symptomsChecked =
-        _answers[4] == 'Yes';
-
-    final hasPreviousCondition =
-        _answers[5] == 'Yes';
-
-    final hasFamilyHistory =
-        _answers[7] == 'Yes';
-
+  void _showCompletionMessage() {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) {
+      builder: (dialogContext) {
         return AlertDialog(
-          title: const Text(
-            'Assessment Complete',
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'Thank you for completing the questionnaire.',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-
-                const SizedBox(height: 16),
-
-                if (hasSymptoms)
-                  _SummaryMessage(
-                    icon: Icons.warning_amber_rounded,
-                    title: 'Symptoms reported',
-                    message: symptomsChecked
-                        ? 'You indicated that your symptoms have been checked by a healthcare professional.'
-                        : 'You indicated that you have symptoms that have not yet been checked. Please consider speaking with a healthcare professional, especially if the change is new or persistent.',
-                  ),
-
-                if (hasPreviousCondition)
-                  _SummaryMessage(
-                    icon: Icons.medical_information_outlined,
-                    title: 'Previous breast condition',
-                    message:
-                        'You indicated a previous breast condition. Discuss your personal history with your healthcare professional when appropriate.',
-                  ),
-
-                if (hasFamilyHistory)
-                  _SummaryMessage(
-                    icon: Icons.family_restroom_outlined,
-                    title: 'Family history',
-                    message:
-                        'You indicated a family history of breast or ovarian cancer. Consider discussing this history with a healthcare professional.',
-                  ),
-
-                const SizedBox(height: 8),
-
-                const Text(
-                  'This questionnaire is educational and does not diagnose breast cancer or calculate a medical risk score.',
-                  style: TextStyle(
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-            ),
+          title: const Text('Assessment Complete'),
+          content: const Text(
+            'Thank you for completing your breast health assessment.\n\n'
+            'Your responses have been securely saved. '
+            'CareCompanion will use them to provide educational '
+            'information and relevant guidance.\n\n'
+            'This assessment does not diagnose breast cancer or '
+            'replace advice from a qualified healthcare professional.',
           ),
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.pop(context);
+                Navigator.pop(dialogContext);
                 Navigator.pop(context);
               },
               child: const Text('Done'),
@@ -309,19 +414,15 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
     );
   }
 
-  // ------------------------------------------------------------
-  // BUILD
-  // ------------------------------------------------------------
-
   @override
   Widget build(BuildContext context) {
     final question = _currentQuestion;
+    final visibleQuestions = _visibleQuestions;
 
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: CustomAppBar(
-        title: 'Risk Assessment',
+        title: 'Breast Health Assessment',
         showBackButton: true,
         showProfile: true,
         onProfilePressed: () {
@@ -333,29 +434,23 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
           );
         },
       ),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ------------------------------------------------
-              // PROGRESS
-              // ------------------------------------------------
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Question $_currentQuestionPosition of '
-                    '${assessmentQuestions.length}',
+                    'Question ${_currentQuestionIndex + 1} of '
+                    '${visibleQuestions.length}',
                     style: AppTextStyles.body.copyWith(
                       color: AppColors.textSecondary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-
                   Text(
                     '${(_progress * 100).round()}% Complete',
                     style: AppTextStyles.body.copyWith(
@@ -383,58 +478,34 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              // ------------------------------------------------
-              // QUESTION
-              // ------------------------------------------------
-
               Text(
                 question.question,
                 style: AppTextStyles.pageTitle,
               ),
 
-              if (question.allowMultiple) ...[
+              if (question.isMultiSelect) ...[
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'Select all that apply',
+                  'Select all that apply.',
                   style: AppTextStyles.body.copyWith(
                     color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
                   ),
                 ),
               ],
 
               const SizedBox(height: AppSpacing.xl),
 
-              // ------------------------------------------------
-              // ANSWER OPTIONS
-              // ------------------------------------------------
-
               ...question.options.map(
-                (option) {
-                  final isSelected = question.allowMultiple
-                      ? _selectedMultipleAnswers.contains(option)
-                      : _selectedAnswer == option;
-
-                  return _AnswerOption(
-                    text: option,
-                    isSelected: isSelected,
-                    allowMultiple: question.allowMultiple,
-                    onTap: () {
-                      if (question.allowMultiple) {
-                        _toggleMultipleAnswer(option);
-                      } else {
-                        _selectAnswer(option);
-                      }
-                    },
-                  );
-                },
+                (option) => _AnswerOption(
+                  text: option,
+                  isSelected: _isSelected(option),
+                  isMultiSelect: question.isMultiSelect,
+                  onTap: () => _selectAnswer(option),
+                ),
               ),
 
               const SizedBox(height: AppSpacing.xl),
-
-              // ------------------------------------------------
-              // PRIVACY MESSAGE
-              // ------------------------------------------------
 
               Container(
                 width: double.infinity,
@@ -457,8 +528,8 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        'Your responses are private and are used only '
-                        'to provide educational breast health guidance.',
+                        'Your responses are private and are used to provide '
+                        'educational health guidance.',
                         style: AppTextStyles.body.copyWith(
                           color: AppColors.textSecondary,
                           fontSize: 12,
@@ -471,31 +542,25 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              // ------------------------------------------------
-              // NEXT BUTTON
-              // ------------------------------------------------
-
               PrimaryGradientButton(
-                text: 'Next Question',
-                onPressed: _nextQuestion,
+                text: _isSaving
+                    ? 'Saving...'
+                    : _isLastQuestion
+                        ? 'Complete Assessment'
+                        : 'Next Question',
+                onPressed: _isSaving ? () {} : _nextQuestion,
               ),
 
               const SizedBox(height: AppSpacing.md),
 
-              // ------------------------------------------------
-              // BACK BUTTON
-              // ------------------------------------------------
-
-              if (_currentQuestionId != 1)
+              if (_currentQuestionIndex > 0)
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
-                    onPressed: _previousQuestion,
+                    onPressed:
+                        _isSaving ? null : _previousQuestion,
                     style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(
-                        double.infinity,
-                        52,
-                      ),
+                      minimumSize: const Size(double.infinity, 52),
                       side: const BorderSide(
                         color: AppColors.border,
                       ),
@@ -515,13 +580,10 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              // ------------------------------------------------
-              // DISCLAIMER
-              // ------------------------------------------------
-
               Center(
                 child: Text(
-                  'This questionnaire does not provide a medical diagnosis.',
+                  'This assessment is for health awareness and education only. '
+                  'It does not provide a medical diagnosis.',
                   textAlign: TextAlign.center,
                   style: AppTextStyles.body.copyWith(
                     color: AppColors.textSecondary,
@@ -539,21 +601,30 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
   }
 }
 
+class _Question {
+  final String id;
+  final String question;
+  final List<String> options;
+  final bool isMultiSelect;
 
-// ============================================================
-// ANSWER OPTION
-// ============================================================
+  const _Question({
+    required this.id,
+    required this.question,
+    required this.options,
+    this.isMultiSelect = false,
+  });
+}
 
 class _AnswerOption extends StatelessWidget {
   final String text;
   final bool isSelected;
-  final bool allowMultiple;
+  final bool isMultiSelect;
   final VoidCallback onTap;
 
   const _AnswerOption({
     required this.text,
     required this.isSelected,
-    required this.allowMultiple,
+    required this.isMultiSelect,
     required this.onTap,
   });
 
@@ -607,17 +678,15 @@ class _AnswerOption extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 const SizedBox(width: AppSpacing.md),
-
                 Container(
                   width: 22,
                   height: 22,
                   decoration: BoxDecoration(
-                    shape: allowMultiple
+                    shape: isMultiSelect
                         ? BoxShape.rectangle
                         : BoxShape.circle,
-                    borderRadius: allowMultiple
+                    borderRadius: isMultiSelect
                         ? BorderRadius.circular(6)
                         : null,
                     border: Border.all(
@@ -628,83 +697,27 @@ class _AnswerOption extends StatelessWidget {
                     ),
                   ),
                   child: isSelected
-                      ? Icon(
-                          allowMultiple
-                              ? Icons.check
-                              : Icons.circle,
-                          size: allowMultiple ? 16 : 10,
-                          color: AppColors.primary,
+                      ? Center(
+                          child: isMultiSelect
+                              ? const Icon(
+                                  Icons.check,
+                                  size: 16,
+                                  color: AppColors.primary,
+                                )
+                              : Container(
+                                  width: 12,
+                                  height: 12,
+                                  decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
                         )
                       : null,
                 ),
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-
-// ============================================================
-// SUMMARY MESSAGE
-// ============================================================
-
-class _SummaryMessage extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String message;
-
-  const _SummaryMessage({
-    required this.icon,
-    required this.title,
-    required this.message,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: AppColors.border,
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              icon,
-              color: AppColors.primary,
-              size: 22,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    message,
-                    style: const TextStyle(
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
         ),
       ),
     );
