@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 
 class NotificationScreen extends StatefulWidget {
@@ -20,8 +22,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
   bool _screeningReminders = false;
   bool _moodCheckIns = false;
   bool _selfCareReminders = false;
-
   bool _isLoading = true;
+  bool _isSavingToSupabase = false;
 
   static const String _allKey = 'notifications_all';
   static const String _breastKey = 'notifications_breast_health';
@@ -48,10 +50,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
           prefs.getBool(_mentalKey) ?? false;
       _screeningReminders =
           prefs.getBool(_screeningKey) ?? false;
-      _moodCheckIns =
-          prefs.getBool(_moodKey) ?? false;
-      _selfCareReminders =
-          prefs.getBool(_selfCareKey) ?? false;
+      _moodCheckIns = prefs.getBool(_moodKey) ?? false;
+      _selfCareReminders = prefs.getBool(_selfCareKey) ?? false;
       _isLoading = false;
     });
   }
@@ -62,6 +62,28 @@ class _NotificationScreenState extends State<NotificationScreen> {
   ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(key, value);
+  }
+
+  Map<String, bool> _getNotificationPreferences() {
+    return {
+      'breast_health': _breastHealthReminders,
+      'mental_wellbeing': _mentalWellbeingReminders,
+      'screening': _screeningReminders,
+      'mood_checkins': _moodCheckIns,
+      'self_care': _selfCareReminders,
+    };
+  }
+
+  Future<void> _saveToSupabase() async {
+    final uid = Supabase.instance.client.auth.currentUser?.id;
+
+    if (uid == null) return;
+
+    await FirestoreService().saveUserPreferences(
+      uid: uid,
+      notificationsEnabled: _notificationsEnabled,
+      notificationPreferences: _getNotificationPreferences(),
+    );
   }
 
   Future<void> _setNotificationsEnabled(bool value) async {
@@ -77,16 +99,41 @@ class _NotificationScreenState extends State<NotificationScreen> {
       }
     });
 
-    await _savePreference(_allKey, value);
+    setState(() {
+      _isSavingToSupabase = true;
+    });
 
-    if (!value) {
-      await Future.wait([
-        _savePreference(_breastKey, false),
-        _savePreference(_mentalKey, false),
-        _savePreference(_screeningKey, false),
-        _savePreference(_moodKey, false),
-        _savePreference(_selfCareKey, false),
-      ]);
+    try {
+      await _savePreference(_allKey, value);
+
+      if (!value) {
+        await Future.wait([
+          _savePreference(_breastKey, false),
+          _savePreference(_mentalKey, false),
+          _savePreference(_screeningKey, false),
+          _savePreference(_moodKey, false),
+          _savePreference(_selfCareKey, false),
+        ]);
+      }
+
+      await _saveToSupabase();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Could not save notification preferences: $e',
+            ),
+            backgroundColor: AppColors.error,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSavingToSupabase = false;
+        });
+      }
     }
   }
 
@@ -99,9 +146,30 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
     setState(() {
       updateState(value);
+      _isSavingToSupabase = true;
     });
 
-    await _savePreference(key, value);
+    try {
+      await _savePreference(key, value);
+      await _saveToSupabase();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Could not save notification preference: $e',
+            ),
+            backgroundColor: AppColors.error,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSavingToSupabase = false;
+        });
+      }
+    }
   }
 
   @override
@@ -191,6 +259,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 )
                             : null,
                       ),
+
                       _buildDivider(),
 
                       _buildSwitchTile(
@@ -209,6 +278,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 )
                             : null,
                       ),
+
                       _buildDivider(),
 
                       _buildSwitchTile(
@@ -227,6 +297,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 )
                             : null,
                       ),
+
                       _buildDivider(),
 
                       _buildSwitchTile(
@@ -244,6 +315,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 )
                             : null,
                       ),
+
                       _buildDivider(),
 
                       _buildSwitchTile(
@@ -304,7 +376,24 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     ),
                   ),
 
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 24),
+
+                  if (_isSavingToSupabase)
+                    const Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: 16),
+                        child: SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
@@ -366,7 +455,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 size: 22,
               ),
             ),
+
             const SizedBox(width: 12),
+
             Expanded(
               child: Column(
                 crossAxisAlignment:
@@ -392,7 +483,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ],
               ),
             ),
+
             const SizedBox(width: 8),
+
             Switch(
               value: value,
               onChanged: onChanged,
