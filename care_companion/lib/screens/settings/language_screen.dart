@@ -4,7 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../core/localization/app_localizations.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../main.dart';
 
 class LanguageScreen extends StatefulWidget {
   const LanguageScreen({super.key});
@@ -43,32 +45,82 @@ class _LanguageScreenState extends State<LanguageScreen> {
     });
   }
 
+  Locale _localeFromLanguage(String language) {
+    switch (language) {
+      case 'Hindi':
+        return const Locale('hi');
+
+      case 'Telugu':
+        return const Locale('te');
+
+      default:
+        return const Locale('en');
+    }
+  }
+
   Future<void> _selectLanguage(String language) async {
     setState(() {
       _selectedLanguage = language;
     });
 
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_languageKey, language);
+
+    await prefs.setString(
+      _languageKey,
+      language,
+    );
+
+    // Change the application language immediately.
+    appLocale.value = _localeFromLanguage(language);
 
     if (!mounted) return;
 
+    final localizations = AppLocalizations.of(context);
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$language selected.'),
+        content: Text(
+          localizations.languageSelected(language),
+        ),
         duration: const Duration(seconds: 2),
       ),
     );
   }
 
+  String _displayLanguageName(
+    BuildContext context,
+    String language,
+  ) {
+    final localizations = AppLocalizations.of(context);
+
+    switch (language) {
+      case 'Hindi':
+        return localizations.locale.languageCode == 'hi'
+            ? 'हिन्दी'
+            : 'Hindi';
+
+      case 'Telugu':
+        return localizations.locale.languageCode == 'te'
+            ? 'తెలుగు'
+            : 'Telugu';
+
+      default:
+        return 'English (US)';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Language',
+
+      appBar: CustomAppBar(
+        title: localizations.languageTitle,
         showBackButton: true,
       ),
+
       body: _isLoading
           ? const Center(
               child: CircularProgressIndicator(
@@ -77,18 +129,20 @@ class _LanguageScreenState extends State<LanguageScreen> {
             )
           : SingleChildScrollView(
               padding: const EdgeInsets.all(AppSpacing.lg),
+
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+
                 children: [
-                  const Text(
-                    'Choose Your Language',
+                  Text(
+                    localizations.chooseYourLanguage,
                     style: AppTextStyles.sectionTitle,
                   ),
 
                   const SizedBox(height: 8),
 
-                  const Text(
-                    'Select your preferred language for the CareCompanion experience.',
+                  Text(
+                    localizations.languageDescription,
                     style: AppTextStyles.body,
                   ),
 
@@ -96,6 +150,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
                   Container(
                     width: double.infinity,
+
                     decoration: BoxDecoration(
                       color: AppColors.surface,
                       borderRadius: BorderRadius.circular(20),
@@ -104,18 +159,27 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.04),
+                          color: Colors.black.withValues(
+                            alpha: 0.04,
+                          ),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
                       ],
                     ),
+
                     child: Column(
                       children: [
-                        for (int i = 0; i < _languages.length; i++) ...[
+                        for (
+                          int i = 0;
+                          i < _languages.length;
+                          i++
+                        ) ...[
                           _buildLanguageTile(
+                            context,
                             _languages[i],
                           ),
+
                           if (i != _languages.length - 1)
                             Divider(
                               height: 1,
@@ -132,7 +196,11 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(AppSpacing.lg),
+
+                    padding: const EdgeInsets.all(
+                      AppSpacing.lg,
+                    ),
+
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF0F2),
                       borderRadius: BorderRadius.circular(20),
@@ -140,18 +208,23 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         color: const Color(0xFFF4B6C2),
                       ),
                     ),
-                    child: const Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                    child: Row(
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start,
+
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.translate_rounded,
                           color: AppColors.primary,
                         ),
-                        SizedBox(width: 12),
+
+                        const SizedBox(width: 12),
+
                         Expanded(
                           child: Text(
-                            'Language preferences are saved on this device. Full app translation will be enabled when localization is added.',
-                            style: TextStyle(
+                            localizations.languageSavedInfo,
+                            style: const TextStyle(
                               fontSize: 13,
                               color: AppColors.textSecondary,
                               height: 1.5,
@@ -167,28 +240,36 @@ class _LanguageScreenState extends State<LanguageScreen> {
     );
   }
 
-  Widget _buildLanguageTile(String language) {
-    final bool isSelected = _selectedLanguage == language;
+  Widget _buildLanguageTile(
+    BuildContext context,
+    String language,
+  ) {
+    final bool isSelected =
+        _selectedLanguage == language;
 
     return InkWell(
       onTap: () => _selectLanguage(language),
       borderRadius: BorderRadius.circular(20),
+
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 18,
         ),
+
         child: Row(
           children: [
             Container(
               width: 44,
               height: 44,
+
               decoration: BoxDecoration(
                 color: isSelected
                     ? const Color(0xFFFDF1F4)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(14),
               ),
+
               child: Icon(
                 Icons.language_rounded,
                 color: isSelected
@@ -201,7 +282,11 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
             Expanded(
               child: Text(
-                language,
+                _displayLanguageName(
+                  context,
+                  language,
+                ),
+
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: isSelected

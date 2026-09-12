@@ -10,15 +10,16 @@ class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 
   @override
-  State<NotificationScreen> createState() =>
-      _NotificationScreenState();
+  State<NotificationScreen> createState() => _NotificationScreenState();
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  bool _allNotifications = true;
-  bool _breastHealthReminders = true;
-  bool _mentalWellbeingReminders = true;
-  bool _screeningReminders = true;
+  bool _notificationsEnabled = false;
+  bool _breastHealthReminders = false;
+  bool _mentalWellbeingReminders = false;
+  bool _screeningReminders = false;
+  bool _moodCheckIns = false;
+  bool _selfCareReminders = false;
 
   bool _isLoading = true;
 
@@ -26,6 +27,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
   static const String _breastKey = 'notifications_breast_health';
   static const String _mentalKey = 'notifications_mental_wellbeing';
   static const String _screeningKey = 'notifications_screening';
+  static const String _moodKey = 'notifications_mood_checkins';
+  static const String _selfCareKey = 'notifications_self_care';
 
   @override
   void initState() {
@@ -39,15 +42,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
     if (!mounted) return;
 
     setState(() {
-      _allNotifications =
-          prefs.getBool(_allKey) ?? true;
-      _breastHealthReminders =
-          prefs.getBool(_breastKey) ?? true;
+      _notificationsEnabled = prefs.getBool(_allKey) ?? false;
+      _breastHealthReminders = prefs.getBool(_breastKey) ?? false;
       _mentalWellbeingReminders =
-          prefs.getBool(_mentalKey) ?? true;
+          prefs.getBool(_mentalKey) ?? false;
       _screeningReminders =
-          prefs.getBool(_screeningKey) ?? true;
-
+          prefs.getBool(_screeningKey) ?? false;
+      _moodCheckIns =
+          prefs.getBool(_moodKey) ?? false;
+      _selfCareReminders =
+          prefs.getBool(_selfCareKey) ?? false;
       _isLoading = false;
     });
   }
@@ -60,68 +64,44 @@ class _NotificationScreenState extends State<NotificationScreen> {
     await prefs.setBool(key, value);
   }
 
-  Future<void> _setAllNotifications(bool value) async {
+  Future<void> _setNotificationsEnabled(bool value) async {
     setState(() {
-      _allNotifications = value;
-      _breastHealthReminders = value;
-      _mentalWellbeingReminders = value;
-      _screeningReminders = value;
-    });
-
-    await Future.wait([
-      _savePreference(_allKey, value),
-      _savePreference(_breastKey, value),
-      _savePreference(_mentalKey, value),
-      _savePreference(_screeningKey, value),
-    ]);
-  }
-
-  Future<void> _setBreastHealth(bool value) async {
-    setState(() {
-      _breastHealthReminders = value;
+      _notificationsEnabled = value;
 
       if (!value) {
-        _allNotifications = false;
+        _breastHealthReminders = false;
+        _mentalWellbeingReminders = false;
+        _screeningReminders = false;
+        _moodCheckIns = false;
+        _selfCareReminders = false;
       }
     });
 
-    await _savePreference(_breastKey, value);
+    await _savePreference(_allKey, value);
 
     if (!value) {
-      await _savePreference(_allKey, false);
+      await Future.wait([
+        _savePreference(_breastKey, false),
+        _savePreference(_mentalKey, false),
+        _savePreference(_screeningKey, false),
+        _savePreference(_moodKey, false),
+        _savePreference(_selfCareKey, false),
+      ]);
     }
   }
 
-  Future<void> _setMentalWellbeing(bool value) async {
-    setState(() {
-      _mentalWellbeingReminders = value;
+  Future<void> _setCategory(
+    String key,
+    bool value,
+    void Function(bool) updateState,
+  ) async {
+    if (!_notificationsEnabled) return;
 
-      if (!value) {
-        _allNotifications = false;
-      }
+    setState(() {
+      updateState(value);
     });
 
-    await _savePreference(_mentalKey, value);
-
-    if (!value) {
-      await _savePreference(_allKey, false);
-    }
-  }
-
-  Future<void> _setScreening(bool value) async {
-    setState(() {
-      _screeningReminders = value;
-
-      if (!value) {
-        _allNotifications = false;
-      }
-    });
-
-    await _savePreference(_screeningKey, value);
-
-    if (!value) {
-      await _savePreference(_allKey, false);
-    }
+    await _savePreference(key, value);
   }
 
   @override
@@ -139,45 +119,56 @@ class _NotificationScreenState extends State<NotificationScreen> {
               ),
             )
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(
-                AppSpacing.lg,
-              ),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
                     'Stay Updated',
                     style: AppTextStyles.sectionTitle,
                   ),
-
                   const SizedBox(height: 8),
-
                   const Text(
-                    'Choose the reminders and wellbeing updates you would like to receive from CareCompanion.',
+                    'Choose whether you would like to receive '
+                    'notifications from CareCompanion and select '
+                    'the types that are useful to you.',
                     style: AppTextStyles.body,
                   ),
-
                   const SizedBox(height: 24),
 
                   _buildNotificationGroup(
                     children: [
                       _buildSwitchTile(
                         icon: Icons.notifications_active_outlined,
-                        title: 'All Notifications',
+                        title: 'CareCompanion Notifications',
                         subtitle:
-                            'Turn all CareCompanion notifications on or off.',
-                        value: _allNotifications,
-                        onChanged: _setAllNotifications,
+                            'Allow CareCompanion to send you reminders '
+                            'and wellbeing updates.',
+                        value: _notificationsEnabled,
+                        onChanged: _setNotificationsEnabled,
                       ),
                     ],
                   ),
 
                   const SizedBox(height: 24),
 
-                  const Text(
-                    'Reminder Categories',
-                    style: AppTextStyles.cardTitle,
+                  Row(
+                    mainAxisAlignment:
+                        MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Choose What You Receive',
+                        style: AppTextStyles.cardTitle,
+                      ),
+                      if (!_notificationsEnabled)
+                        const Text(
+                          'Disabled',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                    ],
                   ),
 
                   const SizedBox(height: 12),
@@ -188,39 +179,86 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         icon: Icons.favorite_border_rounded,
                         title: 'Breast Health Reminders',
                         subtitle:
-                            'Receive reminders related to breast health awareness and care.',
-                        value: _breastHealthReminders &&
-                            _allNotifications,
-                        onChanged: _allNotifications
-                            ? _setBreastHealth
+                            'Gentle reminders related to breast health '
+                            'awareness and care.',
+                        value: _breastHealthReminders,
+                        onChanged: _notificationsEnabled
+                            ? (value) => _setCategory(
+                                  _breastKey,
+                                  value,
+                                  (v) =>
+                                      _breastHealthReminders = v,
+                                )
                             : null,
                       ),
-
                       _buildDivider(),
 
                       _buildSwitchTile(
                         icon: Icons.self_improvement_rounded,
                         title: 'Mental Wellbeing',
                         subtitle:
-                            'Receive gentle wellbeing and self-care reminders.',
-                        value: _mentalWellbeingReminders &&
-                            _allNotifications,
-                        onChanged: _allNotifications
-                            ? _setMentalWellbeing
+                            'Gentle wellbeing, breathing and self-care '
+                            'reminders.',
+                        value: _mentalWellbeingReminders,
+                        onChanged: _notificationsEnabled
+                            ? (value) => _setCategory(
+                                  _mentalKey,
+                                  value,
+                                  (v) =>
+                                      _mentalWellbeingReminders = v,
+                                )
                             : null,
                       ),
-
                       _buildDivider(),
 
                       _buildSwitchTile(
                         icon: Icons.calendar_month_outlined,
                         title: 'Screening Reminders',
                         subtitle:
-                            'Receive reminders about keeping up with appropriate screening.',
-                        value: _screeningReminders &&
-                            _allNotifications,
-                        onChanged: _allNotifications
-                            ? _setScreening
+                            'Reminders to keep up with appropriate '
+                            'breast health screening.',
+                        value: _screeningReminders,
+                        onChanged: _notificationsEnabled
+                            ? (value) => _setCategory(
+                                  _screeningKey,
+                                  value,
+                                  (v) =>
+                                      _screeningReminders = v,
+                                )
+                            : null,
+                      ),
+                      _buildDivider(),
+
+                      _buildSwitchTile(
+                        icon: Icons.mood_outlined,
+                        title: 'Daily Mood Check-in',
+                        subtitle:
+                            'A gentle reminder to check in with '
+                            'how you are feeling.',
+                        value: _moodCheckIns,
+                        onChanged: _notificationsEnabled
+                            ? (value) => _setCategory(
+                                  _moodKey,
+                                  value,
+                                  (v) => _moodCheckIns = v,
+                                )
+                            : null,
+                      ),
+                      _buildDivider(),
+
+                      _buildSwitchTile(
+                        icon: Icons.spa_outlined,
+                        title: 'Self-Care Reminders',
+                        subtitle:
+                            'Occasional reminders to pause, breathe '
+                            'and take care of yourself.',
+                        value: _selfCareReminders,
+                        onChanged: _notificationsEnabled
+                            ? (value) => _setCategory(
+                                  _selfCareKey,
+                                  value,
+                                  (v) => _selfCareReminders = v,
+                                )
                             : null,
                       ),
                     ],
@@ -230,13 +268,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(
-                      AppSpacing.lg,
-                    ),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF0F2),
-                      borderRadius:
-                          BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: const Color(0xFFF4B6C2),
                       ),
@@ -252,11 +287,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'You can change these preferences at any time. Notification delivery also depends on your device notification settings.',
+                            'You are always in control of your '
+                            'notification preferences. You can turn '
+                            'notifications off or change individual '
+                            'categories at any time. Your device '
+                            'settings may also affect notification '
+                            'delivery.',
                             style: TextStyle(
                               fontSize: 13,
-                              color:
-                                  AppColors.textSecondary,
+                              color: AppColors.textSecondary,
                               height: 1.5,
                             ),
                           ),
@@ -304,67 +343,69 @@ class _NotificationScreenState extends State<NotificationScreen> {
     required bool value,
     required ValueChanged<bool>? onChanged,
   }) {
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: const Color(0xFFFDF1F4),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(
-              icon,
-              color: AppColors.primary,
-              size: 22,
-            ),
-          ),
+    final enabled = onChanged != null;
 
-          const SizedBox(width: 12),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 150),
+      opacity: enabled ? 1 : 0.5,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFDF1F4),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(
+                icon,
+                color: AppColors.primary,
+                size: 22,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment:
+                    CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
-                    height: 1.4,
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                      height: 1.4,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-
-          const SizedBox(width: 8),
-
-          Switch(
-            value: value,
-            onChanged: onChanged,
-            activeThumbColor: AppColors.primary,
-          ),
-        ],
+            const SizedBox(width: 8),
+            Switch(
+              value: value,
+              onChanged: onChanged,
+              activeThumbColor: AppColors.primary,
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildDivider() {
-    return Divider(
+    return const Divider(
       height: 1,
       color: AppColors.border,
       indent: 16,
