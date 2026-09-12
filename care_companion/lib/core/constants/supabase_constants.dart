@@ -1,13 +1,13 @@
 class SupabaseConstants {
-  /// Supabase Project URL
+  // Supabase Project URL
   static const String url = String.fromEnvironment(
     'SUPABASE_URL',
-    defaultValue: 'https://xyzcompany.supabase.co',
+    defaultValue: 'https://gemwltkocaxeqlbecjpo.supabase.co',
   );
 
-  /// Supabase Anon API Key
+  // Supabase Publishable API Key
   static const String anonKey = String.fromEnvironment(
     'SUPABASE_ANON_KEY',
-    defaultValue: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5emNvbXBhbnkiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTYwMDAwMDAwMCwiZXhwIjoyMDAwMDAwMDAwfQ.placeholder_key',
+    defaultValue: 'sb_publishable_cxnVQ9LqU-9LfPS_2eqjaQ_WyLeae9X',
   );
 }
