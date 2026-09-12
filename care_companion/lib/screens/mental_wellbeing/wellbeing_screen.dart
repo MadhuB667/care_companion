@@ -27,14 +27,29 @@ class MentalWellbeingScreen extends StatefulWidget {
 }
 
 class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
-  String selectedMood = 'Good';
+  String? selectedMood;
 
   final List<Map<String, dynamic>> moods = [
-    {'label': 'Low', 'icon': Icons.sentiment_dissatisfied_outlined},
-    {'label': 'Okay', 'icon': Icons.sentiment_neutral_outlined},
-    {'label': 'Good', 'icon': Icons.sentiment_satisfied_outlined},
-    {'label': 'Great', 'icon': Icons.sentiment_very_satisfied_outlined},
-    {'label': 'Tired', 'icon': Icons.sentiment_dissatisfied_outlined},
+    {
+      'label': 'Low',
+      'icon': Icons.sentiment_dissatisfied_outlined,
+    },
+    {
+      'label': 'Okay',
+      'icon': Icons.sentiment_neutral_outlined,
+    },
+    {
+      'label': 'Good',
+      'icon': Icons.sentiment_satisfied_outlined,
+    },
+    {
+      'label': 'Great',
+      'icon': Icons.sentiment_very_satisfied_outlined,
+    },
+    {
+      'label': 'Tired',
+      'icon': Icons.sentiment_dissatisfied_outlined,
+    },
   ];
 
   @override
@@ -47,6 +62,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
         showProfile: true,
         onBackPressed: () {
           widget.onBackToHome?.call();
+
           if (widget.onBackToHome == null) {
             Navigator.of(context).pop();
           }
@@ -74,7 +90,9 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
           children: [
             Text(
               'Hello, Friend',
-              style: AppTextStyles.pageTitle.copyWith(fontSize: 23),
+              style: AppTextStyles.pageTitle.copyWith(
+                fontSize: 23,
+              ),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
@@ -90,7 +108,9 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
               selectedMood: selectedMood,
               moods: moods,
               onSelected: (mood) {
-                setState(() => selectedMood = mood);
+                setState(() {
+                  selectedMood = mood;
+                });
               },
             ),
 
@@ -273,7 +293,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
 }
 
 class _MoodCard extends StatelessWidget {
-  final String selectedMood;
+  final String? selectedMood;
   final List<Map<String, dynamic>> moods;
   final ValueChanged<String> onSelected;
 
@@ -291,7 +311,9 @@ class _MoodCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(
+          color: AppColors.border,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -305,8 +327,10 @@ class _MoodCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
+
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment:
+                MainAxisAlignment.spaceBetween,
             children: moods.map((mood) {
               final label = mood['label'] as String;
               final icon = mood['icon'] as IconData;
@@ -316,16 +340,23 @@ class _MoodCard extends StatelessWidget {
                 onTap: () => onSelected(label),
                 child: Column(
                   children: [
-                    Container(
+                    AnimatedContainer(
+                      duration:
+                          const Duration(milliseconds: 180),
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
+                        color: selected
+                            ? AppColors.primary.withValues(
+                                alpha: 0.08,
+                              )
+                            : Colors.transparent,
                         border: Border.all(
                           color: selected
                               ? AppColors.primary
-                              : Colors.transparent,
-                          width: 1.5,
+                              : AppColors.border,
+                          width: selected ? 1.5 : 1,
                         ),
                       ),
                       child: Icon(
@@ -341,6 +372,9 @@ class _MoodCard extends StatelessWidget {
                       label,
                       style: TextStyle(
                         fontSize: 9,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                         color: selected
                             ? AppColors.primary
                             : AppColors.textSecondary,
@@ -351,6 +385,18 @@ class _MoodCard extends StatelessWidget {
               );
             }).toList(),
           ),
+
+          if (selectedMood != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              'You selected: $selectedMood',
+              style: AppTextStyles.body.copyWith(
+                fontSize: 12,
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -360,7 +406,9 @@ class _MoodCard extends StatelessWidget {
 class _BreathingCard extends StatelessWidget {
   final VoidCallback onPressed;
 
-  const _BreathingCard({required this.onPressed});
+  const _BreathingCard({
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -372,7 +420,9 @@ class _BreathingCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
-            color: AppColors.secondary.withValues(alpha: 0.20),
+            color: AppColors.secondary.withValues(
+              alpha: 0.20,
+            ),
             blurRadius: 10,
             offset: const Offset(0, 5),
           ),
@@ -386,11 +436,14 @@ class _BreathingCard extends StatelessWidget {
             child: Icon(
               Icons.waves_rounded,
               size: 75,
-              color: Colors.white.withValues(alpha: 0.15),
+              color: Colors.white.withValues(
+                alpha: 0.15,
+              ),
             ),
           ),
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment:
+                CrossAxisAlignment.start,
             children: [
               const Text(
                 'Breathe & Reset',
@@ -416,11 +469,17 @@ class _BreathingCard extends StatelessWidget {
                   onPressed: onPressed,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: AppColors.secondary,
+                    foregroundColor:
+                        AppColors.secondary,
                     elevation: 0,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
+                    padding:
+                        const EdgeInsets.symmetric(
+                      horizontal: 14,
+                    ),
+                    shape:
+                        RoundedRectangleBorder(
+                      borderRadius:
+                          BorderRadius.circular(20),
                     ),
                   ),
                   child: const Text(
@@ -465,19 +524,28 @@ class _TopicCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(
+            color: AppColors.border,
+          ),
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment:
+              CrossAxisAlignment.start,
           children: [
             Container(
               width: 31,
               height: 31,
               decoration: BoxDecoration(
-                color: iconColor.withValues(alpha: 0.15),
+                color: iconColor.withValues(
+                  alpha: 0.15,
+                ),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 17, color: iconColor),
+              child: Icon(
+                icon,
+                size: 17,
+                color: iconColor,
+              ),
             ),
             const Spacer(),
             Text(
@@ -506,7 +574,9 @@ class _TopicCard extends StatelessWidget {
 class _ProfessionalCard extends StatelessWidget {
   final VoidCallback onTap;
 
-  const _ProfessionalCard({required this.onTap});
+  const _ProfessionalCard({
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -518,7 +588,9 @@ class _ProfessionalCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(
+            color: AppColors.border,
+          ),
         ),
         child: Row(
           children: [
@@ -533,11 +605,13 @@ class _ProfessionalCard extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment:
+                    CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Find a Therapist',
-                    style: AppTextStyles.cardTitle.copyWith(
+                    style:
+                        AppTextStyles.cardTitle.copyWith(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -569,7 +643,9 @@ class _ProfessionalCard extends StatelessWidget {
 class _ArticleCard extends StatelessWidget {
   final VoidCallback onTap;
 
-  const _ArticleCard({required this.onTap});
+  const _ArticleCard({
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -579,14 +655,19 @@ class _ArticleCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.primary.withValues(alpha: 0.08),
+          color: AppColors.primary.withValues(
+            alpha: 0.08,
+          ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: AppColors.primary.withValues(alpha: 0.08),
+            color: AppColors.primary.withValues(
+              alpha: 0.08,
+            ),
           ),
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment:
+              CrossAxisAlignment.start,
           children: [
             Container(
               padding: const EdgeInsets.symmetric(
@@ -594,8 +675,11 @@ class _ArticleCard extends StatelessWidget {
                 vertical: 4,
               ),
               decoration: BoxDecoration(
-                color: AppColors.success.withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(10),
+                color: AppColors.success.withValues(
+                  alpha: 0.18,
+                ),
+                borderRadius:
+                    BorderRadius.circular(10),
               ),
               child: const Text(
                 'ARTICLE',
