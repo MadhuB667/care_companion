@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
 import '../settings/settings_screen.dart';
@@ -17,9 +18,7 @@ class RiskQuestionScreen extends StatefulWidget {
 
 class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
   int _currentQuestionIndex = 0;
-
   final Map<String, dynamic> _answers = {};
-
   bool _isSaving = false;
 
   final List<_Question> _questions = [
@@ -320,7 +319,6 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
           ),
         ),
       );
-
       return;
     }
 
@@ -339,13 +337,10 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
         }
       });
 
-      await Supabase.instance.client
-          .from('questionnaire_responses')
-          .insert({
-        'user_id': user.id,
-        'answers': cleanedAnswers,
-        'completed_at': DateTime.now().toIso8601String(),
-      });
+      await FirestoreService().saveQuestionnaireResponse(
+        uid: user.id,
+        answers: cleanedAnswers,
+      );
 
       if (!mounted) {
         return;
@@ -460,9 +455,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   ),
                 ],
               ),
-
               const SizedBox(height: AppSpacing.sm),
-
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: LinearProgressIndicator(
@@ -475,14 +468,11 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   ),
                 ),
               ),
-
               const SizedBox(height: AppSpacing.xl),
-
               Text(
                 question.question,
                 style: AppTextStyles.pageTitle,
               ),
-
               if (question.isMultiSelect) ...[
                 const SizedBox(height: AppSpacing.sm),
                 Text(
@@ -493,9 +483,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   ),
                 ),
               ],
-
               const SizedBox(height: AppSpacing.xl),
-
               ...question.options.map(
                 (option) => _AnswerOption(
                   text: option,
@@ -504,9 +492,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   onTap: () => _selectAnswer(option),
                 ),
               ),
-
               const SizedBox(height: AppSpacing.xl),
-
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(AppSpacing.md),
@@ -539,9 +525,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   ],
                 ),
               ),
-
               const SizedBox(height: AppSpacing.xl),
-
               PrimaryGradientButton(
                 text: _isSaving
                     ? 'Saving...'
@@ -550,9 +534,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                         : 'Next Question',
                 onPressed: _isSaving ? () {} : _nextQuestion,
               ),
-
               const SizedBox(height: AppSpacing.md),
-
               if (_currentQuestionIndex > 0)
                 SizedBox(
                   width: double.infinity,
@@ -577,9 +559,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                     ),
                   ),
                 ),
-
               const SizedBox(height: AppSpacing.xl),
-
               Center(
                 child: Text(
                   'This assessment is for health awareness and education only. '
@@ -591,7 +571,6 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   ),
                 ),
               ),
-
               const SizedBox(height: AppSpacing.lg),
             ],
           ),
