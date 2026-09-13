@@ -2,25 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/cards/support_card.dart';
+import '../../widgets/common/custom_text_field.dart';
 
 class SymptomLogScreen extends StatefulWidget {
   const SymptomLogScreen({super.key});
 
   @override
-  State<SymptomLogScreen> createState() =>
-      _SymptomLogScreenState();
+  State<SymptomLogScreen> createState() => _SymptomLogScreenState();
 }
 
-class _SymptomLogScreenState
-    extends State<SymptomLogScreen> {
-  static const String _historyKey =
-      'symptom_history';
+class _SymptomLogScreenState extends State<SymptomLogScreen> {
+  static const String _historyKey = 'symptom_history';
 
-  final TextEditingController _notesController =
-      TextEditingController();
+  final TextEditingController _notesController = TextEditingController();
 
   final List<String> _symptoms = const [
     'New lump or thickening',
@@ -55,14 +55,9 @@ class _SymptomLogScreenState
   }
 
   Future<void> _loadHistory() async {
-    final preferences =
-        await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
 
-    final entries =
-        preferences.getStringList(
-          _historyKey,
-        ) ??
-        [];
+    final entries = preferences.getStringList(_historyKey) ?? [];
 
     final history = <Map<String, String>>[];
 
@@ -99,23 +94,15 @@ class _SymptomLogScreenState
       return;
     }
 
-    final preferences =
-        await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
 
-    final history =
-        preferences.getStringList(
-          _historyKey,
-        ) ??
-        [];
+    final history = preferences.getStringList(_historyKey) ?? [];
 
-    final timestamp =
-        DateTime.now().toIso8601String();
+    final timestamp = DateTime.now().toIso8601String();
 
-    final symptoms =
-        _selectedSymptoms.join(', ');
+    final symptoms = _selectedSymptoms.join(', ');
 
-    final notes =
-        _notesController.text.trim();
+    final notes = _notesController.text.trim();
 
     history.add(
       [
@@ -160,14 +147,11 @@ class _SymptomLogScreenState
 
     final localDate = date.toLocal();
 
-    final day =
-        localDate.day.toString().padLeft(2, '0');
+    final day = localDate.day.toString().padLeft(2, '0');
 
-    final month =
-        localDate.month.toString().padLeft(2, '0');
+    final month = localDate.month.toString().padLeft(2, '0');
 
-    final year =
-        localDate.year.toString();
+    final year = localDate.year.toString();
 
     final hour = localDate.hour == 0
         ? 12
@@ -175,14 +159,11 @@ class _SymptomLogScreenState
             ? localDate.hour - 12
             : localDate.hour;
 
-    final minute =
-        localDate.minute.toString().padLeft(2, '0');
+    final minute = localDate.minute.toString().padLeft(2, '0');
 
-    final period =
-        localDate.hour >= 12 ? 'PM' : 'AM';
+    final period = localDate.hour >= 12 ? 'PM' : 'AM';
 
-    return '$day/$month/$year • '
-        '$hour:$minute $period';
+    return '$day/$month/$year • $hour:$minute $period';
   }
 
   @override
@@ -198,10 +179,15 @@ class _SymptomLogScreenState
           AppSpacing.screenPadding,
         ),
         child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildIntroCard(),
+            const SupportCard(
+              icon: Icons.medical_information_outlined,
+              iconColor: AppColors.primary,
+              title: 'Symptom Logging',
+              description:
+                  'Record symptoms when they occur. Each entry is saved with its date and time so you can review changes over time or discuss them with your healthcare team.',
+            ),
             const SizedBox(
               height: AppSpacing.xl,
             ),
@@ -227,17 +213,10 @@ class _SymptomLogScreenState
             const SizedBox(
               height: AppSpacing.lg,
             ),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _saveEntry,
-                icon: const Icon(
-                  Icons.save_outlined,
-                ),
-                label: const Text(
-                  'Save Symptom Entry',
-                ),
-              ),
+            PrimaryGradientButton(
+              text: 'Save Symptom Entry',
+              icon: Icons.save_outlined,
+              onPressed: _saveEntry,
             ),
             const SizedBox(
               height: AppSpacing.xxl,
@@ -268,41 +247,6 @@ class _SymptomLogScreenState
     );
   }
 
-  Widget _buildIntroCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(
-        AppSpacing.lg,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AppColors.border,
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
-        children: [
-          const Icon(
-            Icons.medical_information_outlined,
-            color: AppColors.primary,
-          ),
-          const SizedBox(
-            width: AppSpacing.sm,
-          ),
-          Expanded(
-            child: Text(
-              'Record symptoms when they occur. Each entry is saved with its date and time so you can review changes over time or discuss them with your healthcare team.',
-              style: AppTextStyles.body,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildSymptomSelector() {
     return Container(
       width: double.infinity,
@@ -311,7 +255,7 @@ class _SymptomLogScreenState
       ),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
@@ -319,8 +263,7 @@ class _SymptomLogScreenState
       child: Column(
         children: _symptoms.map(
           (symptom) {
-            final selected =
-                _selectedSymptoms.contains(
+            final selected = _selectedSymptoms.contains(
               symptom,
             );
 
@@ -345,8 +288,7 @@ class _SymptomLogScreenState
               ),
               activeColor: AppColors.primary,
               contentPadding: EdgeInsets.zero,
-              controlAffinity:
-                  ListTileControlAffinity.leading,
+              controlAffinity: ListTileControlAffinity.leading,
             );
           },
         ).toList(),
@@ -355,31 +297,20 @@ class _SymptomLogScreenState
   }
 
   Widget _buildNotesField() {
-    return TextField(
+    return CustomTextField(
       controller: _notesController,
-      minLines: 3,
-      maxLines: 6,
-      textCapitalization:
-          TextCapitalization.sentences,
-      decoration: const InputDecoration(
-        hintText:
-            'Add anything else you would like to remember...',
-        border: OutlineInputBorder(),
-      ),
+      hintText: 'Add anything else you would like to remember...',
+      maxLines: 4,
+      textInputAction: TextInputAction.done,
     );
   }
 
   Widget _buildHistoryCard(
     Map<String, String> entry,
   ) {
-    final symptoms =
-        entry['symptoms'] ?? 'Not recorded';
-
-    final notes =
-        entry['notes'] ?? '';
-
-    final timestamp =
-        entry['timestamp'] ?? '';
+    final symptoms = entry['symptoms'] ?? 'Not recorded';
+    final notes = entry['notes'] ?? '';
+    final timestamp = entry['timestamp'] ?? '';
 
     return Container(
       width: double.infinity,
@@ -391,14 +322,13 @@ class _SymptomLogScreenState
       ),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
       ),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
