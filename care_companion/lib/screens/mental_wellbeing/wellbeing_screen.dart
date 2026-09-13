@@ -3,16 +3,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
-import '../settings/settings_screen.dart';
 import '../settings/privacy_policy_screen.dart';
+import '../settings/settings_screen.dart';
 import 'anxiety_relief_screen.dart';
-import 'stress_guide_screen.dart';
 import 'breathing_screen.dart';
 import 'evening_anxiety_screen.dart';
+import 'stress_guide_screen.dart';
 import 'therapist_screen.dart';
 
 class MentalWellbeingScreen extends StatefulWidget {
@@ -26,8 +27,7 @@ class MentalWellbeingScreen extends StatefulWidget {
   });
 
   @override
-  State<MentalWellbeingScreen> createState() =>
-      _MentalWellbeingScreenState();
+  State<MentalWellbeingScreen> createState() => _MentalWellbeingScreenState();
 }
 
 class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
@@ -37,7 +37,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
   static const String _selectedMoodKey = 'selected_mood';
   static const String _moodDateKey = 'mood_log_date';
 
-  final List<Map<String, dynamic>> moods = [
+  final List<Map<String, dynamic>> moods = const [
     {
       'label': 'Low',
       'icon': Icons.sentiment_dissatisfied_outlined,
@@ -346,8 +346,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
                         horizontal: 6,
                       ),
                       minimumSize: Size.zero,
-                      tapTargetSize:
-                          MaterialTapTargetSize.shrinkWrap,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     child: Text(
                       'Privacy Policy',
@@ -375,8 +374,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
                         horizontal: 6,
                       ),
                       minimumSize: Size.zero,
-                      tapTargetSize:
-                          MaterialTapTargetSize.shrinkWrap,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     child: Text(
                       'Emergency Help',
@@ -446,7 +444,7 @@ class _MoodCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
@@ -459,7 +457,6 @@ class _MoodCard extends StatelessWidget {
             style: AppTextStyles.cardTitle,
           ),
           const SizedBox(height: AppSpacing.md),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: moods.map((mood) {
@@ -468,9 +465,7 @@ class _MoodCard extends StatelessWidget {
               final selected = selectedMood == label;
 
               return GestureDetector(
-                onTap: isSaving
-                    ? null
-                    : () => onSelected(label),
+                onTap: isSaving ? null : () => onSelected(label),
                 child: Column(
                   children: [
                     AnimatedContainer(
@@ -515,9 +510,8 @@ class _MoodCard extends StatelessWidget {
                         color: selected
                             ? AppColors.primary
                             : AppColors.textSecondary,
-                        fontWeight: selected
-                            ? FontWeight.w600
-                            : FontWeight.w500,
+                        fontWeight:
+                            selected ? FontWeight.w600 : FontWeight.w500,
                       ),
                     ),
                   ],
@@ -525,7 +519,6 @@ class _MoodCard extends StatelessWidget {
               );
             }).toList(),
           ),
-
           if (selectedMood != null) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -556,7 +549,7 @@ class _BreathingCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: AppColors.secondary,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         boxShadow: [
           BoxShadow(
             color: AppColors.secondary.withValues(
@@ -653,7 +646,7 @@ class _TopicCard extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppConstants.cardRadius),
           border: Border.all(
             color: AppColors.border,
           ),
@@ -709,7 +702,7 @@ class _ProfessionalCard extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppConstants.cardRadius),
           border: Border.all(
             color: AppColors.border,
           ),
@@ -770,7 +763,7 @@ class _ArticleCard extends StatelessWidget {
           color: AppColors.primary.withValues(
             alpha: 0.08,
           ),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppConstants.cardRadius),
           border: Border.all(
             color: AppColors.primary.withValues(
               alpha: 0.08,

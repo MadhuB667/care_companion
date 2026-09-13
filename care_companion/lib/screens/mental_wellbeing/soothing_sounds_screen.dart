@@ -2,23 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
-import '../settings/settings_screen.dart';
 
 class SoothingSoundsScreen extends StatefulWidget {
   const SoothingSoundsScreen({super.key});
 
   @override
-  State<SoothingSoundsScreen> createState() =>
-      _SoothingSoundsScreenState();
+  State<SoothingSoundsScreen> createState() => _SoothingSoundsScreenState();
 }
 
-class _SoothingSoundsScreenState
-    extends State<SoothingSoundsScreen> {
-  static const String _activityHistoryKey =
-      'soothing_sound_activity_history';
+class _SoothingSoundsScreenState extends State<SoothingSoundsScreen> {
+  static const String _activityHistoryKey = 'soothing_sound_activity_history';
 
   String? _selectedSound;
   DateTime? _startedAt;
@@ -90,12 +87,10 @@ class _SoothingSoundsScreenState
 
     if (soundName == null || startedAt == null) return;
 
-    final durationSeconds =
-        DateTime.now().difference(startedAt).inSeconds;
+    final durationSeconds = DateTime.now().difference(startedAt).inSeconds;
 
     try {
-      final preferences =
-          await SharedPreferences.getInstance();
+      final preferences = await SharedPreferences.getInstance();
 
       final history = preferences.getStringList(
             _activityHistoryKey,
@@ -143,24 +138,9 @@ class _SoothingSoundsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: CustomAppBar(
+      appBar: const CustomAppBar(
         title: 'Soothing Sounds',
         showBackButton: true,
-        actions: [
-          IconButton(
-            icon: const Icon(
-              Icons.account_circle_outlined,
-            ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const SettingsScreen(),
-                ),
-              );
-            },
-          ),
-        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -173,45 +153,36 @@ class _SoothingSoundsScreenState
               const SizedBox(
                 height: AppSpacing.sm,
               ),
-
               Text(
                 'Take a quiet moment.',
                 style: AppTextStyles.sectionTitle,
               ),
-
               const SizedBox(
                 height: AppSpacing.xs,
               ),
-
               Text(
                 'Choose a soothing sound to accompany a moment of rest.',
                 style: AppTextStyles.body,
               ),
-
               const SizedBox(
                 height: AppSpacing.xl,
               ),
-
               if (_isPlaying && _selectedSound != null)
                 _NowPlayingCard(
                   soundName: _selectedSound!,
                   onStop: _stopSound,
                 ),
-
               if (_isPlaying)
                 const SizedBox(
                   height: AppSpacing.lg,
                 ),
-
               Text(
                 'Choose a sound',
                 style: AppTextStyles.cardTitle,
               ),
-
               const SizedBox(
                 height: AppSpacing.sm,
               ),
-
               ..._sounds.map(
                 (sound) => Padding(
                   padding: const EdgeInsets.only(
@@ -219,18 +190,14 @@ class _SoothingSoundsScreenState
                   ),
                   child: _SoundCard(
                     sound: sound,
-                    isSelected:
-                        _selectedSound == sound.name &&
-                            _isPlaying,
+                    isSelected: _selectedSound == sound.name && _isPlaying,
                     onTap: () => _selectSound(sound),
                   ),
                 ),
               ),
-
               const SizedBox(
                 height: AppSpacing.lg,
               ),
-
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(
@@ -238,14 +205,13 @@ class _SoothingSoundsScreenState
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppConstants.cardRadius),
                   border: Border.all(
                     color: AppColors.border,
                   ),
                 ),
                 child: Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(
                       Icons.info_outline,
@@ -265,7 +231,6 @@ class _SoothingSoundsScreenState
                   ],
                 ),
               ),
-
               const SizedBox(
                 height: AppSpacing.md,
               ),
@@ -304,20 +269,18 @@ class _SoundCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.surface,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         child: Container(
           padding: const EdgeInsets.all(
             AppSpacing.md,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppConstants.cardRadius),
             border: Border.all(
-              color: isSelected
-                  ? AppColors.secondary
-                  : AppColors.border,
+              color: isSelected ? AppColors.secondary : AppColors.border,
               width: isSelected ? 1.5 : 1,
             ),
           ),
@@ -337,15 +300,12 @@ class _SoundCard extends StatelessWidget {
                   color: AppColors.gradientEnd,
                 ),
               ),
-
               const SizedBox(
                 width: AppSpacing.md,
               ),
-
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       sound.name,
@@ -361,11 +321,9 @@ class _SoundCard extends StatelessWidget {
                   ],
                 ),
               ),
-
               const SizedBox(
                 width: AppSpacing.sm,
               ),
-
               Icon(
                 isSelected
                     ? Icons.pause_circle_outline
@@ -403,7 +361,7 @@ class _NowPlayingCard extends StatelessWidget {
             AppColors.gradientEnd,
           ],
         ),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       ),
       child: Row(
         children: [
@@ -411,15 +369,12 @@ class _NowPlayingCard extends StatelessWidget {
             Icons.graphic_eq_rounded,
             color: Colors.white,
           ),
-
           const SizedBox(
             width: AppSpacing.md,
           ),
-
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Selected',
@@ -436,7 +391,6 @@ class _NowPlayingCard extends StatelessWidget {
               ],
             ),
           ),
-
           IconButton(
             onPressed: onStop,
             icon: const Icon(

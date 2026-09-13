@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
-import '../settings/settings_screen.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
 
 class BreathingScreen extends StatefulWidget {
   const BreathingScreen({super.key});
@@ -17,8 +18,7 @@ class BreathingScreen extends StatefulWidget {
 }
 
 class _BreathingScreenState extends State<BreathingScreen> {
-  static const String _activityHistoryKey =
-      'breathing_activity_history';
+  static const String _activityHistoryKey = 'breathing_activity_history';
 
   Timer? _timer;
 
@@ -185,24 +185,9 @@ class _BreathingScreenState extends State<BreathingScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: CustomAppBar(
+      appBar: const CustomAppBar(
         title: 'Breathe & Reset',
         showBackButton: true,
-        actions: [
-          IconButton(
-            icon: const Icon(
-              Icons.account_circle_outlined,
-            ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const SettingsScreen(),
-                ),
-              );
-            },
-          ),
-        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -273,8 +258,7 @@ class _BreathingScreenState extends State<BreathingScreen> {
                       color: AppColors.gradientEnd,
                     ),
                     child: Column(
-                      mainAxisAlignment:
-                          MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
                           Icons.air,
@@ -300,9 +284,7 @@ class _BreathingScreenState extends State<BreathingScreen> {
                         ),
 
                         Text(
-                          _isRunning
-                              ? '$_phaseSeconds'
-                              : '1 minute',
+                          _isRunning ? '$_phaseSeconds' : '1 minute',
                           style: AppTextStyles.body.copyWith(
                             color: Colors.white70,
                           ),
@@ -333,12 +315,10 @@ class _BreathingScreenState extends State<BreathingScreen> {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 6,
-                  backgroundColor:
-                      AppColors.secondary.withValues(
+                  backgroundColor: AppColors.secondary.withValues(
                     alpha: 0.15,
                   ),
-                  valueColor:
-                      const AlwaysStoppedAnimation<Color>(
+                  valueColor: const AlwaysStoppedAnimation<Color>(
                     AppColors.secondary,
                   ),
                 ),
@@ -355,14 +335,13 @@ class _BreathingScreenState extends State<BreathingScreen> {
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(AppConstants.cardRadius),
                   border: Border.all(
                     color: AppColors.border,
                   ),
                 ),
                 child: Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(
                       Icons.info_outline,
@@ -392,32 +371,9 @@ class _BreathingScreenState extends State<BreathingScreen> {
                 height: AppSpacing.lg,
               ),
 
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _isRunning
-                      ? _stopExercise
-                      : _startExercise,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        AppColors.gradientEnd,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: AppSpacing.md,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(18),
-                    ),
-                  ),
-                  child: Text(
-                    _isRunning
-                        ? 'Stop Exercise'
-                        : 'Start 1-Min Breathing',
-                    style: AppTextStyles.button,
-                  ),
-                ),
+              PrimaryGradientButton(
+                text: _isRunning ? 'Stop Exercise' : 'Start 1-Min Breathing',
+                onPressed: _isRunning ? _stopExercise : _startExercise,
               ),
 
               const SizedBox(
