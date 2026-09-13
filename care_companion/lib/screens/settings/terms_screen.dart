@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/cards/support_card.dart';
 
 class TermsScreen extends StatelessWidget {
   const TermsScreen({super.key});
@@ -118,47 +120,21 @@ class TermsScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.lg),
 
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AppColors.border,
-                ),
-              ),
-              child: const Column(
-                children: [
-                  Icon(
-                    Icons.gavel_rounded,
-                    color: AppColors.primary,
-                    size: 30,
-                  ),
-                  SizedBox(height: 12),
-                  Text(
-                    'Use CareCompanion responsibly',
-                    style: AppTextStyles.cardTitle,
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    'For medical concerns, always rely on advice from a qualified healthcare professional.',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.body,
-                  ),
-                ],
-              ),
+            const SupportCard(
+              icon: Icons.gavel_rounded,
+              iconColor: AppColors.primary,
+              title: 'Use CareCompanion responsibly',
+              description:
+                  'For medical concerns, always rely on advice from a qualified healthcare professional.',
             ),
 
-            const SizedBox(height: 40),
+            const SizedBox(height: AppSpacing.xl),
 
-            const Center(
+            Center(
               child: Text(
                 'Last updated: September 2026',
-                style: TextStyle(
+                style: AppTextStyles.body.copyWith(
                   fontSize: 12,
-                  color: AppColors.textSecondary,
                 ),
               ),
             ),
@@ -183,32 +159,30 @@ class TermsScreen extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
+          const Icon(
             Icons.description_outlined,
             color: Colors.white,
             size: 34,
           ),
-          SizedBox(height: 14),
-          Text(
+          const SizedBox(height: AppSpacing.sm),
+          const Text(
             'Terms of Service',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 24,
+              fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.xs),
           Text(
             'Please read these terms before using CareCompanion.',
-            style: TextStyle(
+            style: AppTextStyles.body.copyWith(
               color: Colors.white,
-              fontSize: 14,
-              height: 1.5,
             ),
           ),
         ],
@@ -230,7 +204,7 @@ class TermsScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppConstants.cardRadius),
           border: Border.all(
             color: AppColors.border,
           ),
@@ -250,7 +224,7 @@ class TermsScreen extends StatelessWidget {
               height: 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xFFFDF1F4),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -261,7 +235,7 @@ class TermsScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -270,12 +244,10 @@ class TermsScreen extends StatelessWidget {
                     title,
                     style: AppTextStyles.cardTitle,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     content,
-                    style: AppTextStyles.body.copyWith(
-                      height: 1.55,
-                    ),
+                    style: AppTextStyles.body,
                   ),
                 ],
               ),

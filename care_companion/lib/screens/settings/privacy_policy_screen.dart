@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/cards/support_card.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -12,12 +14,10 @@ class PrivacyPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: const CustomAppBar(
         title: 'Privacy Policy',
         showBackButton: true,
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
@@ -125,47 +125,21 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.lg),
 
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AppColors.border,
-                ),
-              ),
-              child: const Column(
-                children: [
-                  Icon(
-                    Icons.privacy_tip_outlined,
-                    color: AppColors.primary,
-                    size: 30,
-                  ),
-                  SizedBox(height: 12),
-                  Text(
-                    'Privacy matters',
-                    style: AppTextStyles.cardTitle,
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    'Please only provide information that you are comfortable storing in the application.',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.body,
-                  ),
-                ],
-              ),
+            const SupportCard(
+              icon: Icons.privacy_tip_outlined,
+              iconColor: AppColors.primary,
+              title: 'Privacy matters',
+              description:
+                  'Please only provide information that you are comfortable storing in the application.',
             ),
 
-            const SizedBox(height: 40),
+            const SizedBox(height: AppSpacing.xl),
 
-            const Center(
+            Center(
               child: Text(
                 'Last updated: September 2026',
-                style: TextStyle(
+                style: AppTextStyles.body.copyWith(
                   fontSize: 12,
-                  color: AppColors.textSecondary,
                 ),
               ),
             ),
@@ -190,32 +164,30 @@ class PrivacyPolicyScreen extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
+          const Icon(
             Icons.shield_outlined,
             color: Colors.white,
             size: 34,
           ),
-          SizedBox(height: 14),
-          Text(
+          const SizedBox(height: AppSpacing.sm),
+          const Text(
             'Your Privacy',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 24,
+              fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.xs),
           Text(
             'This policy explains what information CareCompanion handles and how it is used within the app.',
-            style: TextStyle(
+            style: AppTextStyles.body.copyWith(
               color: Colors.white,
-              fontSize: 14,
-              height: 1.5,
             ),
           ),
         ],
@@ -237,7 +209,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppConstants.cardRadius),
           border: Border.all(
             color: AppColors.border,
           ),
@@ -257,7 +229,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               height: 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xFFFDF1F4),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -269,23 +241,20 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(width: 14),
+            const SizedBox(width: AppSpacing.sm),
 
             Expanded(
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
                     style: AppTextStyles.cardTitle,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     content,
-                    style: AppTextStyles.body.copyWith(
-                      height: 1.55,
-                    ),
+                    style: AppTextStyles.body,
                   ),
                 ],
               ),
