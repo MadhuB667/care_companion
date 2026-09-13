@@ -3,10 +3,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/cards/support_card.dart';
 import '../resources/medication_manager_screen.dart';
 import '../resources/symptom_log_screen.dart';
 import 'water_intake_screen.dart';
@@ -29,29 +32,22 @@ class HealthHistoryScreen extends StatefulWidget {
   });
 
   @override
-  State<HealthHistoryScreen> createState() =>
-      _HealthHistoryScreenState();
+  State<HealthHistoryScreen> createState() => _HealthHistoryScreenState();
 }
 
-class _HealthHistoryScreenState
-    extends State<HealthHistoryScreen> {
-  final FirestoreService _firestoreService =
-      FirestoreService();
+class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
+  final FirestoreService _firestoreService = FirestoreService();
 
-  static const String _symptomHistoryKey =
-      'symptom_history';
+  static const String _symptomHistoryKey = 'symptom_history';
 
-  static const String _waterHistoryKey =
-      'water_intake_history';
+  static const String _waterHistoryKey = 'water_intake_history';
 
-  static const String _medicationsKey =
-      'care_companion_medications';
+  static const String _medicationsKey = 'care_companion_medications';
 
   static const String _intakeHistoryKey =
       'care_companion_medication_intake_history';
 
-  static const String _breathingHistoryKey =
-      'breathing_activity_history';
+  static const String _breathingHistoryKey = 'breathing_activity_history';
 
   static const String _soothingSoundHistoryKey =
       'soothing_sound_activity_history';
@@ -199,30 +195,26 @@ class _HealthHistoryScreenState
 
       setState(() {
         _isLoading = false;
-        _errorMessage =
-            'Unable to load your health history right now.';
+        _errorMessage = 'Unable to load your health history right now.';
       });
     }
   }
 
   Future<void> _loadAssessments() async {
-    final user =
-        Supabase.instance.client.auth.currentUser;
+    final user = Supabase.instance.client.auth.currentUser;
 
     if (user == null) {
       if (!mounted) return;
 
       setState(() {
         _isLoading = false;
-        _errorMessage =
-            'Please sign in to view your assessment history.';
+        _errorMessage = 'Please sign in to view your assessment history.';
       });
 
       return;
     }
 
-    final assessments =
-        await _firestoreService.getRiskAssessments(
+    final assessments = await _firestoreService.getRiskAssessments(
       user.id,
     );
 
@@ -235,23 +227,20 @@ class _HealthHistoryScreenState
   }
 
   Future<void> _loadMood() async {
-    final user =
-        Supabase.instance.client.auth.currentUser;
+    final user = Supabase.instance.client.auth.currentUser;
 
     if (user == null) {
       if (!mounted) return;
 
       setState(() {
         _isLoading = false;
-        _errorMessage =
-            'Please sign in to view your mood history.';
+        _errorMessage = 'Please sign in to view your mood history.';
       });
 
       return;
     }
 
-    final moodEntries =
-        await _firestoreService.getMoodCheckIns(
+    final moodEntries = await _firestoreService.getMoodCheckIns(
       user.id,
     );
 
@@ -264,17 +253,14 @@ class _HealthHistoryScreenState
   }
 
   Future<void> _loadSymptoms() async {
-    final preferences =
-        await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
 
-    final entries =
-        preferences.getStringList(
-              _symptomHistoryKey,
-            ) ??
-            [];
+    final entries = preferences.getStringList(
+          _symptomHistoryKey,
+        ) ??
+        [];
 
-    final history =
-        <Map<String, String>>[];
+    final history = <Map<String, String>>[];
 
     for (final entry in entries) {
       final parts = entry.split('|');
@@ -291,10 +277,8 @@ class _HealthHistoryScreenState
     }
 
     history.sort((a, b) {
-      final first =
-          DateTime.tryParse(a['timestamp'] ?? '');
-      final second =
-          DateTime.tryParse(b['timestamp'] ?? '');
+      final first = DateTime.tryParse(a['timestamp'] ?? '');
+      final second = DateTime.tryParse(b['timestamp'] ?? '');
 
       if (first == null || second == null) {
         return 0;
@@ -312,17 +296,14 @@ class _HealthHistoryScreenState
   }
 
   Future<void> _loadWater() async {
-    final preferences =
-        await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
 
-    final entries =
-        preferences.getStringList(
-              _waterHistoryKey,
-            ) ??
-            [];
+    final entries = preferences.getStringList(
+          _waterHistoryKey,
+        ) ??
+        [];
 
-    final history =
-        <Map<String, String>>[];
+    final history = <Map<String, String>>[];
 
     for (final entry in entries) {
       final parts = entry.split('|');
@@ -338,10 +319,8 @@ class _HealthHistoryScreenState
     }
 
     history.sort((a, b) {
-      final first =
-          DateTime.tryParse(a['timestamp'] ?? '');
-      final second =
-          DateTime.tryParse(b['timestamp'] ?? '');
+      final first = DateTime.tryParse(a['timestamp'] ?? '');
+      final second = DateTime.tryParse(b['timestamp'] ?? '');
 
       if (first == null || second == null) {
         return 0;
@@ -359,39 +338,32 @@ class _HealthHistoryScreenState
   }
 
   Future<void> _loadMedications() async {
-    final preferences =
-        await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
 
-    final medicationData =
-        preferences.getStringList(
-              _medicationsKey,
-            ) ??
-            [];
+    final medicationData = preferences.getStringList(
+          _medicationsKey,
+        ) ??
+        [];
 
-    final intakeData =
-        preferences.getStringList(
-              _intakeHistoryKey,
-            ) ??
-            [];
+    final intakeData = preferences.getStringList(
+          _intakeHistoryKey,
+        ) ??
+        [];
 
-    final medications =
-        <_MedicationHistory>[];
+    final medications = <_MedicationHistory>[];
 
     for (final entry in medicationData) {
-      final medication =
-          _MedicationHistory.fromStorage(entry);
+      final medication = _MedicationHistory.fromStorage(entry);
 
       if (medication != null) {
         medications.add(medication);
       }
     }
 
-    final intakes =
-        <_MedicationIntakeHistory>[];
+    final intakes = <_MedicationIntakeHistory>[];
 
     for (final entry in intakeData) {
-      final intake =
-          _MedicationIntakeHistory.fromStorage(entry);
+      final intake = _MedicationIntakeHistory.fromStorage(entry);
 
       if (intake != null) {
         intakes.add(intake);
@@ -399,8 +371,7 @@ class _HealthHistoryScreenState
     }
 
     intakes.sort(
-      (a, b) =>
-          b.recordedAt.compareTo(
+      (a, b) => b.recordedAt.compareTo(
         a.recordedAt,
       ),
     );
@@ -415,27 +386,22 @@ class _HealthHistoryScreenState
   }
 
   Future<void> _loadWellbeingActivities() async {
-    final preferences =
-        await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
 
-    final breathingEntries =
-        preferences.getStringList(
-              _breathingHistoryKey,
-            ) ??
-            [];
+    final breathingEntries = preferences.getStringList(
+          _breathingHistoryKey,
+        ) ??
+        [];
 
-    final soothingEntries =
-        preferences.getStringList(
-              _soothingSoundHistoryKey,
-            ) ??
-            [];
+    final soothingEntries = preferences.getStringList(
+          _soothingSoundHistoryKey,
+        ) ??
+        [];
 
-    final activities =
-        <_WellbeingActivityHistory>[];
+    final activities = <_WellbeingActivityHistory>[];
 
     for (final entry in breathingEntries) {
-      final activity =
-          _WellbeingActivityHistory.fromStorage(
+      final activity = _WellbeingActivityHistory.fromStorage(
         entry,
       );
 
@@ -445,8 +411,7 @@ class _HealthHistoryScreenState
     }
 
     for (final entry in soothingEntries) {
-      final activity =
-          _WellbeingActivityHistory.fromStorage(
+      final activity = _WellbeingActivityHistory.fromStorage(
         entry,
       );
 
@@ -456,8 +421,7 @@ class _HealthHistoryScreenState
     }
 
     activities.sort(
-      (a, b) =>
-          b.startedAt.compareTo(a.startedAt),
+      (a, b) => b.startedAt.compareTo(a.startedAt),
     );
 
     if (!mounted) return;
@@ -483,14 +447,11 @@ class _HealthHistoryScreenState
 
     final localDate = date.toLocal();
 
-    final day =
-        localDate.day.toString().padLeft(2, '0');
+    final day = localDate.day.toString().padLeft(2, '0');
 
-    final month =
-        localDate.month.toString().padLeft(2, '0');
+    final month = localDate.month.toString().padLeft(2, '0');
 
-    final year =
-        localDate.year.toString();
+    final year = localDate.year.toString();
 
     final hour = localDate.hour == 0
         ? 12
@@ -498,14 +459,11 @@ class _HealthHistoryScreenState
             ? localDate.hour - 12
             : localDate.hour;
 
-    final minute =
-        localDate.minute.toString().padLeft(2, '0');
+    final minute = localDate.minute.toString().padLeft(2, '0');
 
-    final period =
-        localDate.hour >= 12 ? 'PM' : 'AM';
+    final period = localDate.hour >= 12 ? 'PM' : 'AM';
 
-    return '$day/$month/$year • '
-        '$hour:$minute $period';
+    return '$day/$month/$year • $hour:$minute $period';
   }
 
   String _formatDuration(int seconds) {
@@ -520,8 +478,7 @@ class _HealthHistoryScreenState
       return '$minutes min';
     }
 
-    return '$minutes min '
-        '$remainingSeconds sec';
+    return '$minutes min $remainingSeconds sec';
   }
 
   IconData _moodIcon(String mood) {
@@ -571,8 +528,7 @@ class _HealthHistoryScreenState
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            const SymptomLogScreen(),
+        builder: (_) => const SymptomLogScreen(),
       ),
     );
 
@@ -583,8 +539,7 @@ class _HealthHistoryScreenState
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            const WaterIntakeScreen(),
+        builder: (_) => const WaterIntakeScreen(),
       ),
     );
 
@@ -595,8 +550,7 @@ class _HealthHistoryScreenState
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            const MedicationManagerScreen(),
+        builder: (_) => const MedicationManagerScreen(),
       ),
     );
 
@@ -636,8 +590,7 @@ class _HealthHistoryScreenState
                           Expanded(
                             child: Text(
                               'Assessment Details',
-                              style:
-                                  AppTextStyles.sectionTitle,
+                              style: AppTextStyles.sectionTitle,
                             ),
                           ),
                           IconButton(
@@ -655,10 +608,8 @@ class _HealthHistoryScreenState
                     ),
                     Expanded(
                       child: ListView(
-                        controller:
-                            scrollController,
-                        padding:
-                            const EdgeInsets.fromLTRB(
+                        controller: scrollController,
+                        padding: const EdgeInsets.fromLTRB(
                           AppSpacing.md,
                           0,
                           AppSpacing.md,
@@ -673,17 +624,14 @@ class _HealthHistoryScreenState
                           ),
                           Text(
                             'Recorded Answers',
-                            style:
-                                AppTextStyles.sectionTitle,
+                            style: AppTextStyles.sectionTitle,
                           ),
                           const SizedBox(
                             height: AppSpacing.sm,
                           ),
-                          if (answers is Map &&
-                              answers.isNotEmpty)
+                          if (answers is Map && answers.isNotEmpty)
                             ...answers.entries.map(
-                              (entry) =>
-                                  _buildAnswerTile(
+                              (entry) => _buildAnswerTile(
                                 entry.key.toString(),
                                 _answerValue(
                                   entry.value,
@@ -721,8 +669,7 @@ class _HealthHistoryScreenState
     if (value is Map) {
       return value.entries
           .map(
-            (entry) =>
-                '${entry.key}: ${entry.value}',
+            (entry) => '${entry.key}: ${entry.value}',
           )
           .join('\n');
     }
@@ -733,17 +680,13 @@ class _HealthHistoryScreenState
   Widget _buildAssessmentSummary(
     Map<String, dynamic> assessment,
   ) {
-    final category =
-        assessment['result_category'];
+    final category = assessment['result_category'];
 
-    final recommendation =
-        assessment['recommendation'];
+    final recommendation = assessment['recommendation'];
 
-    final score =
-        assessment['score'];
+    final score = assessment['score'];
 
-    final createdAt =
-        assessment['created_at'];
+    final createdAt = assessment['created_at'];
 
     return Container(
       width: double.infinity,
@@ -752,12 +695,10 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Icon(
                 Icons.assignment_outlined,
@@ -774,8 +715,7 @@ class _HealthHistoryScreenState
               ),
             ],
           ),
-          if (category != null &&
-              category.toString().isNotEmpty) ...[
+          if (category != null && category.toString().isNotEmpty) ...[
             const SizedBox(
               height: AppSpacing.md,
             ),
@@ -843,8 +783,7 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             question,
@@ -883,12 +822,10 @@ class _HealthHistoryScreenState
     }
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               'Mood Check-ins',
@@ -916,12 +853,9 @@ class _HealthHistoryScreenState
   Widget _buildMoodCard(
     Map<String, dynamic> entry,
   ) {
-    final mood =
-        entry['mood']?.toString() ??
-            'Mood not recorded';
+    final mood = entry['mood']?.toString() ?? 'Mood not recorded';
 
-    final createdAt =
-        entry['created_at'];
+    final createdAt = entry['created_at'];
 
     return Container(
       width: double.infinity,
@@ -933,8 +867,7 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             padding: const EdgeInsets.all(
@@ -944,8 +877,7 @@ class _HealthHistoryScreenState
               color: AppColors.primary.withValues(
                 alpha: 0.08,
               ),
-              borderRadius:
-                  BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
               _moodIcon(mood),
@@ -957,8 +889,7 @@ class _HealthHistoryScreenState
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   mood,
@@ -981,20 +912,12 @@ class _HealthHistoryScreenState
 
   Widget _buildSymptomHistory() {
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            onPressed: _openSymptomLogger,
-            icon: const Icon(
-              Icons.add,
-            ),
-            label: const Text(
-              'Log Symptoms',
-            ),
-          ),
+        PrimaryGradientButton(
+          text: 'Log Symptoms',
+          icon: Icons.add,
+          onPressed: _openSymptomLogger,
         ),
         const SizedBox(
           height: AppSpacing.lg,
@@ -1003,8 +926,7 @@ class _HealthHistoryScreenState
           _buildEmptyState()
         else ...[
           Row(
-            mainAxisAlignment:
-                MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 'Symptom Entries',
@@ -1033,14 +955,11 @@ class _HealthHistoryScreenState
   Widget _buildSymptomCard(
     Map<String, String> entry,
   ) {
-    final timestamp =
-        entry['timestamp'] ?? '';
+    final timestamp = entry['timestamp'] ?? '';
 
-    final symptoms =
-        entry['symptoms'] ?? 'Not recorded';
+    final symptoms = entry['symptoms'] ?? 'Not recorded';
 
-    final notes =
-        entry['notes'] ?? '';
+    final notes = entry['notes'] ?? '';
 
     return Container(
       width: double.infinity,
@@ -1052,12 +971,10 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Icon(
                 Icons.medical_information_outlined,
@@ -1101,20 +1018,12 @@ class _HealthHistoryScreenState
   Widget _buildWaterHistory() {
     if (_waterEntries.isEmpty) {
       return Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: _openWaterIntake,
-              icon: const Icon(
-                Icons.add,
-              ),
-              label: const Text(
-                'Log Water',
-              ),
-            ),
+          PrimaryGradientButton(
+            text: 'Log Water',
+            icon: Icons.add,
+            onPressed: _openWaterIntake,
           ),
           const SizedBox(
             height: AppSpacing.lg,
@@ -1124,15 +1033,12 @@ class _HealthHistoryScreenState
       );
     }
 
-    final todayTotal =
-        _waterEntries.fold<int>(
+    final todayTotal = _waterEntries.fold<int>(
       0,
       (total, entry) {
-        final timestamp =
-            entry['timestamp'] ?? '';
+        final timestamp = entry['timestamp'] ?? '';
 
-        final date =
-            DateTime.tryParse(timestamp);
+        final date = DateTime.tryParse(timestamp);
 
         if (date == null) {
           return total;
@@ -1141,8 +1047,7 @@ class _HealthHistoryScreenState
         final localDate = date.toLocal();
         final now = DateTime.now();
 
-        final isToday =
-            localDate.year == now.year &&
+        final isToday = localDate.year == now.year &&
             localDate.month == now.month &&
             localDate.day == now.day;
 
@@ -1159,20 +1064,12 @@ class _HealthHistoryScreenState
     );
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            onPressed: _openWaterIntake,
-            icon: const Icon(
-              Icons.add,
-            ),
-            label: const Text(
-              'Log Water',
-            ),
-          ),
+        PrimaryGradientButton(
+          text: 'Log Water',
+          icon: Icons.add,
+          onPressed: _openWaterIntake,
         ),
         const SizedBox(
           height: AppSpacing.lg,
@@ -1190,12 +1087,10 @@ class _HealthHistoryScreenState
                   AppSpacing.sm,
                 ),
                 decoration: BoxDecoration(
-                  color:
-                      AppColors.secondary.withValues(
+                  color: AppColors.secondary.withValues(
                     alpha: 0.15,
                   ),
-                  borderRadius:
-                      BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(
                   Icons.water_drop_outlined,
@@ -1207,21 +1102,18 @@ class _HealthHistoryScreenState
               ),
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Today',
-                      style:
-                          AppTextStyles.cardTitle,
+                      style: AppTextStyles.cardTitle,
                     ),
                     const SizedBox(
                       height: AppSpacing.xs,
                     ),
                     Text(
                       '$todayTotal ml',
-                      style:
-                          AppTextStyles.sectionTitle,
+                      style: AppTextStyles.sectionTitle,
                     ),
                   ],
                 ),
@@ -1233,8 +1125,7 @@ class _HealthHistoryScreenState
           height: AppSpacing.lg,
         ),
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               'Water Entries',
@@ -1262,11 +1153,9 @@ class _HealthHistoryScreenState
   Widget _buildWaterCard(
     Map<String, String> entry,
   ) {
-    final amount =
-        entry['amount'] ?? '0';
+    final amount = entry['amount'] ?? '0';
 
-    final timestamp =
-        entry['timestamp'] ?? '';
+    final timestamp = entry['timestamp'] ?? '';
 
     return Container(
       width: double.infinity,
@@ -1278,8 +1167,7 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Icon(
             Icons.water_drop_outlined,
@@ -1290,8 +1178,7 @@ class _HealthHistoryScreenState
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '$amount ml',
@@ -1314,20 +1201,12 @@ class _HealthHistoryScreenState
 
   Widget _buildMedicationHistory() {
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            onPressed: _openMedicationManager,
-            icon: const Icon(
-              Icons.medication_outlined,
-            ),
-            label: const Text(
-              'Manage My Medicines',
-            ),
-          ),
+        PrimaryGradientButton(
+          text: 'Manage My Medicines',
+          icon: Icons.medication_outlined,
+          onPressed: _openMedicationManager,
         ),
         const SizedBox(
           height: AppSpacing.lg,
@@ -1346,12 +1225,10 @@ class _HealthHistoryScreenState
 
   Widget _buildMedicationList() {
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               'My Medicines',
@@ -1389,8 +1266,7 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             padding: const EdgeInsets.all(
@@ -1400,8 +1276,7 @@ class _HealthHistoryScreenState
               color: AppColors.primary.withValues(
                 alpha: 0.08,
               ),
-              borderRadius:
-                  BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: const Icon(
               Icons.medication_outlined,
@@ -1413,8 +1288,7 @@ class _HealthHistoryScreenState
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   medication.name,
@@ -1431,8 +1305,7 @@ class _HealthHistoryScreenState
                   height: AppSpacing.xs,
                 ),
                 Text(
-                  'Scheduled: '
-                  '${_formatMedicationTime(medication.time)}',
+                  'Scheduled: ${_formatMedicationTime(medication.time)}',
                   style: AppTextStyles.body,
                 ),
                 if (medication.notes.isNotEmpty) ...[
@@ -1488,12 +1361,10 @@ class _HealthHistoryScreenState
     }
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               'Medication Intake',
@@ -1521,8 +1392,7 @@ class _HealthHistoryScreenState
   Widget _buildMedicationIntakeCard(
     _MedicationIntakeHistory intake,
   ) {
-    final isTaken =
-        intake.status.toLowerCase() == 'taken';
+    final isTaken = intake.status.toLowerCase() == 'taken';
 
     return Container(
       width: double.infinity,
@@ -1534,24 +1404,18 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            isTaken
-                ? Icons.check_circle_outline
-                : Icons.cancel_outlined,
-            color: isTaken
-                ? AppColors.success
-                : AppColors.error,
+            isTaken ? Icons.check_circle_outline : Icons.cancel_outlined,
+            color: isTaken ? AppColors.success : AppColors.error,
           ),
           const SizedBox(
             width: AppSpacing.sm,
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   intake.medicationName,
@@ -1563,9 +1427,7 @@ class _HealthHistoryScreenState
                 Text(
                   isTaken ? 'Taken' : 'Missed',
                   style: AppTextStyles.body.copyWith(
-                    color: isTaken
-                        ? AppColors.success
-                        : AppColors.error,
+                    color: isTaken ? AppColors.success : AppColors.error,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -1602,8 +1464,7 @@ class _HealthHistoryScreenState
 
     final period = hour >= 12 ? 'PM' : 'AM';
 
-    final displayHour =
-        hour % 12 == 0 ? 12 : hour % 12;
+    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
 
     return '$displayHour:'
         '${minute.toString().padLeft(2, '0')} '
@@ -1615,31 +1476,23 @@ class _HealthHistoryScreenState
       return _buildEmptyState();
     }
 
-    final breathingActivities =
-        _wellbeingActivities
-            .where(
-              (activity) =>
-                  activity.activityType ==
-                  'breathing',
-            )
-            .toList();
+    final breathingActivities = _wellbeingActivities
+        .where(
+          (activity) => activity.activityType == 'breathing',
+        )
+        .toList();
 
-    final soothingActivities =
-        _wellbeingActivities
-            .where(
-              (activity) =>
-                  activity.activityType ==
-                  'soothing_sound',
-            )
-            .toList();
+    final soothingActivities = _wellbeingActivities
+        .where(
+          (activity) => activity.activityType == 'soothing_sound',
+        )
+        .toList();
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               'Wellbeing Activities',
@@ -1701,8 +1554,7 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             padding: const EdgeInsets.all(
@@ -1712,8 +1564,7 @@ class _HealthHistoryScreenState
               color: AppColors.secondary.withValues(
                 alpha: 0.12,
               ),
-              borderRadius:
-                  BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
               _wellbeingIcon(
@@ -1727,8 +1578,7 @@ class _HealthHistoryScreenState
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   activity.activityName,
@@ -1770,35 +1620,27 @@ class _HealthHistoryScreenState
                       width: AppSpacing.sm,
                     ),
                     Container(
-                      padding:
-                          const EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.sm,
                         vertical: AppSpacing.xs,
                       ),
                       decoration: BoxDecoration(
                         color: activity.completed
-                            ? AppColors.success
-                                .withValues(
+                            ? AppColors.success.withValues(
                                 alpha: 0.10,
                               )
-                            : AppColors.warning
-                                .withValues(
+                            : AppColors.warning.withValues(
                                 alpha: 0.12,
                               ),
-                        borderRadius:
-                            BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        activity.completed
-                            ? 'Completed'
-                            : 'Stopped early',
-                        style:
-                            AppTextStyles.body.copyWith(
+                        activity.completed ? 'Completed' : 'Stopped early',
+                        style: AppTextStyles.body.copyWith(
                           color: activity.completed
                               ? AppColors.success
                               : AppColors.warning,
-                          fontWeight:
-                              FontWeight.w600,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -1813,42 +1655,11 @@ class _HealthHistoryScreenState
   }
 
   Widget _buildHeader() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(
-        AppSpacing.lg,
-      ),
-      decoration: _cardDecoration(),
-      child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(
-                alpha: 0.08,
-              ),
-              borderRadius:
-                  BorderRadius.circular(16),
-            ),
-            child: Icon(
-              _icon,
-              color: AppColors.primary,
-            ),
-          ),
-          const SizedBox(
-            width: AppSpacing.sm,
-          ),
-          Expanded(
-            child: Text(
-              _description,
-              style: AppTextStyles.body,
-            ),
-          ),
-        ],
-      ),
+    return SupportCard(
+      icon: _icon,
+      iconColor: AppColors.primary,
+      title: _title,
+      description: _description,
     );
   }
 
@@ -1916,8 +1727,7 @@ class _HealthHistoryScreenState
             height: AppSpacing.sm,
           ),
           Text(
-            _errorMessage ??
-                'Something went wrong.',
+            _errorMessage ?? 'Something went wrong.',
             textAlign: TextAlign.center,
             style: AppTextStyles.body,
           ),
@@ -1941,7 +1751,7 @@ class _HealthHistoryScreenState
   BoxDecoration _cardDecoration() {
     return BoxDecoration(
       color: AppColors.surface,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       border: Border.all(
         color: AppColors.border,
       ),
@@ -1959,14 +1769,12 @@ class _HealthHistoryScreenState
       body: RefreshIndicator(
         onRefresh: _loadHistory,
         child: SingleChildScrollView(
-          physics:
-              const AlwaysScrollableScrollPhysics(),
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(
             AppSpacing.screenPadding,
           ),
           child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(),
               const SizedBox(
@@ -2019,12 +1827,10 @@ class _HealthHistoryScreenState
     }
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               'Previous Assessments',
@@ -2052,24 +1858,17 @@ class _HealthHistoryScreenState
   Widget _buildAssessmentCard(
     Map<String, dynamic> assessment,
   ) {
-    final category =
-        assessment['result_category'];
+    final category = assessment['result_category'];
 
-    final recommendation =
-        assessment['recommendation'];
+    final recommendation = assessment['recommendation'];
 
-    final createdAt =
-        assessment['created_at'];
+    final createdAt = assessment['created_at'];
 
     String subtitle;
 
-    if (category?.toString().isNotEmpty ==
-        true) {
+    if (category?.toString().isNotEmpty == true) {
       subtitle = category.toString();
-    } else if (recommendation
-            ?.toString()
-            .isNotEmpty ==
-        true) {
+    } else if (recommendation?.toString().isNotEmpty == true) {
       subtitle = recommendation.toString();
     } else {
       subtitle = 'Assessment completed';
@@ -2082,8 +1881,7 @@ class _HealthHistoryScreenState
       ),
       decoration: _cardDecoration(),
       child: ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(
+        contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.xs,
         ),
@@ -2156,9 +1954,7 @@ class _MedicationHistory {
   }
 
   static String _decode(String value) {
-    return value
-        .replaceAll('%7C', '|')
-        .replaceAll('%25', '%');
+    return value.replaceAll('%7C', '|').replaceAll('%25', '%');
   }
 }
 
@@ -2204,9 +2000,7 @@ class _MedicationIntakeHistory {
   }
 
   static String _decode(String value) {
-    return value
-        .replaceAll('%7C', '|')
-        .replaceAll('%25', '%');
+    return value.replaceAll('%7C', '|').replaceAll('%25', '%');
   }
 }
 
@@ -2236,17 +2030,13 @@ class _WellbeingActivityHistory {
       return null;
     }
 
-    final startedAt =
-        DateTime.tryParse(parts[2]);
+    final startedAt = DateTime.tryParse(parts[2]);
 
-    final endedAt =
-        DateTime.tryParse(parts[3]);
+    final endedAt = DateTime.tryParse(parts[3]);
 
-    final durationSeconds =
-        int.tryParse(parts[4]);
+    final durationSeconds = int.tryParse(parts[4]);
 
-    final completed =
-        bool.tryParse(parts[5]);
+    final completed = bool.tryParse(parts[5]);
 
     if (startedAt == null ||
         endedAt == null ||
