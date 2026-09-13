@@ -7,8 +7,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
-import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../services/firestore_service.dart';
+import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/common/custom_text_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -235,12 +237,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       debugPrint(
         'PROFILE IMAGE PATH SAVED SUCCESSFULLY: $storagePath',
       );
-
-      // Do NOT create a signed URL here.
-      // The selected image is already displayed locally using _profileImageBytes.
-      //
-      // The signed URL is only created when the profile is loaded again
-      // in _loadProfile().
 
     } catch (e, stackTrace) {
       debugPrint('PROFILE IMAGE ERROR: $e');
@@ -657,7 +653,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.sm),
                     const Center(
                       child: Text(
                         'Tap the camera icon to add a profile picture',
@@ -668,20 +664,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpacing.xs),
                     const Center(
                       child: Text(
                         'Your Profile',
-                        style:
-                            AppTextStyles.sectionTitle,
+                        style: AppTextStyles.sectionTitle,
                       ),
                     ),
-                    const SizedBox(height: 32),
-                    _buildLabel('FULL NAME'),
-                    const SizedBox(height: 8),
-                    _buildTextField(
+                    const SizedBox(height: AppSpacing.xl),
+
+                    CustomTextField(
                       controller: _nameController,
-                      hint: 'Enter your full name',
+                      labelText: 'FULL NAME',
+                      hintText: 'Enter your full name',
+                      prefixIcon: Icons.person_outline,
+                      textInputAction: TextInputAction.next,
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
@@ -695,14 +692,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 20),
-                    _buildLabel('AGE'),
-                    const SizedBox(height: 8),
-                    _buildTextField(
+
+                    const SizedBox(height: AppSpacing.lg),
+
+                    CustomTextField(
                       controller: _ageController,
-                      hint: 'Enter your age',
-                      keyboardType:
-                          TextInputType.number,
+                      labelText: 'AGE',
+                      hintText: 'Enter your age',
+                      prefixIcon: Icons.cake_outlined,
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
@@ -721,15 +720,36 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 20),
-                    _buildLabel('BLOOD GROUP'),
-                    const SizedBox(height: 8),
+
+                    const SizedBox(height: AppSpacing.lg),
+
                     DropdownButtonFormField<String>(
-                      initialValue:
-                          _selectedBloodGroup,
-                      decoration:
-                          _inputDecoration(
-                        'Select blood group',
+                      initialValue: _selectedBloodGroup,
+                      decoration: InputDecoration(
+                        labelText: 'BLOOD GROUP',
+                        hintText: 'Select blood group',
+                        prefixIcon: const Icon(
+                          Icons.water_drop_outlined,
+                          color: AppColors.primary,
+                        ),
+                        filled: true,
+                        fillColor: AppColors.surface,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 18,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: const BorderSide(color: AppColors.border),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: const BorderSide(color: AppColors.border),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                        ),
                       ),
                       validator: (value) {
                         if (value == null ||
@@ -741,8 +761,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       },
                       items: _bloodGroups
                           .map(
-                            (group) =>
-                                DropdownMenuItem<String>(
+                            (group) => DropdownMenuItem<String>(
                               value: group,
                               child: Text(group),
                             ),
@@ -750,19 +769,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           .toList(),
                       onChanged: (value) {
                         setState(() {
-                          _selectedBloodGroup =
-                              value;
+                          _selectedBloodGroup = value;
                         });
                       },
                     ),
-                    const SizedBox(height: 20),
-                    _buildLabel('EMAIL ADDRESS'),
-                    const SizedBox(height: 8),
-                    _buildTextField(
+
+                    const SizedBox(height: AppSpacing.lg),
+
+                    CustomTextField(
                       controller: _emailController,
-                      hint: 'example@email.com',
-                      keyboardType:
-                          TextInputType.emailAddress,
+                      labelText: 'EMAIL ADDRESS',
+                      hintText: 'example@email.com',
+                      prefixIcon: Icons.email_outlined,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
@@ -782,95 +802,59 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 24),
+
+                    const SizedBox(height: AppSpacing.xl),
                     _buildLocationCard(),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.xl),
+
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(
                         AppSpacing.lg,
                       ),
                       decoration: BoxDecoration(
-                        color:
-                            const Color(0xFFFFF0F2),
-                        borderRadius:
-                            BorderRadius.circular(20),
+                        color: AppColors.primary.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color:
-                              const Color(0xFFF4B6C2),
+                          color: AppColors.border,
                         ),
                       ),
-                      child: const Row(
+                      child: Row(
                         crossAxisAlignment:
                             CrossAxisAlignment.start,
                         children: [
-                          Icon(
-                            Icons
-                                .verified_user_outlined,
+                          const Icon(
+                            Icons.verified_user_outlined,
                             color: AppColors.primary,
                           ),
-                          SizedBox(width: 12),
+                          const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Text(
                               'Your profile information is stored securely and is used to personalize your CareCompanion experience.',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: AppColors
-                                    .textSecondary,
-                                height: 1.5,
-                              ),
+                              style: AppTextStyles.body,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 32),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: _isSaving
-                            ? null
-                            : _saveProfile,
-                        style:
-                            ElevatedButton.styleFrom(
-                          backgroundColor:
-                              AppColors.primary,
-                          foregroundColor:
-                              Colors.white,
-                          disabledBackgroundColor:
-                              AppColors.primary
-                                  .withValues(alpha: 0.5),
-                          padding:
-                              const EdgeInsets.symmetric(
-                            vertical: 18,
-                          ),
-                          shape:
-                              RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(20),
-                          ),
-                        ),
-                        child: _isSaving
-                            ? const SizedBox(
-                                height: 24,
-                                width: 24,
-                                child:
-                                    CircularProgressIndicator(
-                                  color: Colors.white,
-                                  strokeWidth: 2.5,
-                                ),
-                              )
-                            : const Text(
-                                'Save Changes',
-                                style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight:
-                                      FontWeight.w600,
-                                ),
+
+                    const SizedBox(height: AppSpacing.xl),
+
+                    _isSaving
+                        ? const SizedBox(
+                            height: 50,
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: AppColors.primary,
                               ),
-                      ),
-                    ),
-                    const SizedBox(height: 32),
+                            ),
+                          )
+                        : PrimaryGradientButton(
+                            text: 'Save Changes',
+                            onPressed: _saveProfile,
+                          ),
+
+                    const SizedBox(height: AppSpacing.xl),
                   ],
                 ),
               ),
@@ -1006,84 +990,4 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ),
     );
   }
-
-  Widget _buildLabel(String text) {
-    return Text(
-      text,
-      style: const TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.bold,
-        letterSpacing: 1,
-        color: AppColors.textSecondary,
-      ),
-    );
-  }
-
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String hint,
-    TextInputType? keyboardType,
-    String? Function(String?)? validator,
-  }) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      validator: validator,
-      decoration: _inputDecoration(hint),
-    );
-  }
-
-  InputDecoration _inputDecoration(
-    String hint,
-  ) {
-    return InputDecoration(
-      hintText: hint,
-      filled: true,
-      fillColor: AppColors.surface,
-      contentPadding:
-          const EdgeInsets.symmetric(
-        horizontal: 18,
-        vertical: 17,
-      ),
-      border: OutlineInputBorder(
-        borderRadius:
-            BorderRadius.circular(18),
-        borderSide: BorderSide.none,
-      ),
-      enabledBorder:
-          OutlineInputBorder(
-        borderRadius:
-            BorderRadius.circular(18),
-        borderSide: const BorderSide(
-          color: AppColors.border,
-        ),
-      ),
-      focusedBorder:
-          OutlineInputBorder(
-        borderRadius:
-            BorderRadius.circular(18),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
-          width: 1.5,
-        ),
-      ),
-      errorBorder:
-          OutlineInputBorder(
-        borderRadius:
-            BorderRadius.circular(18),
-        borderSide: const BorderSide(
-          color: AppColors.error,
-        ),
-      ),
-      focusedErrorBorder:
-          OutlineInputBorder(
-        borderRadius:
-            BorderRadius.circular(18),
-        borderSide: const BorderSide(
-          color: AppColors.error,
-          width: 1.5,
-        ),
-      ),
-    );
-  }
-}
+}

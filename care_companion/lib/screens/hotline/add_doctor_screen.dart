@@ -5,6 +5,8 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/common/custom_text_field.dart';
 
 class AddDoctorScreen extends StatefulWidget {
   final Map<String, String>? existingDoctor;
@@ -114,6 +116,7 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
           content: Text(
             'Unable to save doctor details.',
           ),
+          backgroundColor: AppColors.error,
         ),
       );
     }
@@ -170,15 +173,12 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
               ),
               const SizedBox(height: AppSpacing.xl),
 
-              _buildLabel('Doctor Name'),
-              const SizedBox(height: AppSpacing.xs),
-              TextFormField(
+              CustomTextField(
                 controller: _nameController,
+                labelText: 'Doctor Name',
+                hintText: 'Enter doctor name',
+                prefixIcon: Icons.person_outline,
                 textInputAction: TextInputAction.next,
-                decoration: _inputDecoration(
-                  hintText: 'Enter doctor name',
-                  icon: Icons.person_outline,
-                ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Please enter the doctor name';
@@ -189,15 +189,12 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
 
               const SizedBox(height: AppSpacing.lg),
 
-              _buildLabel('Specialty'),
-              const SizedBox(height: AppSpacing.xs),
-              TextFormField(
+              CustomTextField(
                 controller: _specialtyController,
+                labelText: 'Specialty',
+                hintText: 'e.g. Medical Oncologist',
+                prefixIcon: Icons.medical_services_outlined,
                 textInputAction: TextInputAction.next,
-                decoration: _inputDecoration(
-                  hintText: 'e.g. Medical Oncologist',
-                  icon: Icons.medical_services_outlined,
-                ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Please enter the specialty';
@@ -208,16 +205,13 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
 
               const SizedBox(height: AppSpacing.lg),
 
-              _buildLabel('Phone Number'),
-              const SizedBox(height: AppSpacing.xs),
-              TextFormField(
+              CustomTextField(
                 controller: _phoneController,
+                labelText: 'Phone Number',
+                hintText: 'Enter phone number',
+                prefixIcon: Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.done,
-                decoration: _inputDecoration(
-                  hintText: 'Enter phone number',
-                  icon: Icons.phone_outlined,
-                ),
                 validator: (value) {
                   final phone = value?.trim() ?? '';
 
@@ -236,7 +230,6 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
 
                   return null;
                 },
-                onFieldSubmitted: (_) => _saveDoctor(),
               ),
 
               const SizedBox(height: AppSpacing.xl),
@@ -283,86 +276,25 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: ElevatedButton(
-                  onPressed: _saving ? null : _saveDoctor,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: _saving
-                      ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : Text(
-                          _isEditing
-                              ? 'Save Changes'
-                              : 'Save Doctor',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                          ),
+              _saving
+                  ? const SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
                         ),
-                ),
-              ),
+                      ),
+                    )
+                  : PrimaryGradientButton(
+                      text: _isEditing
+                          ? 'Save Changes'
+                          : 'Save Doctor',
+                      onPressed: _saveDoctor,
+                    ),
             ],
           ),
         ),
       ),
     );
   }
-
-  Widget _buildLabel(String text) {
-    return Text(
-      text,
-      style: AppTextStyles.body.copyWith(
-        fontWeight: FontWeight.w600,
-        color: AppColors.textPrimary,
-      ),
-    );
-  }
-
-  InputDecoration _inputDecoration({
-    required String hintText,
-    required IconData icon,
-  }) {
-    return InputDecoration(
-      hintText: hintText,
-      prefixIcon: Icon(
-        icon,
-        color: AppColors.primary,
-      ),
-      filled: true,
-      fillColor: AppColors.surface,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: AppColors.border,
-        ),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: AppColors.border,
-        ),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
-          width: 1.5,
-        ),
-      ),
-    );
-  }
-}
+}
