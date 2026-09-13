@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/constants/app_text_styles.dart';
+import '../../widgets/app_bar/custom_app_bar.dart';
 import '../settings/settings_screen.dart';
 
 class StressGuideScreen extends StatelessWidget {
@@ -8,32 +12,20 @@ class StressGuideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF9FA),
+      backgroundColor: AppColors.background,
 
       // --------------------------------------------------
       // APP BAR
       // --------------------------------------------------
 
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18,
-            color: Colors.black87,
-          ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-
+      appBar: CustomAppBar(
+        title: "Stress Guide",
+        showBackButton: true,
         actions: [
           IconButton(
             icon: const Icon(
               Icons.account_circle_outlined,
-              color: Colors.black87,
+              color: AppColors.textPrimary,
             ),
             onPressed: () {
               Navigator.push(
@@ -52,7 +44,12 @@ class StressGuideScreen extends StatelessWidget {
       // --------------------------------------------------
 
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 30),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screenPadding,
+          AppSpacing.sm,
+          AppSpacing.screenPadding,
+          AppSpacing.xl,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -62,26 +59,18 @@ class StressGuideScreen extends StatelessWidget {
 
             const Text(
               "Stress Guide",
-              style: TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF00877D),
-              ),
+              style: AppTextStyles.pageTitle,
             ),
 
-            const SizedBox(height: 5),
+            const SizedBox(height: AppSpacing.xs),
 
             const Text(
               "Simple techniques to help you understand, manage, "
               "and reduce everyday stress.",
-              style: TextStyle(
-                fontSize: 12,
-                color: Color(0xFF9A7A83),
-                height: 1.4,
-              ),
+              style: AppTextStyles.body,
             ),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.sectionSpacing),
 
             // --------------------------------------------------
             // QUICK RESET
@@ -89,9 +78,9 @@ class StressGuideScreen extends StatelessWidget {
 
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: const Color(0xFF00877D),
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(22),
               ),
               child: Row(
@@ -110,18 +99,17 @@ class StressGuideScreen extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(width: 14),
+                  const SizedBox(width: AppSpacing.md),
 
                   const Expanded(
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           "Need a quick reset?",
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -132,7 +120,7 @@ class StressGuideScreen extends StatelessWidget {
                           "Take one minute to slow down and focus on your breathing.",
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 10,
+                            fontSize: 12,
                             height: 1.4,
                           ),
                         ),
@@ -143,7 +131,7 @@ class StressGuideScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 26),
+            const SizedBox(height: AppSpacing.sectionSpacing),
 
             // --------------------------------------------------
             // UNDERSTAND STRESS
@@ -151,57 +139,45 @@ class StressGuideScreen extends StatelessWidget {
 
             const Text(
               "Understand Your Stress",
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTextStyles.sectionTitle,
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.itemSpacing),
 
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.border),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     "What is stress?",
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: AppTextStyles.cardTitle,
                   ),
 
-                  SizedBox(height: 6),
+                  SizedBox(height: AppSpacing.xs),
 
                   Text(
                     "Stress is your body's natural response to challenging "
                     "situations. Small amounts can help you respond to "
                     "challenges, but ongoing stress can affect your "
                     "physical and emotional wellbeing.",
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Color(0xFF806F75),
-                      height: 1.5,
-                    ),
+                    style: AppTextStyles.body,
                   ),
 
-                  SizedBox(height: 14),
+                  SizedBox(height: AppSpacing.md),
 
                   Text(
                     "Common signs",
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: AppTextStyles.cardTitle,
                   ),
 
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.xs),
 
                   _StressSign(
                     icon: Icons.bedtime_outlined,
@@ -226,7 +202,7 @@ class StressGuideScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 26),
+            const SizedBox(height: AppSpacing.sectionSpacing),
 
             // --------------------------------------------------
             // THREE TECHNIQUES
@@ -234,13 +210,10 @@ class StressGuideScreen extends StatelessWidget {
 
             const Text(
               "3 Simple Techniques",
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTextStyles.sectionTitle,
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.itemSpacing),
 
             _TechniqueCard(
               number: "01",
@@ -253,7 +226,7 @@ class StressGuideScreen extends StatelessWidget {
               onPressed: () {},
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.sm),
 
             _TechniqueCard(
               number: "02",
@@ -266,7 +239,7 @@ class StressGuideScreen extends StatelessWidget {
               onPressed: () {},
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.sm),
 
             _TechniqueCard(
               number: "03",
@@ -279,7 +252,7 @@ class StressGuideScreen extends StatelessWidget {
               onPressed: () {},
             ),
 
-            const SizedBox(height: 26),
+            const SizedBox(height: AppSpacing.sectionSpacing),
 
             // --------------------------------------------------
             // DAILY HABITS
@@ -287,20 +260,18 @@ class StressGuideScreen extends StatelessWidget {
 
             const Text(
               "Healthy Stress Habits",
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTextStyles.sectionTitle,
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.itemSpacing),
 
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFEEF3),
+                color: AppColors.secondary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.border),
               ),
               child: const Column(
                 children: [
@@ -311,7 +282,7 @@ class StressGuideScreen extends StatelessWidget {
                         "Keep a consistent sleep routine.",
                   ),
 
-                  SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.sm),
 
                   _HabitRow(
                     icon: Icons.directions_run_outlined,
@@ -320,7 +291,7 @@ class StressGuideScreen extends StatelessWidget {
                         "Gentle movement can support wellbeing.",
                   ),
 
-                  SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.sm),
 
                   _HabitRow(
                     icon: Icons.people_outline,
@@ -329,7 +300,7 @@ class StressGuideScreen extends StatelessWidget {
                         "Talk to someone you trust when things feel difficult.",
                   ),
 
-                  SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.sm),
 
                   _HabitRow(
                     icon: Icons.water_drop_outlined,
@@ -341,7 +312,7 @@ class StressGuideScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.sectionSpacing),
 
             // --------------------------------------------------
             // DISCLAIMER
@@ -352,62 +323,30 @@ class StressGuideScreen extends StatelessWidget {
                 "This platform does not provide medical\ndiagnosis.",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: Color(0xFF9B707D),
+                  color: AppColors.textSecondary,
                   height: 1.4,
                 ),
               ),
             ),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
 
             const Center(
               child: Text(
                 "Privacy Policy    Emergency Help",
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   decoration: TextDecoration.underline,
-                  color: Color(0xFF9B6575),
+                  color: AppColors.primary,
                 ),
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.md),
           ],
         ),
-      ),
-
-      // --------------------------------------------------
-      // BOTTOM NAVIGATION
-      // --------------------------------------------------
-
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 2,
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFFFF7FA8),
-        unselectedItemColor: const Color(0xFF6E6568),
-        selectedFontSize: 9,
-        unselectedFontSize: 8,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book_outlined),
-            label: "Resources",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.psychology_outlined),
-            label: "Mental Health",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.headset_mic_outlined),
-            label: "Hotline",
-          ),
-        ],
       ),
     );
   }
@@ -430,23 +369,20 @@ class _StressSign extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Row(
         children: [
           Icon(
             icon,
-            size: 19,
-            color: const Color(0xFFFF8EAA),
+            size: 20,
+            color: AppColors.primary,
           ),
 
-          const SizedBox(width: 9),
+          const SizedBox(width: AppSpacing.sm),
 
           Text(
             text,
-            style: const TextStyle(
-              fontSize: 10,
-              color: Color(0xFF665A5F),
-            ),
+            style: AppTextStyles.body,
           ),
         ],
       ),
@@ -480,10 +416,11 @@ class _TechniqueCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -491,70 +428,62 @@ class _TechniqueCard extends StatelessWidget {
           Container(
             width: 42,
             height: 42,
-            decoration: const BoxDecoration(
-              color: Color(0xFFE7F7F5),
+            decoration: BoxDecoration(
+              color: AppColors.secondary.withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
             child: Center(
               child: Icon(
                 icon,
                 size: 21,
-                color: Color(0xFF00877D),
+                color: AppColors.primary,
               ),
             ),
           ),
 
-          const SizedBox(width: 11),
+          const SizedBox(width: AppSpacing.sm),
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     Text(
                       number,
                       style: const TextStyle(
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFFFF8EAA),
+                        color: AppColors.primary,
                       ),
                     ),
 
-                    const SizedBox(width: 6),
+                    const SizedBox(width: AppSpacing.xs),
 
                     Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: AppTextStyles.cardTitle.copyWith(fontSize: 14),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 5),
+                const SizedBox(height: AppSpacing.xs),
 
                 Text(
                   description,
-                  style: const TextStyle(
-                    fontSize: 9,
-                    color: Color(0xFF8D7A81),
-                    height: 1.4,
-                  ),
+                  style: AppTextStyles.body.copyWith(fontSize: 12),
                 ),
 
-                const SizedBox(height: 7),
+                const SizedBox(height: AppSpacing.xs),
 
                 GestureDetector(
                   onTap: onPressed,
                   child: Text(
                     buttonText,
                     style: const TextStyle(
-                      fontSize: 9,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFFAD4866),
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
@@ -598,33 +527,26 @@ class _HabitRow extends StatelessWidget {
           child: Icon(
             icon,
             size: 18,
-            color: const Color(0xFF00877D),
+            color: AppColors.primary,
           ),
         ),
 
-        const SizedBox(width: 10),
+        const SizedBox(width: AppSpacing.sm),
 
         Expanded(
           child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: AppTextStyles.cardTitle.copyWith(fontSize: 14),
               ),
 
               const SizedBox(height: 2),
 
               Text(
                 description,
-                style: const TextStyle(
-                  fontSize: 9,
-                  color: Color(0xFF8D7A81),
-                ),
+                style: AppTextStyles.body.copyWith(fontSize: 12),
               ),
             ],
           ),
@@ -632,4 +554,4 @@ class _HabitRow extends StatelessWidget {
       ],
     );
   }
-}
+}
