@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/localization/app_localizations.dart';
+import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../main.dart';
 
@@ -20,6 +22,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
   String _selectedLanguage = 'English (US)';
   bool _isLoading = true;
+  bool _isSaving = false;
 
   final List<String> _languages = const [
     'English (US)',
@@ -34,15 +37,58 @@ class _LanguageScreenState extends State<LanguageScreen> {
   }
 
   Future<void> _loadLanguage() async {
-    final prefs = await SharedPreferences.getInstance();
+    try {
+      final prefs = await SharedPreferences.getInstance();
 
-    if (!mounted) return;
+      String? savedLanguage = prefs.getString(_languageKey);
 
-    setState(() {
-      _selectedLanguage =
-          prefs.getString(_languageKey) ?? 'English (US)';
-      _isLoading = false;
-    });
+      // Try to load the language saved in Supabase.
+      final uid = Supabase.instance.client.auth.currentUser?.id;
+
+      if (uid != null) {
+        try {
+          final profile =
+              await FirestoreService().getUserProfile(uid);
+
+          final databaseLanguage = profile?['language'];
+
+          if (databaseLanguage is String &&
+              _languages.contains(databaseLanguage)) {
+            savedLanguage = databaseLanguage;
+
+            // Keep local storage synchronized.
+            await prefs.setString(
+              _languageKey,
+              databaseLanguage,
+            );
+          }
+        } catch (_) {
+          // If Supabase is temporarily unavailable,
+          // continue using the locally saved language.
+        }
+      }
+
+      savedLanguage ??= 'English (US)';
+
+      if (!mounted) return;
+
+      setState(() {
+        _selectedLanguage = savedLanguage!;
+        _isLoading = false;
+      });
+
+      // Make sure the app locale matches the saved language.
+      appLocale.value = _localeFromLanguage(
+        _selectedLanguage,
+      );
+    } catch (_) {
+      if (!mounted) return;
+
+      setState(() {
+        _selectedLanguage = 'English (US)';
+        _isLoading = false;
+      });
+    }
   }
 
   Locale _localeFromLanguage(String language) {
@@ -59,32 +105,68 @@ class _LanguageScreenState extends State<LanguageScreen> {
   }
 
   Future<void> _selectLanguage(String language) async {
+    if (_isSaving || language == _selectedLanguage) {
+      return;
+    }
+
     setState(() {
       _selectedLanguage = language;
+      _isSaving = true;
     });
 
-    final prefs = await SharedPreferences.getInstance();
+    try {
+      // Save locally so the preference remains available
+      // even if the user is temporarily offline.
+      final prefs = await SharedPreferences.getInstance();
 
-    await prefs.setString(
-      _languageKey,
-      language,
-    );
+      await prefs.setString(
+        _languageKey,
+        language,
+      );
 
-    // Change the application language immediately.
-    appLocale.value = _localeFromLanguage(language);
+      // Change the application language immediately.
+      appLocale.value = _localeFromLanguage(language);
 
-    if (!mounted) return;
+      // Save the preference to Supabase.
+      final uid = Supabase.instance.client.auth.currentUser?.id;
 
-    final localizations = AppLocalizations.of(context);
+      if (uid != null) {
+        await FirestoreService().saveUserPreferences(
+          uid: uid,
+          language: language,
+        );
+      }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          localizations.languageSelected(language),
+      if (!mounted) return;
+
+      final localizations = AppLocalizations.of(context);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            localizations.languageSelected(language),
+          ),
+          duration: const Duration(seconds: 2),
         ),
-        duration: const Duration(seconds: 2),
-      ),
-    );
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Language preference could not be saved: $e',
+          ),
+          backgroundColor: AppColors.error,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+      }
+    }
   }
 
   String _displayLanguageName(
@@ -115,12 +197,10 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: CustomAppBar(
         title: localizations.languageTitle,
         showBackButton: true,
       ),
-
       body: _isLoading
           ? const Center(
               child: CircularProgressIndicator(
@@ -129,10 +209,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
             )
           : SingleChildScrollView(
               padding: const EdgeInsets.all(AppSpacing.lg),
-
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-
                 children: [
                   Text(
                     localizations.chooseYourLanguage,
@@ -150,7 +228,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
                   Container(
                     width: double.infinity,
-
                     decoration: BoxDecoration(
                       color: AppColors.surface,
                       borderRadius: BorderRadius.circular(20),
@@ -167,7 +244,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         ),
                       ],
                     ),
-
                     child: Column(
                       children: [
                         for (
@@ -179,9 +255,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
                             context,
                             _languages[i],
                           ),
-
                           if (i != _languages.length - 1)
-                            Divider(
+                            const Divider(
                               height: 1,
                               color: AppColors.border,
                               indent: 20,
@@ -196,11 +271,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
                   Container(
                     width: double.infinity,
-
                     padding: const EdgeInsets.all(
                       AppSpacing.lg,
                     ),
-
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF0F2),
                       borderRadius: BorderRadius.circular(20),
@@ -208,19 +281,15 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         color: const Color(0xFFF4B6C2),
                       ),
                     ),
-
                     child: Row(
                       crossAxisAlignment:
                           CrossAxisAlignment.start,
-
                       children: [
                         const Icon(
                           Icons.translate_rounded,
                           color: AppColors.primary,
                         ),
-
                         const SizedBox(width: 12),
-
                         Expanded(
                           child: Text(
                             localizations.languageSavedInfo,
@@ -234,6 +303,20 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       ],
                     ),
                   ),
+
+                  if (_isSaving) ...[
+                    const SizedBox(height: 20),
+                    const Center(
+                      child: SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -248,28 +331,26 @@ class _LanguageScreenState extends State<LanguageScreen> {
         _selectedLanguage == language;
 
     return InkWell(
-      onTap: () => _selectLanguage(language),
+      onTap: _isSaving
+          ? null
+          : () => _selectLanguage(language),
       borderRadius: BorderRadius.circular(20),
-
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 18,
         ),
-
         child: Row(
           children: [
             Container(
               width: 44,
               height: 44,
-
               decoration: BoxDecoration(
                 color: isSelected
                     ? const Color(0xFFFDF1F4)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(14),
               ),
-
               child: Icon(
                 Icons.language_rounded,
                 color: isSelected
@@ -286,7 +367,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   context,
                   language,
                 ),
-
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: isSelected

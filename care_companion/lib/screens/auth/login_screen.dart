@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../services/auth_service.dart';
 import '../home/main_navigation_screen.dart';
@@ -70,13 +71,50 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _skipLoginForDemo() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const MainNavigationScreen(),
-      ),
-    );
+  Future<void> _skipLoginForDemo() async {
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final supabase = Supabase.instance.client;
+
+      // If a session already exists, keep using it.
+      if (supabase.auth.currentSession == null) {
+        await supabase.auth.signInAnonymously();
+      }
+
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const MainNavigationScreen(),
+        ),
+      );
+    } on AuthException catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+      });
+
+      _showError(
+        'Unable to start demo mode: ${e.message}',
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+      });
+
+      _showError(
+        'Unable to start demo mode. Please try again.',
+      );
+    }
   }
 
   void _showError(String message) {
@@ -273,7 +311,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 // DEVELOPMENT DEMO LOGIN
                 OutlinedButton(
-                  onPressed: _isLoading ? null : _skipLoginForDemo,
+                  onPressed:
+                      _isLoading ? null : _skipLoginForDemo,
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 24,
@@ -286,13 +325,25 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),
-                  child: const Text(
-                    'Skip Login (Demo)',
-                    style: TextStyle(
-                      color: Color(0xFF964261),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 18,
+                          width: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(
+                              Color(0xFF964261),
+                            ),
+                          ),
+                        )
+                      : const Text(
+                          'Skip Login (Demo)',
+                          style: TextStyle(
+                            color: Color(0xFF964261),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                 ),
 
                 const SizedBox(height: 8),

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../settings/settings_screen.dart';
 import '../settings/privacy_policy_screen.dart';
@@ -30,6 +32,7 @@ class MentalWellbeingScreen extends StatefulWidget {
 
 class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
   String? selectedMood;
+  bool _isSavingMood = false;
 
   final List<Map<String, dynamic>> moods = [
     {
@@ -72,14 +75,59 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
   }
 
   Future<void> _saveMood(String mood) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('selected_mood', mood);
-
-    if (!mounted) return;
+    if (_isSavingMood) return;
 
     setState(() {
-      selectedMood = mood;
+      _isSavingMood = true;
     });
+
+    try {
+      // Keep the latest mood locally for quick display.
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('selected_mood', mood);
+
+      // Save the mood check-in to Supabase.
+      final user = Supabase.instance.client.auth.currentUser;
+
+      if (user == null) {
+        throw Exception('No authenticated user found.');
+      }
+
+      await FirestoreService().saveMoodCheckIn(
+        uid: user.id,
+        mood: mood,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        selectedMood = mood;
+        _isSavingMood = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Mood check-in saved.'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _isSavingMood = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Could not save mood check-in: ${e.toString()}',
+          ),
+          backgroundColor: AppColors.error,
+          duration: const Duration(seconds: 3),
+        ),
+      );
+    }
   }
 
   @override
@@ -137,6 +185,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
             _MoodCard(
               selectedMood: selectedMood,
               moods: moods,
+              isSaving: _isSavingMood,
               onSelected: _saveMood,
             ),
 
@@ -310,7 +359,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
                       vertical: 6,
                     ),
                     child: Text(
-                      '  •  ',
+                      ' • ',
                       style: TextStyle(
                         fontSize: 9,
                         color: AppColors.textSecondary,
@@ -380,11 +429,13 @@ class _MoodCard extends StatelessWidget {
   final String? selectedMood;
   final List<Map<String, dynamic>> moods;
   final ValueChanged<String> onSelected;
+  final bool isSaving;
 
   const _MoodCard({
     required this.selectedMood,
     required this.moods,
     required this.onSelected,
+    required this.isSaving,
   });
 
   @override
@@ -411,6 +462,7 @@ class _MoodCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: moods.map((mood) {
@@ -419,7 +471,9 @@ class _MoodCard extends StatelessWidget {
               final selected = selectedMood == label;
 
               return GestureDetector(
-                onTap: () => onSelected(label),
+                onTap: isSaving
+                    ? null
+                    : () => onSelected(label),
                 child: Column(
                   children: [
                     AnimatedContainer(
@@ -442,13 +496,20 @@ class _MoodCard extends StatelessWidget {
                           width: selected ? 1.5 : 1,
                         ),
                       ),
-                      child: Icon(
-                        icon,
-                        size: 20,
-                        color: selected
-                            ? AppColors.primary
-                            : AppColors.textSecondary,
-                      ),
+                      child: isSaving && selected
+                          ? const Padding(
+                              padding: EdgeInsets.all(14),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : Icon(
+                              icon,
+                              size: 20,
+                              color: selected
+                                  ? AppColors.primary
+                                  : AppColors.textSecondary,
+                            ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
@@ -468,6 +529,7 @@ class _MoodCard extends StatelessWidget {
               );
             }).toList(),
           ),
+
           if (selectedMood != null) ...[
             const SizedBox(height: AppSpacing.md),
             Text(

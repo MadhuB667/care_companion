@@ -13,8 +13,7 @@ class ProfileSetupScreen extends StatefulWidget {
   const ProfileSetupScreen({super.key});
 
   @override
-  State<ProfileSetupScreen> createState() =>
-      _ProfileSetupScreenState();
+  State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
 }
 
 class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
@@ -22,7 +21,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _ageController = TextEditingController();
   final _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-
   final ImagePicker _imagePicker = ImagePicker();
 
   String? _selectedBloodGroup;
@@ -69,7 +67,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       setState(() {
         _selectedProfileImage = image;
       });
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -108,16 +106,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       ),
     );
 
-    final imageUrl = storage
-        .from('profile-images')
-        .getPublicUrl(filePath);
-
-    await Supabase.instance.client
-        .from('profiles')
-        .update({
-          'profile_picture_url': imageUrl,
-        })
-        .eq('id', uid);
+    // Store the Supabase Storage path in the existing
+    // profile_image_path column.
+    await Supabase.instance.client.from('profiles').update({
+      'profile_image_path': filePath,
+    }).eq('id', uid);
   }
 
   String _contentType(String extension) {
@@ -150,7 +143,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
       if (!serviceEnabled) {
         if (!mounted) return;
-
         await _showLocationServiceDialog();
         return;
       }
@@ -159,8 +151,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           await Geolocator.checkPermission();
 
       if (permission == LocationPermission.denied) {
-        permission =
-            await Geolocator.requestPermission();
+        permission = await Geolocator.requestPermission();
       }
 
       if (permission == LocationPermission.denied) {
@@ -193,7 +184,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       _showLocationMessage(
         'Location access enabled successfully.',
       );
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
 
       _showLocationMessage(
@@ -294,58 +285,67 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   Future<void> _completeSetup() async {
     if (!_formKey.currentState!.validate()) return;
 
-    setState(() => _isSaving = true);
+    setState(() {
+      _isSaving = true;
+    });
 
     try {
-      final uid =
-          Supabase.instance.client.auth.currentUser?.id;
+      final user = Supabase.instance.client.auth.currentUser;
 
-      if (uid != null) {
-        await FirestoreService().saveUserProfile(
-          uid: uid,
-          name: _nameController.text.trim(),
-          age: int.tryParse(
-                _ageController.text.trim(),
-              ) ??
-              0,
-          bloodGroup: _selectedBloodGroup ?? '',
-          email: _emailController.text.trim(),
+      // Profile setup requires an authenticated Supabase session.
+      if (user == null) {
+        throw Exception(
+          'No authenticated user found. Please return to login and try again.',
         );
+      }
 
-        // Save only the location preference.
-        // Exact coordinates are intentionally not stored.
+      final uid = user.id;
+      final firestoreService = FirestoreService();
+
+      await firestoreService.saveUserProfile(
+        uid: uid,
+        name: _nameController.text.trim(),
+        age: int.tryParse(
+              _ageController.text.trim(),
+            ) ??
+            0,
+        bloodGroup: _selectedBloodGroup ?? '',
+        email: _emailController.text.trim(),
+      );
+
+      // Save only the location preference.
+      // Exact coordinates are intentionally NOT stored.
+      await firestoreService.saveUserPreferences(
+        uid: uid,
+        locationEnabled: _locationEnabled,
+      );
+
+      // Profile picture is optional.
+      if (_selectedProfileImage != null) {
         try {
-          await Supabase.instance.client
-              .from('profiles')
-              .update({
-                'location_enabled': _locationEnabled,
-              })
-              .eq('id', uid);
+          await _uploadProfilePhoto(uid);
         } catch (_) {
-          // Optional column may not exist yet.
-        }
+          if (!mounted) return;
 
-        // Profile picture is optional.
-        if (_selectedProfileImage != null) {
-          try {
-            await _uploadProfilePhoto(uid);
-          } catch (_) {
-            if (!mounted) return;
+          setState(() {
+            _isSaving = false;
+          });
 
-            setState(() => _isSaving = false);
+          await _showPhotoUploadError();
 
-            await _showPhotoUploadError();
+          if (!mounted) return;
 
-            if (!mounted) return;
-
-            setState(() => _isSaving = true);
-          }
+          setState(() {
+            _isSaving = true;
+          });
         }
       }
 
       if (!mounted) return;
 
-      setState(() => _isSaving = false);
+      setState(() {
+        _isSaving = false;
+      });
 
       await _showNotificationChoice();
 
@@ -353,12 +353,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     } catch (e) {
       if (!mounted) return;
 
-      setState(() => _isSaving = false);
+      setState(() {
+        _isSaving = false;
+      });
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Failed to save profile: ${e.toString()}',
+            'Failed to save profile: ${e.toString().replaceFirst('Exception: ', '')}',
           ),
           backgroundColor: AppColors.error,
         ),
@@ -518,8 +520,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) =>
-            const NotificationScreen(),
+        builder: (context) => const NotificationScreen(),
       ),
     );
 
@@ -532,8 +533,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) =>
-            const MainNavigationScreen(),
+        builder: (context) => const MainNavigationScreen(),
       ),
     );
   }
@@ -559,8 +559,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   140,
                 ),
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
@@ -632,13 +631,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
                     // FULL NAME
                     _buildLabel('FULL NAME *'),
+
                     const SizedBox(height: 10),
+
                     _buildTextFormField(
                       controller: _nameController,
                       hint: 'Enter your full name',
                       validator: (v) {
-                        if (v == null ||
-                            v.trim().isEmpty) {
+                        if (v == null || v.trim().isEmpty) {
                           return 'Full name is required';
                         }
 
@@ -661,10 +661,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                 CrossAxisAlignment.start,
                             children: [
                               _buildLabel('AGE *'),
+
                               const SizedBox(height: 10),
+
                               _buildTextFormField(
-                                controller:
-                                    _ageController,
+                                controller: _ageController,
                                 hint: 'Years',
                                 keyboardType:
                                     TextInputType.number,
@@ -674,8 +675,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                     return 'Age is required';
                                   }
 
-                                  final age =
-                                      int.tryParse(
+                                  final age = int.tryParse(
                                     v.trim(),
                                   );
 
@@ -691,7 +691,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             ],
                           ),
                         ),
+
                         const SizedBox(width: 16),
+
                         Expanded(
                           child: Column(
                             crossAxisAlignment:
@@ -700,7 +702,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                               _buildLabel(
                                 'BLOOD GROUP *',
                               ),
+
                               const SizedBox(height: 10),
+
                               _buildBloodGroupDropdown(),
                             ],
                           ),
@@ -714,7 +718,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     _buildLabel(
                       'EMAIL ADDRESS (OPTIONAL)',
                     ),
+
                     const SizedBox(height: 10),
+
                     _buildTextFormField(
                       controller: _emailController,
                       hint: 'example@email.com',
@@ -725,9 +731,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             v.trim().isNotEmpty) {
                           if (!RegExp(
                             r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
-                          ).hasMatch(
-                            v.trim(),
-                          )) {
+                          ).hasMatch(v.trim())) {
                             return 'Enter a valid email';
                           }
                         }
@@ -745,16 +749,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
                     // SECURITY INFO
                     Container(
-                      padding:
-                          const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color:
-                            const Color(0xFFFFF0F2),
+                        color: const Color(0xFFFFF0F2),
                         borderRadius:
                             BorderRadius.circular(24),
                         border: Border.all(
-                          color:
-                              const Color(0xFFF4B6C2),
+                          color: const Color(0xFFF4B6C2),
                         ),
                       ),
                       child: const Row(
@@ -763,15 +764,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         children: [
                           Icon(
                             Icons.verified_user,
-                            color:
-                                AppColors.primary,
+                            color: AppColors.primary,
                           ),
                           SizedBox(width: 16),
                           Expanded(
                             child: Column(
                               crossAxisAlignment:
-                                  CrossAxisAlignment
-                                      .start,
+                                  CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'Your data is secure',
@@ -787,8 +786,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                   'accessible only to you.',
                                   style: TextStyle(
                                     fontSize: 14,
-                                    color:
-                                        Colors.black54,
+                                    color: Colors.black54,
                                     height: 1.5,
                                   ),
                                 ),
@@ -811,21 +809,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed:
-                        _isSaving
-                            ? null
-                            : _completeSetup,
-                    style:
-                        ElevatedButton.styleFrom(
-                      backgroundColor:
-                          AppColors.primary,
+                        _isSaving ? null : _completeSetup,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
                       disabledBackgroundColor:
                           const Color(0xFFB98A99),
-                      padding:
-                          const EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         vertical: 20,
                       ),
-                      shape:
-                          RoundedRectangleBorder(
+                      shape: RoundedRectangleBorder(
                         borderRadius:
                             BorderRadius.circular(22),
                       ),
@@ -845,8 +837,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             style: TextStyle(
                               fontSize: 20,
                               color: Colors.white,
-                              fontWeight:
-                                  FontWeight.bold,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                   ),
@@ -871,9 +862,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(
-              alpha: 0.05,
-            ),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 12,
           ),
         ],
@@ -901,7 +890,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       : AppColors.primary,
                 ),
               ),
+
               const SizedBox(width: 16),
+
               const Expanded(
                 child: Column(
                   crossAxisAlignment:
@@ -911,8 +902,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       'Location Permissions',
                       style: TextStyle(
                         fontSize: 22,
-                        fontWeight:
-                            FontWeight.bold,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
@@ -920,8 +910,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.black54,
-                        fontWeight:
-                            FontWeight.bold,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ],
@@ -1027,34 +1016,29 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: AppColors.primary,
             width: 1.5,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),
         ),
         focusedErrorBorder:
             OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),
@@ -1075,20 +1059,17 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
         enabledBorder:
             OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
         focusedBorder:
             OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: AppColors.primary,
             width: 1.5,
@@ -1096,8 +1077,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         ),
         errorBorder:
             OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),

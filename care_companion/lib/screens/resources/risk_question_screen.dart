@@ -315,6 +315,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
           ),
         ),
       );
+
       return;
     }
 
@@ -373,13 +374,10 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
   void _showAssessmentResult() {
     final hasSymptoms = _answers['current_symptoms'] == 'Yes';
     final symptomsChecked = _answers['symptoms_checked'] == 'Yes';
-
     final hasPreviousCondition =
         _answers['previous_condition'] == 'Yes';
-
     final hasFamilyHistory =
         _answers['family_history'] == 'Yes';
-
     final screeningAnswer = _answers['screening'];
     final lastScreening = _answers['last_screening'];
 
@@ -553,12 +551,10 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                     ],
                   ),
                 ),
-
                 const Divider(
                   height: 1,
                   color: AppColors.border,
                 ),
-
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(20),
@@ -569,9 +565,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                             section: section,
                           ),
                         ),
-
                         const SizedBox(height: 4),
-
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(16),
@@ -615,7 +609,6 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                     ),
                   ),
                 ),
-
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     20,
