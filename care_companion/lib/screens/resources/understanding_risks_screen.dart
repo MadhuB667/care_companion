@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/cards/support_card.dart';
 import '../settings/settings_screen.dart';
 
 class UnderstandingRisksScreen extends StatelessWidget {
@@ -12,7 +13,7 @@ class UnderstandingRisksScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF9FA),
+      backgroundColor: AppColors.background,
       appBar: CustomAppBar(
         title: 'Risk Factors',
         showBackButton: true,
@@ -47,52 +48,62 @@ class UnderstandingRisksScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            _InfoCard(
+            const SupportCard(
               icon: Icons.accessibility_new,
+              iconColor: AppColors.primary,
               title: 'Age',
-              text:
+              description:
                   'Breast cancer risk generally increases as people '
                   'get older. Age is one of several factors considered '
                   'when discussing breast health and screening.',
             ),
 
-            _InfoCard(
+            const SizedBox(height: AppSpacing.md),
+
+            const SupportCard(
               icon: Icons.family_restroom,
+              iconColor: AppColors.primary,
               title: 'Family History',
-              text:
+              description:
                   'Having a close relative with breast or ovarian '
                   'cancer can affect risk. Tell your healthcare '
                   'professional about relevant family history.',
             ),
 
-            _InfoCard(
+            const SizedBox(height: AppSpacing.md),
+
+            const SupportCard(
               icon: Icons.biotech_outlined,
+              iconColor: AppColors.primary,
               title: 'Genetics',
-              text:
+              description:
                   'Some inherited gene changes, including changes '
                   'in BRCA1 or BRCA2, can increase breast cancer risk. '
                   'Genetic counselling may be appropriate for some people.',
             ),
 
-            _InfoCard(
+            const SizedBox(height: AppSpacing.md),
+
+            const SupportCard(
               icon: Icons.favorite_outline,
+              iconColor: AppColors.primary,
               title: 'Lifestyle',
-              text:
+              description:
                   'Factors such as physical activity, alcohol use, '
                   'body weight, and other health behaviours can '
                   'influence breast cancer risk.',
             ),
 
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.lg),
 
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                color: const Color(0xFFF0FAF8),
+                color: AppColors.secondary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: const Color(0xFF56CFC7),
+                  color: AppColors.border,
                 ),
               ),
               child: const Column(
@@ -100,13 +111,9 @@ class UnderstandingRisksScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Reducing Risk',
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF00877D),
-                    ),
+                    style: AppTextStyles.sectionTitle,
                   ),
-                  SizedBox(height: 12),
+                  SizedBox(height: AppSpacing.sm),
                   _Bullet(
                     text: 'Stay physically active.',
                   ),
@@ -130,19 +137,16 @@ class UnderstandingRisksScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF1F4),
+                color: AppColors.primary.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.border),
               ),
               child: const Text(
                 'Risk factors cannot predict whether an individual '
                 'will develop breast cancer. If you have concerns '
                 'about your personal or family history, speak with '
                 'a qualified healthcare professional.',
-                style: TextStyle(
-                  fontSize: 11,
-                  height: 1.5,
-                  color: Color(0xFF806F75),
-                ),
+                style: AppTextStyles.body,
               ),
             ),
 
@@ -154,9 +158,9 @@ class UnderstandingRisksScreen extends StatelessWidget {
                 'It does not provide a personal diagnosis or risk calculation.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: Color(0xFF9B707D),
+                  color: AppColors.textSecondary,
                   height: 1.4,
                 ),
               ),
@@ -165,96 +169,6 @@ class UnderstandingRisksScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
           ],
         ),
-      ),
-    );
-  }
-}
-
-
-// ============================================================
-// INFO CARD
-// ============================================================
-
-class _InfoCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String text;
-
-  const _InfoCard({
-    required this.icon,
-    required this.title,
-    required this.text,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(
-        bottom: AppSpacing.md,
-      ),
-      padding: const EdgeInsets.all(
-        AppSpacing.lg,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.035),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(
-                alpha: 0.10,
-              ),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              icon,
-              color: AppColors.primary,
-              size: 20,
-            ),
-          ),
-
-          const SizedBox(width: AppSpacing.md),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFFAA4866),
-                  ),
-                ),
-
-                const SizedBox(height: 6),
-
-                Text(
-                  text,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    height: 1.5,
-                    color: Color(0xFF806F75),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -276,34 +190,30 @@ class _Bullet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-        bottom: 8,
+        bottom: AppSpacing.xs,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Padding(
-            padding: EdgeInsets.only(top: 5),
+            padding: EdgeInsets.only(top: 4),
             child: Icon(
               Icons.check_circle,
-              size: 13,
-              color: Color(0xFF00877D),
+              size: 16,
+              color: AppColors.secondary,
             ),
           ),
 
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.xs),
 
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                fontSize: 11,
-                height: 1.4,
-                color: Color(0xFF665A5F),
-              ),
+              style: AppTextStyles.body,
             ),
           ),
         ],
       ),
     );
   }
-}
+}

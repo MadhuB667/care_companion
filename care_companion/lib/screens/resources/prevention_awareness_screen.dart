@@ -6,6 +6,7 @@ import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/cards/info_card.dart';
 import '../settings/settings_screen.dart';
 import 'self_exam_guide_screen.dart';
 import 'understanding_risks_screen.dart';
@@ -49,7 +50,7 @@ class PreventionAwarenessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF9FA),
+      backgroundColor: AppColors.background,
       appBar: CustomAppBar(
         title: 'Resources',
         showBackButton: true,
@@ -85,16 +86,14 @@ class PreventionAwarenessScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
 
             // UNDERSTANDING RISKS
-            _ResourceCard(
+            InfoCard(
               icon: Icons.info_outline,
-              iconColor: AppColors.primary,
               title: 'Understanding Risks',
-              description:
+              subtitle:
                   'Learn about factors that may influence breast '
                   'cancer risk, including age, family history, '
                   'genetics, and lifestyle.',
-              actionText: 'LEARN MORE',
-              onPressed: () {
+              onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -107,16 +106,15 @@ class PreventionAwarenessScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
 
             // BREAST SELF-AWARENESS
-            _ResourceCard(
+            InfoCard(
               icon: Icons.accessibility_new,
-              iconColor: const Color(0xFF55CFC7),
+              iconBackgroundColor: AppColors.secondary,
               title: 'Breast Self-Awareness',
-              description:
+              subtitle:
                   'Learn how to become familiar with the normal '
                   'look and feel of your breasts and recognise '
                   'changes that should be checked.',
-              actionText: 'START GUIDE',
-              onPressed: () {
+              onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -134,15 +132,12 @@ class PreventionAwarenessScreen extends StatelessWidget {
               children: [
                 const Text(
                   'Myth vs. Fact',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: AppTextStyles.sectionTitle,
                 ),
-                Text(
+                const Text(
                   '3 CARDS REMAINING',
                   style: TextStyle(
-                    fontSize: 9,
+                    fontSize: 11,
                     color: AppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -152,7 +147,7 @@ class PreventionAwarenessScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.md),
 
-            _MythFactCard(
+            const _MythFactCard(
               label: 'MYTH',
               text: 'Deodorants cause breast cancer.',
               isFact: false,
@@ -160,7 +155,7 @@ class PreventionAwarenessScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.sm),
 
-            _MythFactCard(
+            const _MythFactCard(
               label: 'MYTH',
               text: 'Only family history matters.',
               isFact: false,
@@ -168,7 +163,7 @@ class PreventionAwarenessScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.sm),
 
-            _MythFactCard(
+            const _MythFactCard(
               label: 'THE FACT',
               text:
                   'Family history is one factor among many. '
@@ -192,24 +187,24 @@ class PreventionAwarenessScreen extends StatelessWidget {
                 'This platform does not provide medical\ndiagnosis.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: Color(0xFF9B707D),
+                  color: AppColors.textSecondary,
                   height: 1.4,
                 ),
               ),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.xs),
 
             const Center(
               child: Text(
                 'Privacy Policy    Terms of Service    Emergency Help',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   decoration: TextDecoration.underline,
-                  color: Color(0xFF9B6575),
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -217,113 +212,6 @@ class PreventionAwarenessScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
           ],
         ),
-      ),
-    );
-  }
-}
-
-
-// ============================================================
-// RESOURCE CARD
-// ============================================================
-
-class _ResourceCard extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String description;
-  final String actionText;
-  final VoidCallback onPressed;
-
-  const _ResourceCard({
-    required this.icon,
-    required this.iconColor,
-    required this.title,
-    required this.description,
-    required this.actionText,
-    required this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.035),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: iconColor.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              icon,
-              color: iconColor,
-              size: 21,
-            ),
-          ),
-
-          const SizedBox(height: AppSpacing.md),
-
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFFAA4866),
-            ),
-          ),
-
-          const SizedBox(height: AppSpacing.sm),
-
-          Text(
-            description,
-            style: const TextStyle(
-              fontSize: 11,
-              color: Color(0xFF806F75),
-              height: 1.5,
-            ),
-          ),
-
-          const SizedBox(height: AppSpacing.md),
-
-          GestureDetector(
-            onTap: onPressed,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  actionText,
-                  style: const TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFFAA4866),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                const Icon(
-                  Icons.arrow_forward,
-                  size: 13,
-                  color: Color(0xFFAA4866),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -349,15 +237,15 @@ class _MythFactCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(15),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: isFact ? const Color(0xFFF0FAF8) : Colors.white,
+        color: isFact
+            ? AppColors.secondary.withValues(alpha: 0.1)
+            : AppColors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: isFact
-            ? Border.all(
-                color: const Color(0xFF56CFC7),
-              )
-            : null,
+        border: Border.all(
+          color: isFact ? AppColors.secondary : AppColors.border,
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -366,13 +254,13 @@ class _MythFactCard extends StatelessWidget {
             isFact
                 ? Icons.check_circle
                 : Icons.visibility_outlined,
-            size: 17,
+            size: 20,
             color: isFact
-                ? const Color(0xFF00877D)
-                : const Color(0xFFAA4866),
+                ? AppColors.secondary
+                : AppColors.primary,
           ),
 
-          const SizedBox(width: 9),
+          const SizedBox(width: AppSpacing.sm),
 
           Expanded(
             child: Column(
@@ -381,23 +269,19 @@ class _MythFactCard extends StatelessWidget {
                 Text(
                   label,
                   style: TextStyle(
-                    fontSize: 8,
+                    fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: isFact
-                        ? const Color(0xFF00877D)
-                        : const Color(0xFFAA4866),
+                        ? AppColors.secondary
+                        : AppColors.primary,
                   ),
                 ),
 
-                const SizedBox(height: 5),
+                const SizedBox(height: 4),
 
                 Text(
                   text,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Color(0xFF665A5F),
-                    height: 1.4,
-                  ),
+                  style: AppTextStyles.body,
                 ),
               ],
             ),
@@ -406,4 +290,4 @@ class _MythFactCard extends StatelessWidget {
       ),
     );
   }
-}
+}
