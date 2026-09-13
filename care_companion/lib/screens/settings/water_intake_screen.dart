@@ -2,17 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/cards/support_card.dart';
+import '../../widgets/common/custom_text_field.dart';
 
 class WaterIntakeScreen extends StatefulWidget {
   const WaterIntakeScreen({super.key});
 
   @override
-  State<WaterIntakeScreen> createState() =>
-      _WaterIntakeScreenState();
+  State<WaterIntakeScreen> createState() => _WaterIntakeScreenState();
 }
 
 class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
@@ -32,8 +34,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
   Future<void> _loadEntries() async {
     final preferences = await SharedPreferences.getInstance();
 
-    final storedEntries =
-        preferences.getStringList(_historyKey) ?? [];
+    final storedEntries = preferences.getStringList(_historyKey) ?? [];
 
     final entries = <Map<String, String>>[];
 
@@ -74,8 +75,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
 
     final timestamp = DateTime.now().toIso8601String();
 
-    final storedEntries =
-        preferences.getStringList(_historyKey) ?? [];
+    final storedEntries = preferences.getStringList(_historyKey) ?? [];
 
     storedEntries.add('$timestamp|$amount');
 
@@ -108,13 +108,12 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
       builder: (dialogContext) {
         return AlertDialog(
           title: const Text('Add Water'),
-          content: TextField(
+          content: CustomTextField(
             controller: controller,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'Amount in ml',
-              hintText: 'e.g. 300',
-            ),
+            labelText: 'Amount in ml',
+            hintText: 'e.g. 300',
+            textInputAction: TextInputAction.done,
           ),
           actions: [
             TextButton(
@@ -176,8 +175,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
           return total;
         }
 
-        return total +
-            (int.tryParse(entry['amount'] ?? '') ?? 0);
+        return total + (int.tryParse(entry['amount'] ?? '') ?? 0);
       },
     );
   }
@@ -185,8 +183,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
   List<Map<String, String>> get _todayEntries {
     return _entries
         .where(
-          (entry) =>
-              _isToday(entry['timestamp'] ?? ''),
+          (entry) => _isToday(entry['timestamp'] ?? ''),
         )
         .toList();
   }
@@ -200,11 +197,9 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
 
     final localDate = date.toLocal();
 
-    final day =
-        localDate.day.toString().padLeft(2, '0');
+    final day = localDate.day.toString().padLeft(2, '0');
 
-    final month =
-        localDate.month.toString().padLeft(2, '0');
+    final month = localDate.month.toString().padLeft(2, '0');
 
     final year = localDate.year.toString();
 
@@ -214,20 +209,17 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
             ? localDate.hour - 12
             : localDate.hour;
 
-    final minute =
-        localDate.minute.toString().padLeft(2, '0');
+    final minute = localDate.minute.toString().padLeft(2, '0');
 
-    final period =
-        localDate.hour >= 12 ? 'PM' : 'AM';
+    final period = localDate.hour >= 12 ? 'PM' : 'AM';
 
-    return '$day/$month/$year • '
-        '$hour:$minute $period';
+    return '$day/$month/$year • $hour:$minute $period';
   }
 
   BoxDecoration _cardDecoration() {
     return BoxDecoration(
       color: AppColors.surface,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       border: Border.all(
         color: AppColors.border,
       ),
@@ -235,68 +227,18 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
   }
 
   Widget _buildSummary() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(
-        AppSpacing.lg,
-      ),
-      decoration: _cardDecoration(),
-      child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(
-              AppSpacing.sm,
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.secondary.withValues(
-                alpha: 0.15,
-              ),
-              borderRadius:
-                  BorderRadius.circular(14),
-            ),
-            child: const Icon(
-              Icons.water_drop_outlined,
-              color: AppColors.primary,
-            ),
-          ),
-          const SizedBox(
-            width: AppSpacing.md,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Today',
-                  style: AppTextStyles.cardTitle,
-                ),
-                const SizedBox(
-                  height: AppSpacing.xs,
-                ),
-                Text(
-                  '$_todayTotal ml',
-                  style: AppTextStyles.sectionTitle,
-                ),
-                Text(
-                  '${_todayEntries.length} '
-                  '${_todayEntries.length == 1 ? 'entry' : 'entries'}',
-                  style: AppTextStyles.body,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return SupportCard(
+      icon: Icons.water_drop_outlined,
+      iconColor: AppColors.primary,
+      title: 'Today: $_todayTotal ml',
+      description:
+          '${_todayEntries.length} ${_todayEntries.length == 1 ? 'entry' : 'entries'} logged today',
     );
   }
 
   Widget _buildQuickAmounts() {
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Log Water',
@@ -347,8 +289,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
       ),
       decoration: _cardDecoration(),
       child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Icon(
             Icons.water_drop_outlined,
@@ -359,8 +300,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '$amount ml',
@@ -417,8 +357,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
     }
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'History',
@@ -447,14 +386,12 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
           : RefreshIndicator(
               onRefresh: _loadEntries,
               child: SingleChildScrollView(
-                physics:
-                    const AlwaysScrollableScrollPhysics(),
+                physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(
                   AppSpacing.screenPadding,
                 ),
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildSummary(),
                     const SizedBox(
