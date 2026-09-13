@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
@@ -243,7 +244,7 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
                   color: AppColors.primary.withValues(
                     alpha: 0.06,
                   ),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppConstants.cardRadius),
                   border: Border.all(
                     color: AppColors.primary.withValues(
                       alpha: 0.12,
