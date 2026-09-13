@@ -6,9 +6,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
+import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
-//import '../../core/localization/app_localizations.dart';
 import '../../services/firestore_service.dart';
+import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/common/custom_text_field.dart';
 import '../../widgets/common/profile_avatar_picker.dart';
 import '../home/main_navigation_screen.dart';
 import '../settings/notification_screen.dart';
@@ -269,7 +273,7 @@ class _ProfileSetupScreenState
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(
-                      20,
+                      AppSpacing.lg,
                     ),
                     child: Row(
                       children: [
@@ -295,7 +299,7 @@ class _ProfileSetupScreenState
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
+                      horizontal: AppSpacing.lg,
                     ),
                     child: Align(
                       alignment:
@@ -306,24 +310,24 @@ class _ProfileSetupScreenState
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.sm),
                   Expanded(
                     child: ListView.separated(
                       controller:
                           scrollController,
                       padding:
                           const EdgeInsets.fromLTRB(
-                        20,
-                        8,
-                        20,
-                        24,
+                        AppSpacing.lg,
+                        AppSpacing.xs,
+                        AppSpacing.lg,
+                        AppSpacing.lg,
                       ),
                       itemCount: _languages.length,
                       separatorBuilder: (
                         context,
                         index,
                       ) =>
-                          const SizedBox(height: 8),
+                          const SizedBox(height: AppSpacing.xs),
                       itemBuilder: (
                         context,
                         index,
@@ -357,8 +361,8 @@ class _ProfileSetupScreenState
                               padding:
                                   const EdgeInsets
                                       .symmetric(
-                                horizontal: 16,
-                                vertical: 14,
+                                horizontal: AppSpacing.md,
+                                vertical: AppSpacing.sm,
                               ),
                               decoration:
                                   BoxDecoration(
@@ -936,285 +940,184 @@ class _ProfileSetupScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:
-          const Color(0xFFFFF8F8),
+      backgroundColor: AppColors.background,
+      appBar: CustomAppBar(
+        title: 'CareCompanion',
+        showBackButton: true,
+        onBackPressed: () => Navigator.pop(context),
+      ),
       body: SafeArea(
         child: Form(
           key: _formKey,
           child: Stack(
             children: [
               SingleChildScrollView(
-                padding:
-                    const EdgeInsets.fromLTRB(
-                  24,
-                  20,
-                  24,
-                  140,
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenPadding,
+                  AppSpacing.sm,
+                  AppSpacing.screenPadding,
+                  100,
                 ),
                 child: Column(
                   crossAxisAlignment:
                       CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () =>
-                              Navigator.pop(context),
-                          icon: const Icon(
-                            Icons.arrow_back,
-                            color:
-                                AppColors.primary,
-                          ),
-                        ),
-                        const Text(
-                          'CareCompanion',
-                          style: TextStyle(
-                            fontWeight:
-                                FontWeight.bold,
-                            color:
-                                AppColors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 30),
-
                     Text(
                       'Profile Setup',
-                      style:
-                          AppTextStyles.pageTitle,
+                      style: AppTextStyles.pageTitle,
                     ),
 
-                    const SizedBox(height: 10),
+                    const SizedBox(height: AppSpacing.xs),
 
                     Text(
                       "Let's personalize your care journey.",
-                      style:
-                          AppTextStyles.body,
+                      style: AppTextStyles.body,
                     ),
 
-                    const SizedBox(height: 40),
+                    const SizedBox(height: AppSpacing.xl),
 
                     // PROFILE PHOTO
                     Center(
-                      child:
-                          ProfileAvatarPicker(
-                        selectedImage:
-                            _selectedProfileImage,
-                        onTap:
-                            _pickProfilePhoto,
+                      child: ProfileAvatarPicker(
+                        selectedImage: _selectedProfileImage,
+                        onTap: _pickProfilePhoto,
                       ),
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.sm),
 
-                    const Center(
+                    Center(
                       child: Text(
                         'UPLOAD PROFILE PICTURE (OPTIONAL)',
-                        style: TextStyle(
-                          fontWeight:
-                              FontWeight.bold,
+                        style: AppTextStyles.body.copyWith(
+                          fontWeight: FontWeight.bold,
                           letterSpacing: 1,
-                          color:
-                              Colors.black54,
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ),
 
-                    const SizedBox(height: 40),
+                    const SizedBox(height: AppSpacing.xl),
 
                     // FULL NAME
-                    _buildLabel(
-                      'FULL NAME *',
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    _buildTextFormField(
-                      controller:
-                          _nameController,
-                      hint:
-                          'Enter your full name',
+                    CustomTextField(
+                      controller: _nameController,
+                      labelText: 'FULL NAME *',
+                      hintText: 'Enter your full name',
+                      prefixIcon: Icons.person_outline,
                       validator: (v) {
-                        if (v == null ||
-                            v.trim().isEmpty) {
+                        if (v == null || v.trim().isEmpty) {
                           return 'Full name is required';
                         }
-
                         if (v.trim().length < 2) {
                           return 'Name must be at least 2 characters';
                         }
-
                         return null;
                       },
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.md),
 
                     // AGE + BLOOD GROUP
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                            children: [
-                              _buildLabel(
-                                'AGE *',
-                              ),
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              _buildTextFormField(
-                                controller:
-                                    _ageController,
-                                hint: 'Years',
-                                keyboardType:
-                                    TextInputType.number,
-                                validator: (v) {
-                                  if (v == null ||
-                                      v.trim().isEmpty) {
-                                    return 'Age is required';
-                                  }
-
-                                  final age =
-                                      int.tryParse(
-                                    v.trim(),
-                                  );
-
-                                  if (age == null ||
-                                      age < 1 ||
-                                      age > 120) {
-                                    return 'Enter valid age';
-                                  }
-
-                                  return null;
-                                },
-                              ),
-                            ],
+                          child: CustomTextField(
+                            controller: _ageController,
+                            labelText: 'AGE *',
+                            hintText: 'Years',
+                            prefixIcon: Icons.cake_outlined,
+                            keyboardType: TextInputType.number,
+                            validator: (v) {
+                              if (v == null || v.trim().isEmpty) {
+                                return 'Age is required';
+                              }
+                              final age = int.tryParse(v.trim());
+                              if (age == null || age < 1 || age > 120) {
+                                return 'Enter valid age';
+                              }
+                              return null;
+                            },
                           ),
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                            children: [
-                              _buildLabel(
-                                'BLOOD GROUP *',
-                              ),
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              _buildBloodGroupDropdown(),
-                            ],
-                          ),
+                          child: _buildBloodGroupDropdown(),
                         ),
                       ],
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.md),
 
                     // EMAIL
-                    _buildLabel(
-                      'EMAIL ADDRESS (OPTIONAL)',
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    _buildTextFormField(
-                      controller:
-                          _emailController,
-                      hint:
-                          'example@email.com',
-                      keyboardType:
-                          TextInputType.emailAddress,
+                    CustomTextField(
+                      controller: _emailController,
+                      labelText: 'EMAIL ADDRESS (OPTIONAL)',
+                      hintText: 'example@email.com',
+                      prefixIcon: Icons.email_outlined,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
                       validator: (v) {
-                        if (v != null &&
-                            v.trim().isNotEmpty) {
+                        if (v != null && v.trim().isNotEmpty) {
                           if (!RegExp(
                             r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
-                          ).hasMatch(
-                            v.trim(),
-                          )) {
+                          ).hasMatch(v.trim())) {
                             return 'Enter a valid email';
                           }
                         }
-
                         return null;
                       },
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.md),
 
                     // LANGUAGE
-                    _buildLabel(
-                      'PREFERRED LANGUAGE *',
-                    ),
-
-                    const SizedBox(height: 10),
-
                     _buildLanguageSelector(),
 
-                    const SizedBox(height: 40),
+                    const SizedBox(height: AppSpacing.xl),
 
                     // LOCATION
                     _buildLocationCard(),
 
-                    const SizedBox(height: 30),
+                    const SizedBox(height: AppSpacing.lg),
 
                     // SECURITY INFO
                     Container(
-                      padding:
-                          const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       decoration: BoxDecoration(
-                        color:
-                            const Color(0xFFFFF0F2),
+                        color: AppColors.primary.withValues(alpha: 0.06),
                         borderRadius:
-                            BorderRadius.circular(
-                          24,
-                        ),
+                            BorderRadius.circular(AppConstants.cardRadius),
                         border: Border.all(
-                          color:
-                              const Color(0xFFF4B6C2),
+                          color: AppColors.border,
                         ),
                       ),
                       child: Row(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Icon(
-                            Icons.verified_user,
-                            color:
-                                AppColors.primary,
+                            Icons.verified_user_outlined,
+                            color: AppColors.primary,
                           ),
-                          const SizedBox(
-                            width: 16,
-                          ),
+                          const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Column(
-                              crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'Your data is secure',
-                                  style: AppTextStyles
-                                      .cardTitle
-                                      .copyWith(
-                                    color: AppColors
-                                        .textPrimary,
+                                  style: AppTextStyles.cardTitle.copyWith(
+                                    color: AppColors.textPrimary,
                                   ),
                                 ),
-                                const SizedBox(
-                                  height: 6,
-                                ),
+                                const SizedBox(height: AppSpacing.xs),
                                 Text(
                                   'We use industry-standard encryption to ensure '
                                   'your personal health data stays private and '
                                   'accessible only to you.',
-                                  style:
-                                      AppTextStyles.body,
+                                  style: AppTextStyles.body,
                                 ),
                               ],
                             ),
@@ -1228,50 +1131,33 @@ class _ProfileSetupScreenState
 
               // COMPLETE SETUP BUTTON
               Positioned(
-                left: 24,
-                right: 24,
-                bottom: 24,
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _isSaving
-                        ? null
-                        : _completeSetup,
-                    style:
-                        ElevatedButton.styleFrom(
-                      backgroundColor:
-                          AppColors.primary,
-                      disabledBackgroundColor:
-                          const Color(0xFFB98A99),
-                      padding:
-                          const EdgeInsets.symmetric(
-                        vertical: 20,
-                      ),
-                      shape:
-                          RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(
-                          22,
+                left: AppSpacing.screenPadding,
+                right: AppSpacing.screenPadding,
+                bottom: AppSpacing.screenPadding,
+                child: _isSaving
+                    ? Container(
+                        height: AppConstants.buttonHeight,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.5),
+                          borderRadius: BorderRadius.circular(
+                            AppConstants.buttonRadius,
+                          ),
                         ),
-                      ),
-                    ),
-                    child: _isSaving
-                        ? const SizedBox(
+                        child: const Center(
+                          child: SizedBox(
                             height: 24,
                             width: 24,
-                            child:
-                                CircularProgressIndicator(
+                            child: CircularProgressIndicator(
                               color: Colors.white,
                               strokeWidth: 2.5,
                             ),
-                          )
-                        : Text(
-                            'Complete Setup',
-                            style: AppTextStyles
-                                .button,
                           ),
-                  ),
-                ),
+                        ),
+                      )
+                    : PrimaryGradientButton(
+                        text: 'Complete Setup',
+                        onPressed: _completeSetup,
+                      ),
               ),
             ],
           ),
@@ -1287,27 +1173,21 @@ class _ProfileSetupScreenState
   Widget _buildLanguageSelector() {
     return InkWell(
       onTap: _selectLanguage,
-      borderRadius:
-          BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(AppConstants.inputRadius),
       child: Container(
         width: double.infinity,
-        padding:
-            const EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: 20,
-          vertical: 17,
+          vertical: 16,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius:
-              BorderRadius.circular(20),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppConstants.inputRadius),
           border: Border.all(
             color: _selectedLanguageCode == null
                 ? AppColors.border
                 : AppColors.primary,
-            width:
-                _selectedLanguageCode == null
-                    ? 1
-                    : 1.5,
+            width: _selectedLanguageCode == null ? 1 : 1.5,
           ),
         ),
         child: Row(
@@ -1316,28 +1196,22 @@ class _ProfileSetupScreenState
               Icons.language_outlined,
               color: AppColors.primary,
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     _selectedLanguageName,
                     style: AppTextStyles.body.copyWith(
-                      color:
-                          AppColors.textPrimary,
-                      fontWeight:
-                          FontWeight.w600,
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(
-                    height: 2,
-                  ),
+                  const SizedBox(height: 2),
                   Text(
                     'You can change this later in Settings.',
-                    style:
-                        AppTextStyles.body,
+                    style: AppTextStyles.body,
                   ),
                 ],
               ),
@@ -1358,68 +1232,59 @@ class _ProfileSetupScreenState
 
   Widget _buildLocationCard() {
     return Container(
-      padding:
-          const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius:
-            BorderRadius.circular(28),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(
-              alpha: 0.05,
-            ),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                width: 50,
-                height: 50,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
-                  color:
-                      const Color(0xFFFDF1F4),
-                  borderRadius:
-                      BorderRadius.circular(14),
+                  color: (_locationEnabled
+                          ? AppColors.secondary
+                          : AppColors.primary)
+                      .withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
                   _locationEnabled
                       ? Icons.location_on
                       : Icons.location_off,
                   color: _locationEnabled
-                      ? const Color(0xFF006A63)
+                      ? AppColors.secondary
                       : AppColors.primary,
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Location Permissions',
-                      style: AppTextStyles
-                          .sectionTitle
-                          .copyWith(
-                        color:
-                            AppColors.textPrimary,
+                      style: AppTextStyles.cardTitle.copyWith(
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     Text(
                       '(OPTIONAL)',
-                      style:
-                          AppTextStyles.body.copyWith(
-                        color:
-                            Colors.black54,
-                        fontWeight:
-                            FontWeight.bold,
+                      style: AppTextStyles.body.copyWith(
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 11,
                       ),
                     ),
                   ],
@@ -1428,7 +1293,7 @@ class _ProfileSetupScreenState
             ],
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.md),
 
           Text(
             _locationEnabled
@@ -1437,58 +1302,42 @@ class _ProfileSetupScreenState
             style: AppTextStyles.body,
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.md),
 
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
-              onPressed:
-                  _locationLoading ||
-                          _locationEnabled
-                      ? null
-                      : _enableLocation,
-              style:
-                  ElevatedButton.styleFrom(
-                backgroundColor:
-                    const Color(0xFF006A63),
-                disabledBackgroundColor:
-                    _locationEnabled
-                        ? const Color(
-                            0xFF006A63,
-                          ).withValues(
-                            alpha: 0.35,
-                          )
-                        : const Color(
-                            0xFF006A63,
-                          ).withValues(
-                            alpha: 0.5,
-                          ),
-                padding:
-                    const EdgeInsets.symmetric(
-                  vertical: 18,
+            child: OutlinedButton(
+              onPressed: _locationLoading || _locationEnabled
+                  ? null
+                  : _enableLocation,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                side: const BorderSide(color: AppColors.primary),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 14,
                 ),
-                shape:
-                    RoundedRectangleBorder(
+                shape: RoundedRectangleBorder(
                   borderRadius:
-                      BorderRadius.circular(18),
+                      BorderRadius.circular(AppConstants.buttonRadius),
                 ),
               ),
               child: _locationLoading
                   ? const SizedBox(
-                      height: 23,
-                      width: 23,
-                      child:
-                          CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2.5,
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                        strokeWidth: 2,
                       ),
                     )
                   : Text(
                       _locationEnabled
                           ? 'Location Enabled'
                           : 'Enable Location',
-                      style:
-                          AppTextStyles.button,
+                      style: AppTextStyles.body.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
             ),
           ),
@@ -1497,130 +1346,65 @@ class _ProfileSetupScreenState
     );
   }
 
-  Widget _buildLabel(String text) {
-    return Text(
-      text,
-      style: AppTextStyles.body.copyWith(
-        color: Colors.black54,
-        fontWeight: FontWeight.bold,
-        letterSpacing: 1,
-      ),
-    );
-  }
-
-  Widget _buildTextFormField({
-    required TextEditingController controller,
-    required String hint,
-    TextInputType? keyboardType,
-    String? Function(String?)? validator,
-  }) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      validator: validator,
+  Widget _buildBloodGroupDropdown() {
+    return DropdownButtonFormField<String>(
+      initialValue: _selectedBloodGroup,
       decoration: InputDecoration(
-        hintText: hint,
+        labelText: 'BLOOD GROUP *',
+        hintText: 'Select',
         filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder:
-            OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder:
-            OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-            width: 1.5,
-          ),
-        ),
-        errorBorder:
-            OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
-          borderSide: const BorderSide(
-            color: Colors.redAccent,
-          ),
-        ),
-        focusedErrorBorder:
-            OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
-          borderSide: const BorderSide(
-            color: Colors.redAccent,
-          ),
-        ),
-        contentPadding:
-            const EdgeInsets.symmetric(
+        fillColor: AppColors.surface,
+        contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 18,
         ),
-      ),
-    );
-  }
-
-  Widget _buildBloodGroupDropdown() {
-    return DropdownButtonFormField<String>(
-      initialValue:
-          _selectedBloodGroup,
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
-          borderSide: BorderSide.none,
+          borderRadius: BorderRadius.circular(AppConstants.inputRadius),
+          borderSide: const BorderSide(color: AppColors.border),
         ),
-        enabledBorder:
-            OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
-          borderSide: BorderSide.none,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppConstants.inputRadius),
+          borderSide: const BorderSide(color: AppColors.border),
         ),
-        focusedBorder:
-            OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppConstants.inputRadius),
           borderSide: const BorderSide(
             color: AppColors.primary,
-            width: 1.5,
+            width: 2,
           ),
         ),
-        errorBorder:
-            OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(20),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppConstants.inputRadius),
+          borderSide: const BorderSide(color: AppColors.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppConstants.inputRadius),
           borderSide: const BorderSide(
-            color: Colors.redAccent,
+            color: AppColors.error,
+            width: 2,
           ),
-        ),
-        contentPadding:
-            const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 4,
         ),
       ),
-      hint: const Text('Select'),
+      hint: Text(
+        'Select',
+        style: AppTextStyles.body,
+      ),
       validator: (v) {
         if (v == null || v.isEmpty) {
           return 'Required';
         }
-
         return null;
       },
       items: _bloodGroups
           .map(
             (bg) => DropdownMenuItem(
               value: bg,
-              child: Text(bg),
+              child: Text(
+                bg,
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textPrimary,
+                ),
+              ),
             ),
           )
           .toList(),
