@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/cards/support_card.dart';
 import '../settings/settings_screen.dart';
 
 class SurvivorshipScreen extends StatelessWidget {
@@ -17,6 +18,7 @@ class SurvivorshipScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: CustomAppBar(
         title: 'Survivorship',
         showBackButton: true,
@@ -50,8 +52,9 @@ class SurvivorshipScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
 
-            _buildInfoCard(
+            const SupportCard(
               icon: Icons.event_note_outlined,
+              iconColor: AppColors.primary,
               title: 'Follow-Up Care',
               description:
                   'Regular follow-up visits help your healthcare '
@@ -62,8 +65,9 @@ class SurvivorshipScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.lg),
 
-            _buildInfoCard(
+            const SupportCard(
               icon: Icons.favorite_border,
+              iconColor: AppColors.primary,
               title: 'Physical Wellbeing',
               description:
                   'Your body may continue to adjust after treatment. '
@@ -74,8 +78,9 @@ class SurvivorshipScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.lg),
 
-            _buildInfoCard(
+            const SupportCard(
               icon: Icons.monitor_heart_outlined,
+              iconColor: AppColors.primary,
               title: 'Long-Term Effects',
               description:
                   'Some effects of cancer treatment can appear '
@@ -86,8 +91,9 @@ class SurvivorshipScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.lg),
 
-            _buildInfoCard(
+            const SupportCard(
               icon: Icons.psychology_outlined,
+              iconColor: AppColors.primary,
               title: 'Emotional Health',
               description:
                   'Finishing treatment can bring relief as well '
@@ -98,8 +104,9 @@ class SurvivorshipScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.lg),
 
-            _buildInfoCard(
+            const SupportCard(
               icon: Icons.people_outline,
+              iconColor: AppColors.primary,
               title: 'Support & Relationships',
               description:
                   'You do not have to manage survivorship alone. '
@@ -113,8 +120,9 @@ class SurvivorshipScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF0F2),
+                color: AppColors.primary.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: AppColors.border),
               ),
               child: const Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +131,7 @@ class SurvivorshipScreen extends StatelessWidget {
                     Icons.info_outline,
                     color: AppColors.primary,
                   ),
-                  SizedBox(width: 14),
+                  SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Text(
                       'New, persistent, or concerning symptoms should '
@@ -131,11 +139,7 @@ class SurvivorshipScreen extends StatelessWidget {
                       'symptom does not necessarily mean cancer has '
                       'returned, but it is important to have concerns '
                       'evaluated.',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: AppColors.textSecondary,
-                        height: 1.5,
-                      ),
+                      style: AppTextStyles.body,
                     ),
                   ),
                 ],
@@ -148,55 +152,4 @@ class SurvivorshipScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildInfoCard({
-    required IconData icon,
-    required String title,
-    required String description,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: AppColors.border,
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(
-              icon,
-              color: AppColors.primary,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: AppTextStyles.cardTitle,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  description,
-                  style: AppTextStyles.body,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+}

@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/cards/support_card.dart';
 import '../settings/settings_screen.dart';
 import 'medication_manager_screen.dart';
 
@@ -425,7 +426,15 @@ class _TreatmentSupportScreenState
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const _ReminderCard(),
+            const SupportCard(
+              icon: Icons.favorite_outline,
+              iconColor: AppColors.primary,
+              title: 'Gentle Reminder',
+              description:
+                  'Treatment journeys can be difficult. Be kind to '
+                  'yourself and keep your care team informed about '
+                  'changes or concerns.',
+            ),
 
             const SizedBox(
               height: AppSpacing.xl,
@@ -486,7 +495,15 @@ class _TreatmentSupportScreenState
               height: AppSpacing.lg,
             ),
 
-            const _NutritionCard(),
+            const SupportCard(
+              icon: Icons.restaurant_outlined,
+              iconColor: AppColors.primary,
+              title: 'Nutrition support',
+              description:
+                  'Cancer treatment can affect appetite, taste, weight, '
+                  'and your ability to eat enough. A registered dietitian '
+                  'can help create an individualized nutrition plan.',
+            ),
 
             const SizedBox(
               height: AppSpacing.xl,
@@ -658,62 +675,7 @@ class _SideEffectOption {
   });
 }
 
-class _ReminderCard extends StatelessWidget {
-  const _ReminderCard();
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(
-        AppSpacing.lg,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AppColors.primary.withValues(
-            alpha: 0.2,
-          ),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
-        children: [
-          const Icon(
-            Icons.favorite_border,
-            color: AppColors.primary,
-          ),
-          const SizedBox(
-            width: AppSpacing.sm,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Gentle Reminder',
-                  style: AppTextStyles.cardTitle,
-                ),
-                const SizedBox(
-                  height: AppSpacing.xs,
-                ),
-                Text(
-                  'Treatment journeys can be difficult. Be kind to '
-                  'yourself and keep your care team informed about '
-                  'changes or concerns.',
-                  style: AppTextStyles.body,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class _SectionHeader extends StatelessWidget {
   final String title;
@@ -1024,39 +986,7 @@ class _HydrationCard extends StatelessWidget {
   }
 }
 
-class _NutritionCard extends StatelessWidget {
-  const _NutritionCard();
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(
-        AppSpacing.lg,
-      ),
-      decoration: _cardDecoration(),
-      child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Nutrition support',
-            style: AppTextStyles.cardTitle,
-          ),
-          const SizedBox(
-            height: AppSpacing.xs,
-          ),
-          Text(
-            'Cancer treatment can affect appetite, taste, weight, '
-            'and your ability to eat enough. A registered dietitian '
-            'can help create an individualized nutrition plan.',
-            style: AppTextStyles.body,
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class _CareCard extends StatelessWidget {
   final IconData icon;
