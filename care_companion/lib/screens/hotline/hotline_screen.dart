@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
@@ -29,7 +30,6 @@ class HotlineScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: "Emergency & Support",
         showProfile: true,
-
         onProfilePressed: () {
           Navigator.push(
             context,
@@ -189,7 +189,7 @@ class HotlineScreen extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: AppColors.surface,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppConstants.cardRadius),
                 border: Border.all(
                   color: AppColors.border,
                 ),
@@ -204,7 +204,7 @@ class HotlineScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 40),
+            const SizedBox(height: AppSpacing.xxl),
           ],
         ),
       ),
