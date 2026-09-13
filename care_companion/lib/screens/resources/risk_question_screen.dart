@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/cards/question_option_card.dart';
 import '../settings/settings_screen.dart';
 
 class RiskQuestionScreen extends StatefulWidget {
@@ -21,7 +23,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
   final Map<String, dynamic> _answers = {};
   bool _isSaving = false;
 
-  final List<_Question> _questions = [
+  final List<_Question> _questions = const [
     _Question(
       id: 'age',
       question: 'What is your age?',
@@ -494,18 +496,18 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
       ),
     );
 
-    showDialog(
+    showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) {
         return Dialog(
           backgroundColor: AppColors.surface,
           insetPadding: const EdgeInsets.symmetric(
-            horizontal: 18,
-            vertical: 24,
+            horizontal: AppSpacing.screenPadding,
+            vertical: AppSpacing.lg,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppConstants.cardRadius),
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(
@@ -515,10 +517,10 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
-                    24,
-                    24,
-                    18,
-                    12,
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                    AppSpacing.md,
+                    AppSpacing.sm,
                   ),
                   child: Row(
                     children: [
@@ -537,13 +539,12 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                           size: 26,
                         ),
                       ),
-                      const SizedBox(width: 14),
-                      const Expanded(
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
                         child: Text(
                           'Your Breast Health Summary',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
+                          style: AppTextStyles.cardTitle.copyWith(
+                            fontSize: 18,
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -557,7 +558,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(AppSpacing.md),
                     child: Column(
                       children: [
                         ...sections.map(
@@ -565,28 +566,28 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                             section: section,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: AppSpacing.xs),
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(AppSpacing.md),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFF5F6),
+                            color: AppColors.primary.withValues(alpha: 0.06),
                             borderRadius:
                                 BorderRadius.circular(18),
                             border: Border.all(
-                              color: const Color(0xFFF4B6C2),
+                              color: AppColors.border,
                             ),
                           ),
-                          child: const Row(
+                          child: Row(
                             crossAxisAlignment:
                                 CrossAxisAlignment.start,
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.info_outline_rounded,
                                 size: 20,
                                 color: AppColors.primary,
                               ),
-                              SizedBox(width: 10),
+                              const SizedBox(width: AppSpacing.xs),
                               Expanded(
                                 child: Text(
                                   'This summary is for education and health '
@@ -594,11 +595,8 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                                   'cancer or calculate your personal cancer '
                                   'risk. A healthcare professional can assess '
                                   'your individual situation.',
-                                  style: TextStyle(
+                                  style: AppTextStyles.body.copyWith(
                                     fontSize: 12,
-                                    color:
-                                        AppColors.textSecondary,
-                                    height: 1.5,
                                   ),
                                 ),
                               ),
@@ -611,37 +609,17 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
-                    20,
-                    12,
-                    20,
-                    20,
+                    AppSpacing.md,
+                    AppSpacing.sm,
+                    AppSpacing.md,
+                    AppSpacing.md,
                   ),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(dialogContext);
-                        Navigator.pop(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        minimumSize:
-                            const Size(double.infinity, 54),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(18),
-                        ),
-                      ),
-                      child: const Text(
-                        'Done',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: PrimaryGradientButton(
+                    text: 'Done',
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                      Navigator.pop(context);
+                    },
                   ),
                 ),
               ],
@@ -674,7 +652,12 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screenPadding,
+            AppSpacing.sm,
+            AppSpacing.screenPadding,
+            AppSpacing.xl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -699,9 +682,10 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.xs),
               ClipRRect(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius:
+                    BorderRadius.circular(AppConstants.cardRadius),
                 child: LinearProgressIndicator(
                   value: _progress,
                   minHeight: 8,
@@ -719,25 +703,33 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                 style: AppTextStyles.pageTitle,
               ),
               if (question.isMultiSelect) ...[
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
                   'Select all that apply.',
-                  style: AppTextStyles.body.copyWith(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
-                  ),
+                  style: AppTextStyles.body,
                 ),
               ],
               const SizedBox(height: AppSpacing.xl),
               ...question.options.map(
-                (option) => _AnswerOption(
-                  text: option,
-                  isSelected: _isSelected(option),
-                  isMultiSelect: question.isMultiSelect,
-                  onTap: () => _selectAnswer(option),
-                ),
+                (option) => question.isMultiSelect
+                    ? _AnswerOption(
+                        text: option,
+                        isSelected: _isSelected(option),
+                        isMultiSelect: true,
+                        onTap: () => _selectAnswer(option),
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: AppSpacing.md,
+                        ),
+                        child: QuestionOptionCard(
+                          text: option,
+                          isSelected: _isSelected(option),
+                          onTap: () => _selectAnswer(option),
+                        ),
+                      ),
               ),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.lg),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(
@@ -745,7 +737,8 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius:
+                      BorderRadius.circular(AppConstants.cardRadius),
                   border: Border.all(
                     color: AppColors.border,
                   ),
@@ -760,16 +753,13 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                       color: AppColors.primary,
                     ),
                     const SizedBox(
-                      width: AppSpacing.sm,
+                      width: AppSpacing.xs,
                     ),
                     Expanded(
                       child: Text(
                         'Your responses are private and are used to '
                         'provide educational health guidance.',
-                        style: AppTextStyles.body.copyWith(
-                          color: AppColors.textSecondary,
-                          fontSize: 12,
-                        ),
+                        style: AppTextStyles.body,
                       ),
                     ),
                   ],
@@ -793,13 +783,13 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
                         _isSaving ? null : _previousQuestion,
                     style: OutlinedButton.styleFrom(
                       minimumSize:
-                          const Size(double.infinity, 52),
+                          const Size(double.infinity, AppConstants.buttonHeight),
                       side: const BorderSide(
                         color: AppColors.border,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius:
-                            BorderRadius.circular(16),
+                            BorderRadius.circular(AppConstants.buttonRadius),
                       ),
                     ),
                     child: Text(
@@ -871,16 +861,16 @@ class _ResultSectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: section.isImportant
-            ? const Color(0xFFFFF5F6)
+            ? AppColors.primary.withValues(alpha: 0.06)
             : AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: section.isImportant
-              ? const Color(0xFFF4B6C2)
+              ? AppColors.primary.withValues(alpha: 0.3)
               : AppColors.border,
         ),
       ),
@@ -903,7 +893,7 @@ class _ResultSectionCard extends StatelessWidget {
               size: 21,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment:
@@ -911,20 +901,14 @@ class _ResultSectionCard extends StatelessWidget {
               children: [
                 Text(
                   section.title,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                  style: AppTextStyles.cardTitle.copyWith(
                     color: AppColors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
                   section.body,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                    height: 1.5,
-                  ),
+                  style: AppTextStyles.body,
                 ),
               ],
             ),
@@ -958,13 +942,11 @@ class _AnswerOption extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppConstants.cardRadius),
           child: AnimatedContainer(
-            duration:
-                const Duration(milliseconds: 200),
+            duration: AppConstants.animationDuration,
             width: double.infinity,
-            padding:
-                const EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,
               vertical: AppSpacing.md,
             ),
@@ -975,7 +957,7 @@ class _AnswerOption extends StatelessWidget {
                     )
                   : AppColors.surface,
               borderRadius:
-                  BorderRadius.circular(18),
+                  BorderRadius.circular(AppConstants.cardRadius),
               border: Border.all(
                 color: isSelected
                     ? AppColors.primary
@@ -997,8 +979,7 @@ class _AnswerOption extends StatelessWidget {
                 Expanded(
                   child: Text(
                     text,
-                    style:
-                        AppTextStyles.body.copyWith(
+                    style: AppTextStyles.body.copyWith(
                       color: AppColors.textPrimary,
                       fontWeight: isSelected
                           ? FontWeight.w600
@@ -1032,18 +1013,14 @@ class _AnswerOption extends StatelessWidget {
                               ? const Icon(
                                   Icons.check,
                                   size: 16,
-                                  color:
-                                      AppColors.primary,
+                                  color: AppColors.primary,
                                 )
                               : Container(
                                   width: 12,
                                   height: 12,
-                                  decoration:
-                                      const BoxDecoration(
-                                    shape:
-                                        BoxShape.circle,
-                                    color:
-                                        AppColors.primary,
+                                  decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.primary,
                                   ),
                                 ),
                         )
