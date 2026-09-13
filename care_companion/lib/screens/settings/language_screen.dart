@@ -24,10 +24,27 @@ class _LanguageScreenState extends State<LanguageScreen> {
   bool _isLoading = true;
   bool _isSaving = false;
 
-  final List<String> _languages = const [
+  static const List<String> _languages = [
     'English (US)',
     'Hindi',
     'Telugu',
+    'Tamil',
+    'Kannada',
+    'Malayalam',
+    'Bengali',
+    'Marathi',
+    'Gujarati',
+    'Punjabi',
+    'Urdu',
+    'Spanish',
+    'French',
+    'German',
+    'Portuguese',
+    'Italian',
+    'Chinese',
+    'Japanese',
+    'Korean',
+    'Arabic',
   ];
 
   @override
@@ -42,29 +59,24 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
       String? savedLanguage = prefs.getString(_languageKey);
 
-      // Try to load the language saved in Supabase.
       final uid = Supabase.instance.client.auth.currentUser?.id;
 
       if (uid != null) {
         try {
-          final profile =
-              await FirestoreService().getUserProfile(uid);
-
+          final profile = await FirestoreService().getUserProfile(uid);
           final databaseLanguage = profile?['language'];
 
           if (databaseLanguage is String &&
               _languages.contains(databaseLanguage)) {
             savedLanguage = databaseLanguage;
 
-            // Keep local storage synchronized.
             await prefs.setString(
               _languageKey,
               databaseLanguage,
             );
           }
         } catch (_) {
-          // If Supabase is temporarily unavailable,
-          // continue using the locally saved language.
+          // Fall back to local preference if Supabase is unavailable.
         }
       }
 
@@ -77,10 +89,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
         _isLoading = false;
       });
 
-      // Make sure the app locale matches the saved language.
-      appLocale.value = _localeFromLanguage(
-        _selectedLanguage,
-      );
+      appLocale.value = _localeFromLanguage(_selectedLanguage);
     } catch (_) {
       if (!mounted) return;
 
@@ -88,20 +97,63 @@ class _LanguageScreenState extends State<LanguageScreen> {
         _selectedLanguage = 'English (US)';
         _isLoading = false;
       });
+
+      appLocale.value = const Locale('en');
     }
   }
 
   Locale _localeFromLanguage(String language) {
-    switch (language) {
-      case 'Hindi':
-        return const Locale('hi');
+    const languageCodes = {
+      'English (US)': 'en',
+      'Hindi': 'hi',
+      'Telugu': 'te',
+      'Tamil': 'ta',
+      'Kannada': 'kn',
+      'Malayalam': 'ml',
+      'Bengali': 'bn',
+      'Marathi': 'mr',
+      'Gujarati': 'gu',
+      'Punjabi': 'pa',
+      'Urdu': 'ur',
+      'Spanish': 'es',
+      'French': 'fr',
+      'German': 'de',
+      'Portuguese': 'pt',
+      'Italian': 'it',
+      'Chinese': 'zh',
+      'Japanese': 'ja',
+      'Korean': 'ko',
+      'Arabic': 'ar',
+    };
 
-      case 'Telugu':
-        return const Locale('te');
+    return Locale(languageCodes[language] ?? 'en');
+  }
 
-      default:
-        return const Locale('en');
-    }
+  String _nativeLanguageName(String language) {
+    const nativeNames = {
+      'English (US)': 'English (US)',
+      'Hindi': 'हिन्दी',
+      'Telugu': 'తెలుగు',
+      'Tamil': 'தமிழ்',
+      'Kannada': 'ಕನ್ನಡ',
+      'Malayalam': 'മലയാളം',
+      'Bengali': 'বাংলা',
+      'Marathi': 'मराठी',
+      'Gujarati': 'ગુજરાતી',
+      'Punjabi': 'ਪੰਜਾਬੀ',
+      'Urdu': 'اردو',
+      'Spanish': 'Español',
+      'French': 'Français',
+      'German': 'Deutsch',
+      'Portuguese': 'Português',
+      'Italian': 'Italiano',
+      'Chinese': '中文',
+      'Japanese': '日本語',
+      'Korean': '한국어',
+      'Arabic': 'العربية',
+    };
+
+    return nativeNames[language] ?? language;
   }
 
   Future<void> _selectLanguage(String language) async {
@@ -115,8 +167,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
     });
 
     try {
-      // Save locally so the preference remains available
-      // even if the user is temporarily offline.
       final prefs = await SharedPreferences.getInstance();
 
       await prefs.setString(
@@ -124,10 +174,8 @@ class _LanguageScreenState extends State<LanguageScreen> {
         language,
       );
 
-      // Change the application language immediately.
       appLocale.value = _localeFromLanguage(language);
 
-      // Save the preference to Supabase.
       final uid = Supabase.instance.client.auth.currentUser?.id;
 
       if (uid != null) {
@@ -155,7 +203,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Language preference could not be saved: $e',
+            'Language preference could not be saved.',
           ),
           backgroundColor: AppColors.error,
         ),
@@ -166,28 +214,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
           _isSaving = false;
         });
       }
-    }
-  }
-
-  String _displayLanguageName(
-    BuildContext context,
-    String language,
-  ) {
-    final localizations = AppLocalizations.of(context);
-
-    switch (language) {
-      case 'Hindi':
-        return localizations.locale.languageCode == 'hi'
-            ? 'हिन्दी'
-            : 'Hindi';
-
-      case 'Telugu':
-        return localizations.locale.languageCode == 'te'
-            ? 'తెలుగు'
-            : 'Telugu';
-
-      default:
-        return 'English (US)';
     }
   }
 
@@ -216,16 +242,12 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     localizations.chooseYourLanguage,
                     style: AppTextStyles.sectionTitle,
                   ),
-
                   const SizedBox(height: 8),
-
                   Text(
                     localizations.languageDescription,
                     style: AppTextStyles.body,
                   ),
-
                   const SizedBox(height: 24),
-
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
@@ -236,9 +258,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(
-                            alpha: 0.04,
-                          ),
+                          color: Colors.black.withValues(alpha: 0.04),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -246,11 +266,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     ),
                     child: Column(
                       children: [
-                        for (
-                          int i = 0;
-                          i < _languages.length;
-                          i++
-                        ) ...[
+                        for (int i = 0; i < _languages.length; i++) ...[
                           _buildLanguageTile(
                             context,
                             _languages[i],
@@ -266,14 +282,10 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       ],
                     ),
                   ),
-
                   const SizedBox(height: 24),
-
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(
-                      AppSpacing.lg,
-                    ),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF0F2),
                       borderRadius: BorderRadius.circular(20),
@@ -282,8 +294,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       ),
                     ),
                     child: Row(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Icon(
                           Icons.translate_rounded,
@@ -303,7 +314,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
                       ],
                     ),
                   ),
-
                   if (_isSaving) ...[
                     const SizedBox(height: 20),
                     const Center(
@@ -327,8 +337,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
     BuildContext context,
     String language,
   ) {
-    final bool isSelected =
-        _selectedLanguage == language;
+    final isSelected = _selectedLanguage == language;
 
     return InkWell(
       onTap: _isSaving
@@ -358,25 +367,18 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     : AppColors.textSecondary,
               ),
             ),
-
             const SizedBox(width: 14),
-
             Expanded(
               child: Text(
-                _displayLanguageName(
-                  context,
-                  language,
-                ),
+                _nativeLanguageName(language),
                 style: TextStyle(
                   fontSize: 16,
-                  fontWeight: isSelected
-                      ? FontWeight.w600
-                      : FontWeight.w500,
+                  fontWeight:
+                      isSelected ? FontWeight.w600 : FontWeight.w500,
                   color: AppColors.textPrimary,
                 ),
               ),
             ),
-
             if (isSelected)
               const Icon(
                 Icons.check_circle_rounded,

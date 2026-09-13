@@ -13,6 +13,7 @@ import '../../widgets/settings/settings_tile.dart';
 
 import 'contact_us_screen.dart';
 import 'edit_profile_screen.dart';
+import 'health_history_screen.dart';
 import 'help_center_screen.dart';
 import 'language_screen.dart';
 import 'notification_screen.dart';
@@ -61,7 +62,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
 
-    // Refresh the displayed language after returning.
     await _loadLanguage();
   }
 
@@ -75,10 +75,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _goToHotline(BuildContext context) {
-    // Tell MainNavigationScreen to switch to the Hotline tab.
     widget.onNavigate?.call(3);
 
-    // Close Contact Us and Settings.
     Navigator.of(context).pop();
     Navigator.of(context).pop();
   }
@@ -87,12 +85,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: const CustomAppBar(
         title: "Settings",
         showBackButton: true,
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
@@ -113,13 +109,83 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const EditProfileScreen(),
                   ),
                 ),
-
                 SettingsTile(
                   icon: Icons.language_rounded,
                   title: "Language",
                   trailingText: _selectedLanguage,
                   showDivider: false,
                   onTap: () => _openLanguageScreen(context),
+                ),
+              ],
+            ),
+
+            /// My Health
+            const SectionHeader(
+              title: "My Health",
+            ),
+
+            SettingsGroup(
+              children: [
+                SettingsTile(
+                  icon: Icons.assignment_outlined,
+                  title: "Assessment History",
+                  onTap: () => _navigate(
+                    context,
+                    const HealthHistoryScreen(
+                      type: HealthHistoryType.assessments,
+                    ),
+                  ),
+                ),
+                SettingsTile(
+                  icon: Icons.mood_outlined,
+                  title: "Mood History",
+                  onTap: () => _navigate(
+                    context,
+                    const HealthHistoryScreen(
+                      type: HealthHistoryType.mood,
+                    ),
+                  ),
+                ),
+                SettingsTile(
+                  icon: Icons.medical_information_outlined,
+                  title: "Symptom History",
+                  onTap: () => _navigate(
+                    context,
+                    const HealthHistoryScreen(
+                      type: HealthHistoryType.symptoms,
+                    ),
+                  ),
+                ),
+                SettingsTile(
+                  icon: Icons.water_drop_outlined,
+                  title: "Water Intake",
+                  onTap: () => _navigate(
+                    context,
+                    const HealthHistoryScreen(
+                      type: HealthHistoryType.water,
+                    ),
+                  ),
+                ),
+                SettingsTile(
+                  icon: Icons.medication_outlined,
+                  title: "Medication History",
+                  onTap: () => _navigate(
+                    context,
+                    const HealthHistoryScreen(
+                      type: HealthHistoryType.medications,
+                    ),
+                  ),
+                ),
+                SettingsTile(
+                  icon: Icons.self_improvement_outlined,
+                  title: "Wellbeing History",
+                  showDivider: false,
+                  onTap: () => _navigate(
+                    context,
+                    const HealthHistoryScreen(
+                      type: HealthHistoryType.wellbeing,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -159,7 +225,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const PrivacyPolicyScreen(),
                   ),
                 ),
-
                 SettingsTile(
                   icon: Icons.description_outlined,
                   title: "Terms of Service",
@@ -188,7 +253,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const HelpCenterScreen(),
                   ),
                 ),
-
                 SettingsTile(
                   icon: Icons.call_outlined,
                   title: "Contact Us",
