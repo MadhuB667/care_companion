@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/cards/support_card.dart';
 import '../settings/settings_screen.dart';
 
 class SelfExamGuideScreen extends StatelessWidget {
@@ -12,7 +14,7 @@ class SelfExamGuideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF9FA),
+      backgroundColor: AppColors.background,
       appBar: CustomAppBar(
         title: 'Breast Self-Awareness',
         showBackButton: true,
@@ -27,7 +29,12 @@ class SelfExamGuideScreen extends StatelessWidget {
         },
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screenPadding,
+          AppSpacing.sm,
+          AppSpacing.screenPadding,
+          AppSpacing.xl,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -36,7 +43,7 @@ class SelfExamGuideScreen extends StatelessWidget {
               style: AppTextStyles.pageTitle,
             ),
 
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.xs),
 
             const Text(
               'Breast self-awareness means knowing how your breasts '
@@ -47,7 +54,7 @@ class SelfExamGuideScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            _GuideStep(
+            const _GuideStep(
               number: '1',
               title: 'Look',
               description:
@@ -56,7 +63,7 @@ class SelfExamGuideScreen extends StatelessWidget {
                   'size, shape, skin appearance, or nipple position.',
             ),
 
-            _GuideStep(
+            const _GuideStep(
               number: '2',
               title: 'Become Familiar',
               description:
@@ -65,7 +72,7 @@ class SelfExamGuideScreen extends StatelessWidget {
                   'There is no single normal breast appearance or texture.',
             ),
 
-            _GuideStep(
+            const _GuideStep(
               number: '3',
               title: 'Notice Changes',
               description:
@@ -75,7 +82,7 @@ class SelfExamGuideScreen extends StatelessWidget {
                   'change that is unusual for you.',
             ),
 
-            _GuideStep(
+            const _GuideStep(
               number: '4',
               title: 'Get Medical Advice',
               description:
@@ -84,57 +91,30 @@ class SelfExamGuideScreen extends StatelessWidget {
                   'self-awareness to diagnose or rule out cancer.',
             ),
 
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.sm),
 
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFF1F4),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.15),
-                ),
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Important',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'Breast self-awareness is not a substitute for '
-                    'recommended screening or clinical evaluation. '
-                    'If you notice a new or unusual change, seek '
-                    'medical advice.',
-                    style: TextStyle(
-                      fontSize: 11,
-                      height: 1.5,
-                      color: Color(0xFF806F75),
-                    ),
-                  ),
-                ],
-              ),
+            const SupportCard(
+              icon: Icons.info_outline,
+              iconColor: AppColors.primary,
+              title: 'Important',
+              description:
+                  'Breast self-awareness is not a substitute for '
+                  'recommended screening or clinical evaluation. '
+                  'If you notice a new or unusual change, seek '
+                  'medical advice.',
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
-            const Center(
+            Center(
               child: Text(
                 'This guide is for health awareness and education only. '
                 'It does not provide a medical diagnosis.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 9,
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                  fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: Color(0xFF9B707D),
-                  height: 1.4,
                 ),
               ),
             ),
@@ -165,8 +145,11 @@ class _GuideStep extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
+        border: Border.all(
+          color: AppColors.border,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.035),
@@ -182,16 +165,14 @@ class _GuideStep extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: const BoxDecoration(
-              color: Color(0xFF55CFC7),
+              color: AppColors.secondary,
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
             child: Text(
               number,
-              style: const TextStyle(
+              style: AppTextStyles.cardTitle.copyWith(
                 color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
               ),
             ),
           ),
@@ -204,20 +185,12 @@ class _GuideStep extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFFAA4866),
-                  ),
+                  style: AppTextStyles.cardTitle,
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
                   description,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    height: 1.5,
-                    color: Color(0xFF806F75),
-                  ),
+                  style: AppTextStyles.body,
                 ),
               ],
             ),
