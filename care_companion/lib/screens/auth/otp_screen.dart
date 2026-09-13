@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/constants/app_text_styles.dart';
 import '../../services/auth_service.dart';
+import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/common/custom_text_field.dart';
 import 'profile_setup_screen.dart';
 
 class OtpScreen extends StatefulWidget {
@@ -59,6 +65,7 @@ class _OtpScreenState extends State<OtpScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please enter a valid 6-digit OTP'),
+          backgroundColor: AppColors.error,
         ),
       );
 
@@ -91,6 +98,7 @@ class _OtpScreenState extends State<OtpScreen> {
           content: Text(
             e.toString().replaceFirst('Exception: ', ''),
           ),
+          backgroundColor: AppColors.error,
         ),
       );
     } finally {
@@ -133,6 +141,7 @@ class _OtpScreenState extends State<OtpScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(message),
+              backgroundColor: AppColors.error,
             ),
           );
         },
@@ -145,6 +154,7 @@ class _OtpScreenState extends State<OtpScreen> {
           content: Text(
             e.toString().replaceFirst('Exception: ', ''),
           ),
+          backgroundColor: AppColors.error,
         ),
       );
     } finally {
@@ -159,22 +169,26 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
+      appBar: const CustomAppBar(
+        title: 'OTP Verification',
+        showBackButton: true,
+      ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(height: 40),
+              const SizedBox(height: AppSpacing.md),
 
               // ICON
               Container(
-                width: 100,
-                height: 100,
+                width: 90,
+                height: 90,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFDF1F4),
-                  borderRadius: BorderRadius.circular(28),
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.05),
@@ -183,141 +197,83 @@ class _OtpScreenState extends State<OtpScreen> {
                   ],
                 ),
                 child: const Icon(
-                  Icons.lock,
-                  color: Color(0xFF964261),
-                  size: 50,
+                  Icons.lock_rounded,
+                  color: AppColors.primary,
+                  size: 45,
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: AppSpacing.xl),
 
-              // TITLE
+              // TITLE & SUBTITLE
               const Text(
                 'OTP Verification',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF964261),
-                ),
+                style: AppTextStyles.sectionTitle,
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpacing.xs),
 
               Text(
-                'Enter the verification code sent to\n'
-                '${widget.phoneNumber}',
+                'Enter the verification code sent to\n${widget.phoneNumber}',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: Colors.black54,
-                  height: 1.5,
-                ),
+                style: AppTextStyles.body,
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.lg),
 
               // DEMO OTP INFORMATION
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF6F8),
+                  color: AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: const Color(0xFFEADADF),
+                    color: AppColors.border,
                   ),
                 ),
                 child: const Text(
                   'Demo mode: use OTP 123456',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Color(0xFF964261),
+                    color: AppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: AppSpacing.xl),
 
               // OTP INPUT
-              TextField(
+              CustomTextField(
                 controller: _otpController,
+                hintText: '000000',
+                labelText: '6-digit OTP',
+                prefixIcon: Icons.lock_outline_rounded,
                 keyboardType: TextInputType.number,
                 maxLength: 6,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 8,
-                ),
-                decoration: InputDecoration(
-                  hintText: '000000',
-                  counterText: '',
-                  filled: true,
-                  fillColor: const Color(0xFFFFF6F8),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: const BorderSide(
-                      color: Color(0xFFEADADF),
-                    ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: const BorderSide(
-                      color: Color(0xFFEADADF),
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: const BorderSide(
-                      color: Color(0xFF964261),
-                      width: 2,
-                    ),
-                  ),
-                ),
+                textInputAction: TextInputAction.done,
+                enabled: !_isVerifying,
               ),
 
-              const SizedBox(height: 35),
+              const SizedBox(height: AppSpacing.xl),
 
               // VERIFY BUTTON
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _isVerifying ? null : _verifyOtp,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF964261),
-                    disabledBackgroundColor: Colors.grey.shade400,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 18,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  child: _isVerifying
-                      ? const SizedBox(
-                          height: 22,
-                          width: 22,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(
-                              Colors.white,
-                            ),
-                          ),
-                        )
-                      : const Text(
-                          'Verify Code',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
+              _isVerifying
+                  ? const SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
                         ),
-                ),
-              ),
+                      ),
+                    )
+                  : PrimaryGradientButton(
+                      text: 'Verify Code',
+                      onPressed: _verifyOtp,
+                    ),
 
-              const SizedBox(height: 25),
+              const SizedBox(height: AppSpacing.lg),
 
               // RESEND
               if (_isResending)
@@ -326,7 +282,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   width: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Color(0xFF006A63),
+                    color: AppColors.primary,
                   ),
                 )
               else
@@ -339,30 +295,30 @@ class _OtpScreenState extends State<OtpScreen> {
                         : 'Resend Code',
                     style: TextStyle(
                       color: _resendCountdown == 0
-                          ? const Color(0xFF006A63)
-                          : Colors.grey,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                          ? AppColors.primary
+                          : AppColors.textSecondary,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
 
-              const Spacer(),
+              const SizedBox(height: AppSpacing.xxl),
 
               const Text(
                 'Secure verification helps keep your account protected.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.black45,
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.md),
             ],
           ),
         ),
       ),
     );
   }
-}
+}

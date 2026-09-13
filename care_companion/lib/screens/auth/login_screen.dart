@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/constants/app_text_styles.dart';
 import '../../services/auth_service.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/common/custom_text_field.dart';
 import '../home/main_navigation_screen.dart';
 import 'otp_screen.dart';
 
@@ -121,7 +126,7 @@ class _LoginScreenState extends State<LoginScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: AppColors.error,
       ),
     );
   }
@@ -129,238 +134,160 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(height: 50),
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: AppSpacing.xl),
 
-                // LOGO / ICON
-                Container(
-                  width: 110,
-                  height: 110,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFDF1F4),
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
+              // LOGO / ICON
+              Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.favorite_rounded,
+                  color: AppColors.primary,
+                  size: 50,
+                ),
+              ),
+
+              const SizedBox(height: AppSpacing.xl),
+
+              // TITLE & SUBTITLE
+              const Text(
+                'Welcome to CareCompanion',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.pageTitle,
+              ),
+
+              const SizedBox(height: AppSpacing.sm),
+
+              const Text(
+                'Your trusted companion for breast health awareness, '
+                'guidance and support.',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.body,
+              ),
+
+              const SizedBox(height: AppSpacing.xxl),
+
+              // PHONE INPUT
+              CustomTextField(
+                controller: _phoneController,
+                labelText: 'Mobile Number',
+                hintText: 'Enter 10-digit mobile number',
+                prefixIcon: Icons.phone_android_rounded,
+                keyboardType: TextInputType.phone,
+                maxLength: 10,
+                textInputAction: TextInputAction.done,
+                enabled: !_isLoading,
+              ),
+
+              const SizedBox(height: AppSpacing.xl),
+
+              // SEND OTP BUTTON
+              _isLoading
+                  ? const SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
+                        ),
                       ),
-                    ],
+                    )
+                  : PrimaryGradientButton(
+                      text: 'Send OTP',
+                      onPressed: _sendOtp,
+                    ),
+
+              const SizedBox(height: AppSpacing.xl),
+
+              // PRIVACY / SECURITY MESSAGE
+              const Text(
+                'By continuing, you agree to use CareCompanion '
+                'for health awareness and support.',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.body,
+              ),
+
+              const SizedBox(height: AppSpacing.sm),
+
+              const Text(
+                'Your information is handled securely.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+
+              const SizedBox(height: AppSpacing.lg),
+
+              // DEVELOPMENT DEMO LOGIN
+              OutlinedButton(
+                onPressed: _isLoading ? null : _skipLoginForDemo,
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.sm,
                   ),
-                  child: const Icon(
-                    Icons.favorite,
-                    color: Color(0xFF964261),
-                    size: 55,
+                  side: const BorderSide(
+                    color: AppColors.border,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-
-                const SizedBox(height: 35),
-
-                // TITLE
-                const Text(
-                  'Welcome to CareCompanion',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF964261),
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-
-                const Text(
-                  'Your trusted companion for breast health awareness, '
-                  'guidance and support.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black54,
-                    height: 1.5,
-                  ),
-                ),
-
-                const SizedBox(height: 55),
-
-                // PHONE LABEL
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Mobile Number',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 10),
-
-                // PHONE INPUT
-                TextField(
-                  controller: _phoneController,
-                  keyboardType: TextInputType.phone,
-                  maxLength: 10,
-                  decoration: InputDecoration(
-                    prefixText: '+91 ',
-                    prefixStyle: const TextStyle(
-                      fontSize: 16,
-                      color: Colors.black87,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    hintText: 'Enter 10-digit mobile number',
-                    counterText: '',
-                    filled: true,
-                    fillColor: const Color(0xFFFFF6F8),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(20),
-                      borderSide: const BorderSide(
-                        color: Color(0xFFEADADF),
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(20),
-                      borderSide: const BorderSide(
-                        color: Color(0xFFEADADF),
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(20),
-                      borderSide: const BorderSide(
-                        color: Color(0xFF964261),
-                        width: 2,
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 35),
-
-                // SEND OTP BUTTON
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _isLoading ? null : _sendOtp,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF964261),
-                      disabledBackgroundColor: Colors.grey.shade400,
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 18,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                    ),
-                    child: _isLoading
-                        ? const SizedBox(
-                            height: 22,
-                            width: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor:
-                                  AlwaysStoppedAnimation<Color>(
-                                Colors.white,
-                              ),
-                            ),
-                          )
-                        : const Text(
-                            'Send OTP',
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                  ),
-                ),
-
-                const SizedBox(height: 30),
-
-                // PRIVACY / SECURITY MESSAGE
-                const Text(
-                  'By continuing, you agree to use CareCompanion '
-                  'for health awareness and support.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.black45,
-                    height: 1.5,
-                  ),
-                ),
-
-                const SizedBox(height: 30),
-
-                const Text(
-                  'Your information is handled securely.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.black45,
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                // DEVELOPMENT DEMO LOGIN
-                OutlinedButton(
-                  onPressed:
-                      _isLoading ? null : _skipLoginForDemo,
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 12,
-                    ),
-                    side: const BorderSide(
-                      color: Color(0xFFEADADF),
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: _isLoading
-                      ? const SizedBox(
-                          height: 18,
-                          width: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(
-                              Color(0xFF964261),
-                            ),
-                          ),
-                        )
-                      : const Text(
-                          'Skip Login (Demo)',
-                          style: TextStyle(
-                            color: Color(0xFF964261),
-                            fontWeight: FontWeight.w600,
+                child: _isLoading
+                    ? const SizedBox(
+                        height: 18,
+                        width: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            AppColors.primary,
                           ),
                         ),
-                ),
+                      )
+                    : const Text(
+                        'Skip Login (Demo)',
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+              ),
 
-                const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.xs),
 
-                const Text(
-                  'Demo mode — available during development',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: Colors.black45,
-                  ),
+              const Text(
+                'Demo mode — available during development',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: AppColors.textSecondary,
                 ),
-              ],
-            ),
+              ),
+
+              const SizedBox(height: AppSpacing.md),
+            ],
           ),
         ),
       ),
     );
   }
-}
+}
