@@ -21,6 +21,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _ageController = TextEditingController();
   final _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+
   final ImagePicker _imagePicker = ImagePicker();
 
   String? _selectedBloodGroup;
@@ -97,7 +98,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
     final storage = Supabase.instance.client.storage;
 
-    await storage.from('profile-images').uploadBinary(
+    // IMPORTANT:
+    // The actual Supabase Storage bucket is "profile_images".
+    await storage.from('profile_images').uploadBinary(
       filePath,
       bytes,
       fileOptions: FileOptions(
@@ -106,8 +109,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       ),
     );
 
-    // Store the Supabase Storage path in the existing
-    // profile_image_path column.
     await Supabase.instance.client.from('profiles').update({
       'profile_image_path': filePath,
     }).eq('id', uid);
@@ -161,6 +162,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           'Location permission was not granted.',
           isError: true,
         );
+
         return;
       }
 
@@ -171,8 +173,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         return;
       }
 
-      // Confirm that location access actually works.
-      // Exact coordinates are NOT stored.
+      // Confirm location access works.
+      // Exact coordinates are not stored.
       await Geolocator.getCurrentPosition();
 
       if (!mounted) return;
@@ -292,7 +294,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     try {
       final user = Supabase.instance.client.auth.currentUser;
 
-      // Profile setup requires an authenticated Supabase session.
       if (user == null) {
         throw Exception(
           'No authenticated user found. Please return to login and try again.',
@@ -314,7 +315,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       );
 
       // Save only the location preference.
-      // Exact coordinates are intentionally NOT stored.
+      // Exact coordinates are intentionally not stored.
       await firestoreService.saveUserPreferences(
         uid: uid,
         locationEnabled: _locationEnabled,
@@ -360,7 +361,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Failed to save profile: ${e.toString().replaceFirst('Exception: ', '')}',
+            'Failed to save profile: '
+            '${e.toString().replaceFirst('Exception: ', '')}',
           ),
           backgroundColor: AppColors.error,
         ),
@@ -564,8 +566,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     Row(
                       children: [
                         IconButton(
-                          onPressed: () =>
-                              Navigator.pop(context),
+                          onPressed: () => Navigator.pop(context),
                           icon: const Icon(
                             Icons.arrow_back,
                             color: AppColors.primary,
@@ -607,8 +608,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     // PROFILE PHOTO
                     Center(
                       child: ProfileAvatarPicker(
-                        selectedImage:
-                            _selectedProfileImage,
+                        selectedImage: _selectedProfileImage,
                         onTap: _pickProfilePhoto,
                       ),
                     ),
@@ -661,9 +661,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                 CrossAxisAlignment.start,
                             children: [
                               _buildLabel('AGE *'),
-
                               const SizedBox(height: 10),
-
                               _buildTextFormField(
                                 controller: _ageController,
                                 hint: 'Years',
@@ -691,20 +689,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             ],
                           ),
                         ),
-
                         const SizedBox(width: 16),
-
                         Expanded(
                           child: Column(
                             crossAxisAlignment:
                                 CrossAxisAlignment.start,
                             children: [
-                              _buildLabel(
-                                'BLOOD GROUP *',
-                              ),
-
+                              _buildLabel('BLOOD GROUP *'),
                               const SizedBox(height: 10),
-
                               _buildBloodGroupDropdown(),
                             ],
                           ),
@@ -752,8 +744,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFF0F2),
-                        borderRadius:
-                            BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(24),
                         border: Border.all(
                           color: const Color(0xFFF4B6C2),
                         ),
@@ -775,8 +766,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                 Text(
                                   'Your data is secure',
                                   style: TextStyle(
-                                    fontWeight:
-                                        FontWeight.bold,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 SizedBox(height: 6),
@@ -800,7 +790,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 ),
               ),
 
-              // COMPLETE SETUP
+              // COMPLETE SETUP BUTTON
               Positioned(
                 left: 24,
                 right: 24,
@@ -818,16 +808,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         vertical: 20,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(22),
+                        borderRadius: BorderRadius.circular(22),
                       ),
                     ),
                     child: _isSaving
                         ? const SizedBox(
                             height: 24,
                             width: 24,
-                            child:
-                                CircularProgressIndicator(
+                            child: CircularProgressIndicator(
                               color: Colors.white,
                               strokeWidth: 2.5,
                             ),
@@ -868,8 +856,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         ],
       ),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
@@ -878,8 +865,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 height: 50,
                 decoration: BoxDecoration(
                   color: const Color(0xFFFDF1F4),
-                  borderRadius:
-                      BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
                   _locationEnabled
@@ -895,8 +881,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
               const Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Location Permissions',
@@ -938,35 +923,29 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             width: double.infinity,
             child: ElevatedButton(
               onPressed:
-                  _locationLoading ||
-                          _locationEnabled
+                  _locationLoading || _locationEnabled
                       ? null
                       : _enableLocation,
               style: ElevatedButton.styleFrom(
-                backgroundColor:
-                    const Color(0xFF006A63),
+                backgroundColor: const Color(0xFF006A63),
                 disabledBackgroundColor:
                     _locationEnabled
                         ? const Color(0xFF006A63)
                             .withValues(alpha: 0.35)
                         : const Color(0xFF006A63)
                             .withValues(alpha: 0.5),
-                padding:
-                    const EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   vertical: 18,
                 ),
-                shape:
-                    RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(18),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
                 ),
               ),
               child: _locationLoading
                   ? const SizedBox(
                       height: 23,
                       width: 23,
-                      child:
-                          CircularProgressIndicator(
+                      child: CircularProgressIndicator(
                         color: Colors.white,
                         strokeWidth: 2.5,
                       ),
@@ -978,8 +957,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       style: const TextStyle(
                         fontSize: 18,
                         color: Colors.white,
-                        fontWeight:
-                            FontWeight.w600,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
             ),
@@ -1036,15 +1014,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             color: Colors.redAccent,
           ),
         ),
-        focusedErrorBorder:
-            OutlineInputBorder(
+        focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(
+        contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 18,
         ),
@@ -1062,28 +1038,24 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
-        enabledBorder:
-            OutlineInputBorder(
+        enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
-        focusedBorder:
-            OutlineInputBorder(
+        focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: AppColors.primary,
             width: 1.5,
           ),
         ),
-        errorBorder:
-            OutlineInputBorder(
+        errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(
+        contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 4,
         ),
