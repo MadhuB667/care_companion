@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/constants/app_text_styles.dart';
+import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/cards/support_card.dart';
 import '../settings/settings_screen.dart';
 
 class TherapistScreen extends StatelessWidget {
@@ -8,257 +14,123 @@ class TherapistScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF9FA),
-
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18,
-            color: Colors.black87,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text(
-          "Professional Care",
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
-          ),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(
-              Icons.account_circle_outlined,
-              color: Colors.black87,
+      backgroundColor: AppColors.background,
+      appBar: CustomAppBar(
+        title: "Professional Care",
+        showBackButton: true,
+        showProfile: true,
+        onProfilePressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const SettingsScreen(),
             ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const SettingsScreen(),
-                ),
-              );
-            },
-          ),
-        ],
+          );
+        },
       ),
-
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screenPadding,
+          AppSpacing.sm,
+          AppSpacing.screenPadding,
+          AppSpacing.xl,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
               "Find a Therapist",
-              style: TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.bold,
-              ),
+              style: AppTextStyles.pageTitle,
             ),
 
-            const SizedBox(height: 7),
+            const SizedBox(height: AppSpacing.xs),
 
             const Text(
               "Connect with qualified mental health professionals "
               "who can provide support tailored to your needs.",
-              style: TextStyle(
-                fontSize: 12,
-                color: Color(0xFF9A7A83),
-                height: 1.5,
-              ),
+              style: AppTextStyles.body,
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: AppSpacing.lg),
 
             // SUPPORT NOTE
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE7F7F5),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.verified_user_outlined,
-                    color: Color(0xFF00877D),
-                    size: 23,
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      "Professional support can help when anxiety, "
-                      "stress, or difficult emotions become hard to manage.",
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Color(0xFF5D7773),
-                        height: 1.5,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            const SupportCard(
+              icon: Icons.verified_user_outlined,
+              iconColor: AppColors.secondary,
+              title: "Professional Support",
+              description:
+                  "Professional support can help when anxiety, "
+                  "stress, or difficult emotions become hard to manage.",
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: AppSpacing.sectionSpacing),
 
             const Text(
               "What you can look for",
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTextStyles.sectionTitle,
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.sm),
 
-            _CareOption(
+            const SupportCard(
               icon: Icons.psychology_outlined,
+              iconColor: AppColors.primary,
               title: "Anxiety & Stress",
               description:
                   "Support for managing anxiety, stress, and overwhelming thoughts.",
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.xs),
 
-            _CareOption(
+            const SupportCard(
               icon: Icons.favorite_outline,
+              iconColor: AppColors.primary,
               title: "Emotional Support",
               description:
                   "A safe space to talk through difficult emotions and experiences.",
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.xs),
 
-            _CareOption(
+            const SupportCard(
               icon: Icons.health_and_safety_outlined,
+              iconColor: AppColors.primary,
               title: "Cancer-related Support",
               description:
                   "Emotional support for people and families affected by cancer.",
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.sectionSpacing),
 
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        "Therapist matching will be connected soon.",
-                      ),
+            PrimaryGradientButton(
+              text: "Find a Therapist",
+              icon: Icons.search,
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      "Therapist matching will be connected soon.",
                     ),
-                  );
-                },
-                icon: const Icon(Icons.search),
-                label: const Text(
-                  "Find a Therapist",
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
                   ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00877D),
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-              ),
+                );
+              },
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.lg),
 
-            const Center(
+            Center(
               child: Text(
                 "This platform does not provide medical\ndiagnosis.",
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 9,
+                style: AppTextStyles.body.copyWith(
+                  fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: Color(0xFF9B707D),
-                  height: 1.4,
+                  color: AppColors.textSecondary,
                 ),
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _CareOption extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String description;
-
-  const _CareOption({
-    required this.icon,
-    required this.title,
-    required this.description,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: const BoxDecoration(
-              color: Color(0xFFFFEEF3),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              icon,
-              color: const Color(0xFFFF7FA8),
-              size: 21,
-            ),
-          ),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  description,
-                  style: const TextStyle(
-                    fontSize: 9,
-                    color: Color(0xFF8D7A81),
-                    height: 1.4,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
