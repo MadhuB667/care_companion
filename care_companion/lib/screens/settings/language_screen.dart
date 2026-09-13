@@ -3,12 +3,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../core/localization/app_localizations.dart';
+import '../../main.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
-import '../../main.dart';
+import '../../widgets/cards/support_card.dart';
+import '../../widgets/settings/settings_group.dart';
 
 class LanguageScreen extends StatefulWidget {
   const LanguageScreen({super.key});
@@ -138,7 +141,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
       'Kannada': 'ಕನ್ನಡ',
       'Malayalam': 'മലയാളം',
       'Bengali': 'বাংলা',
-      'Marathi': 'मराठी',
+      'Marathi': 'మరాठी',
       'Gujarati': 'ગુજરાતી',
       'Punjabi': 'ਪੰਜਾਬੀ',
       'Urdu': 'اردو',
@@ -201,7 +204,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text(
             'Language preference could not be saved.',
           ),
@@ -242,80 +245,38 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     localizations.chooseYourLanguage,
                     style: AppTextStyles.sectionTitle,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     localizations.languageDescription,
                     style: AppTextStyles.body,
                   ),
-                  const SizedBox(height: 24),
-                  Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: AppColors.border,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.04),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
+                  const SizedBox(height: AppSpacing.xl),
+                  SettingsGroup(
+                    children: [
+                      for (int i = 0; i < _languages.length; i++) ...[
+                        _buildLanguageTile(
+                          context,
+                          _languages[i],
                         ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        for (int i = 0; i < _languages.length; i++) ...[
-                          _buildLanguageTile(
-                            context,
-                            _languages[i],
+                        if (i != _languages.length - 1)
+                          const Divider(
+                            height: 1,
+                            color: AppColors.border,
+                            indent: 20,
+                            endIndent: 20,
                           ),
-                          if (i != _languages.length - 1)
-                            const Divider(
-                              height: 1,
-                              color: AppColors.border,
-                              indent: 20,
-                              endIndent: 20,
-                            ),
-                        ],
                       ],
-                    ),
+                    ],
                   ),
-                  const SizedBox(height: 24),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF0F2),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: const Color(0xFFF4B6C2),
-                      ),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(
-                          Icons.translate_rounded,
-                          color: AppColors.primary,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            localizations.languageSavedInfo,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: AppColors.textSecondary,
-                              height: 1.5,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  const SizedBox(height: AppSpacing.xl),
+                  SupportCard(
+                    icon: Icons.translate_rounded,
+                    iconColor: AppColors.primary,
+                    title: 'Language Preference',
+                    description: localizations.languageSavedInfo,
                   ),
                   if (_isSaving) ...[
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSpacing.lg),
                     const Center(
                       child: SizedBox(
                         width: 20,
@@ -340,14 +301,12 @@ class _LanguageScreenState extends State<LanguageScreen> {
     final isSelected = _selectedLanguage == language;
 
     return InkWell(
-      onTap: _isSaving
-          ? null
-          : () => _selectLanguage(language),
-      borderRadius: BorderRadius.circular(20),
+      onTap: _isSaving ? null : () => _selectLanguage(language),
+      borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 18,
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.md,
         ),
         child: Row(
           children: [
@@ -356,7 +315,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
               height: 44,
               decoration: BoxDecoration(
                 color: isSelected
-                    ? const Color(0xFFFDF1F4)
+                    ? AppColors.primary.withValues(alpha: 0.1)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(14),
               ),
@@ -367,12 +326,11 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     : AppColors.textSecondary,
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
                 _nativeLanguageName(language),
-                style: TextStyle(
-                  fontSize: 16,
+                style: AppTextStyles.body.copyWith(
                   fontWeight:
                       isSelected ? FontWeight.w600 : FontWeight.w500,
                   color: AppColors.textPrimary,

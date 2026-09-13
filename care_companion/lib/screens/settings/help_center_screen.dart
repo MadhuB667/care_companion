@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
@@ -23,14 +24,14 @@ class HelpCenterScreen extends StatelessWidget {
           children: [
             _buildWelcomeCard(),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xl),
 
             const Text(
               'Frequently Asked Questions',
               style: AppTextStyles.sectionTitle,
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.sm),
 
             _buildFaq(
               question: 'What is CareCompanion?',
@@ -98,15 +99,15 @@ class HelpCenterScreen extends StatelessWidget {
                   'Open Settings from your profile icon and select Logout. You will be asked to confirm before your session is ended.',
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xl),
 
             _buildEmergencyCard(),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xl),
 
             _buildContactCard(context),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xxl),
           ],
         ),
       ),
@@ -126,7 +127,7 @@ class HelpCenterScreen extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -136,7 +137,7 @@ class HelpCenterScreen extends StatelessWidget {
             color: Colors.white,
             size: 38,
           ),
-          SizedBox(width: 16),
+          SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,11 +146,11 @@ class HelpCenterScreen extends StatelessWidget {
                   'How can we help?',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 23,
+                    fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 8),
+                SizedBox(height: AppSpacing.xs),
                 Text(
                   'Find answers to common questions about CareCompanion and its features.',
                   style: TextStyle(
@@ -171,10 +172,10 @@ class HelpCenterScreen extends StatelessWidget {
     required String answer,
   }) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
@@ -185,21 +186,20 @@ class HelpCenterScreen extends StatelessWidget {
         ),
         child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(
-            horizontal: 18,
-            vertical: 4,
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.xs,
           ),
           childrenPadding: const EdgeInsets.fromLTRB(
-            18,
+            AppSpacing.md,
             0,
-            18,
-            18,
+            AppSpacing.md,
+            AppSpacing.md,
           ),
           iconColor: AppColors.primary,
           collapsedIconColor: AppColors.textSecondary,
           title: Text(
             question,
-            style: const TextStyle(
-              fontSize: 15,
+            style: AppTextStyles.body.copyWith(
               fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
             ),
@@ -209,9 +209,7 @@ class HelpCenterScreen extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 answer,
-                style: AppTextStyles.body.copyWith(
-                  height: 1.55,
-                ),
+                style: AppTextStyles.body,
               ),
             ),
           ],
@@ -225,10 +223,10 @@ class HelpCenterScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF0F2),
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.error.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
-          color: const Color(0xFFF4B6C2),
+          color: AppColors.error.withValues(alpha: 0.20),
         ),
       ),
       child: const Row(
@@ -239,7 +237,7 @@ class HelpCenterScreen extends StatelessWidget {
             color: AppColors.error,
             size: 28,
           ),
-          SizedBox(width: 14),
+          SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,7 +250,7 @@ class HelpCenterScreen extends StatelessWidget {
                     color: AppColors.textPrimary,
                   ),
                 ),
-                SizedBox(height: 6),
+                SizedBox(height: AppSpacing.xs),
                 Text(
                   'CareCompanion is not an emergency medical service. Contact your local emergency service or go to the nearest emergency department when immediate medical attention is required.',
                   style: TextStyle(
@@ -275,7 +273,7 @@ class HelpCenterScreen extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
@@ -287,25 +285,19 @@ class HelpCenterScreen extends StatelessWidget {
             color: AppColors.primary,
             size: 30,
           ),
-
-          const SizedBox(height: 12),
-
+          const SizedBox(height: AppSpacing.sm),
           const Text(
             'Still need help?',
             style: AppTextStyles.cardTitle,
             textAlign: TextAlign.center,
           ),
-
-          const SizedBox(height: 6),
-
+          const SizedBox(height: AppSpacing.xs),
           const Text(
             'Visit Contact Us in Settings if you have questions or need additional support.',
             textAlign: TextAlign.center,
             style: AppTextStyles.body,
           ),
-
-          const SizedBox(height: 16),
-
+          const SizedBox(height: AppSpacing.md),
           OutlinedButton(
             onPressed: () {
               Navigator.pop(context);
@@ -316,8 +308,8 @@ class HelpCenterScreen extends StatelessWidget {
                 color: AppColors.primary,
               ),
               padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 12,
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
               ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),

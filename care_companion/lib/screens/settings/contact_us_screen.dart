@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
@@ -94,12 +95,10 @@ class ContactUsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
       appBar: const CustomAppBar(
         title: 'Contact Us',
         showBackButton: true,
       ),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -122,7 +121,7 @@ class ContactUsScreen extends StatelessWidget {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppConstants.cardRadius),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,20 +139,16 @@ class ContactUsScreen extends StatelessWidget {
                         size: 28,
                       ),
                     ),
-
                     const SizedBox(height: AppSpacing.md),
-
                     const Text(
                       'We’re here to help',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 24,
+                        fontSize: 22,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-
                     const SizedBox(height: AppSpacing.sm),
-
                     Text(
                       'Have a question, feedback, or privacy concern? '
                       'Reach out to the CareCompanion support team.',
@@ -253,7 +248,7 @@ class ContactUsScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(AppConstants.cardRadius),
                   border: Border.all(
                     color: AppColors.border,
                   ),
@@ -274,25 +269,22 @@ class ContactUsScreen extends StatelessWidget {
                         color: AppColors.primary,
                       ),
                     ),
-
                     const SizedBox(width: AppSpacing.md),
-
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Email us',
-                            style: TextStyle(
+                            style: AppTextStyles.body.copyWith(
                               fontSize: 13,
                               color: AppColors.textSecondary,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: AppSpacing.xs),
                           Text(
                             'support@carecompanion.app',
-                            style: TextStyle(
-                              fontSize: 15,
+                            style: AppTextStyles.body.copyWith(
                               fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
                             ),
@@ -300,7 +292,6 @@ class ContactUsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-
                     IconButton(
                       tooltip: 'Copy email',
                       onPressed: () {
@@ -328,7 +319,7 @@ class ContactUsScreen extends StatelessWidget {
                   color: AppColors.error.withValues(
                     alpha: 0.08,
                   ),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(AppConstants.cardRadius),
                   border: Border.all(
                     color: AppColors.error.withValues(
                       alpha: 0.20,
@@ -343,33 +334,23 @@ class ContactUsScreen extends StatelessWidget {
                       color: AppColors.error,
                       size: 26,
                     ),
-
                     const SizedBox(width: AppSpacing.md),
-
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Need immediate help?',
-                            style: TextStyle(
+                            style: AppTextStyles.cardTitle.copyWith(
                               color: AppColors.textPrimary,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
                             ),
                           ),
-
-                          SizedBox(height: 6),
-
+                          const SizedBox(height: AppSpacing.xs),
                           Text(
                             'If you are experiencing a medical emergency '
                             'or are in immediate danger, contact local '
                             'emergency services or seek urgent medical care.',
-                            style: TextStyle(
-                              color: AppColors.textSecondary,
-                              fontSize: 13,
-                              height: 1.45,
-                            ),
+                            style: AppTextStyles.body,
                           ),
                         ],
                       ),
@@ -408,10 +389,8 @@ class ContactUsScreen extends StatelessWidget {
                     'and support resources. It does not replace '
                     'professional medical or mental health care.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
+                    style: AppTextStyles.body.copyWith(
                       fontSize: 12,
-                      height: 1.5,
                     ),
                   ),
                 ),
@@ -452,7 +431,7 @@ class _ContactCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
@@ -477,17 +456,11 @@ class _ContactCard extends StatelessWidget {
                   size: 24,
                 ),
               ),
-
               const SizedBox(width: AppSpacing.md),
-
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
+                  style: AppTextStyles.cardTitle,
                 ),
               ),
             ],
@@ -497,11 +470,7 @@ class _ContactCard extends StatelessWidget {
 
           Text(
             description,
-            style: const TextStyle(
-              fontSize: 13,
-              height: 1.45,
-              color: AppColors.textSecondary,
-            ),
+            style: AppTextStyles.body,
           ),
 
           const SizedBox(height: AppSpacing.md),
