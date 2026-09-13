@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
@@ -26,6 +27,7 @@ class BreastCancerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: CustomAppBar(
         title: 'Resources',
         showBackButton: true,
@@ -43,7 +45,12 @@ class BreastCancerScreen extends StatelessWidget {
         },
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screenPadding,
+          AppSpacing.sm,
+          AppSpacing.screenPadding,
+          AppSpacing.xl,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -51,7 +58,7 @@ class BreastCancerScreen extends StatelessWidget {
               'Awareness & Care',
               style: AppTextStyles.pageTitle,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.xs),
             const Text(
               'Early detection, prevention, treatment guidance, '
               'survivorship resources, and emotional support for '
@@ -63,11 +70,19 @@ class BreastCancerScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF7FA),
-                borderRadius: BorderRadius.circular(24),
+                color: AppColors.surface,
+                borderRadius:
+                    BorderRadius.circular(AppConstants.cardRadius),
                 border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.15),
+                  color: AppColors.border,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
               child: Stack(
                 children: [
@@ -85,16 +100,16 @@ class BreastCancerScreen extends StatelessWidget {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
+                          horizontal: AppSpacing.xs,
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Text(
+                        child: Text(
                           'BREAST HEALTH ASSESSMENT',
-                          style: TextStyle(
+                          style: AppTextStyles.body.copyWith(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                             color: AppColors.primary,
@@ -106,7 +121,7 @@ class BreastCancerScreen extends StatelessWidget {
                         'Understand Your Breast Health',
                         style: AppTextStyles.pageTitle,
                       ),
-                      const SizedBox(height: AppSpacing.sm),
+                      const SizedBox(height: AppSpacing.xs),
                       const Text(
                         'Answer a few questions about your breast health, '
                         'personal history, family history, and screening. '
@@ -138,7 +153,13 @@ class BreastCancerScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.xl),
 
-            GestureDetector(
+            SupportCard(
+              icon: Icons.shield,
+              iconColor: AppColors.primary,
+              title: 'Prevention & Awareness',
+              description:
+                  'Educational tools for breast health awareness, '
+                  'screening, self-awareness, and healthy lifestyle habits.',
               onTap: () {
                 Navigator.push(
                   context,
@@ -148,17 +169,9 @@ class BreastCancerScreen extends StatelessWidget {
                   ),
                 );
               },
-              child: const SupportCard(
-                icon: Icons.shield,
-                iconColor: AppColors.primary,
-                title: 'Prevention & Awareness',
-                description:
-                    'Educational tools for breast health awareness, '
-                    'screening, self-awareness, and healthy lifestyle habits.',
-              ),
             ),
 
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
 
             TreatmentCard(
               imagePath: 'assets/images/treatment.jpg',
@@ -179,9 +192,15 @@ class BreastCancerScreen extends StatelessWidget {
               },
             ),
 
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
 
-            GestureDetector(
+            SupportCard(
+              icon: Icons.favorite,
+              iconColor: AppColors.primary,
+              title: 'Survivorship',
+              description:
+                  'Support for rebuilding confidence, lifestyle recovery, '
+                  'long-term monitoring, and emotional care.',
               onTap: () {
                 Navigator.push(
                   context,
@@ -192,31 +211,21 @@ class BreastCancerScreen extends StatelessWidget {
                   ),
                 );
               },
-              child: const SupportCard(
-                icon: Icons.favorite,
-                iconColor: AppColors.primary,
-                title: 'Survivorship',
-                description:
-                    'Support for rebuilding confidence, lifestyle recovery, '
-                    'long-term monitoring, and emotional care.',
-              ),
             ),
 
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
 
-            GestureDetector(
+            SupportCard(
+              icon: Icons.psychology,
+              iconColor: AppColors.primary,
+              title: 'Mental Wellbeing',
+              description:
+                  'Emotional support resources, stress management tools, '
+                  'guided breathing exercises, and mental wellbeing guidance '
+                  'throughout recovery.',
               onTap: () {
                 onNavigate?.call(2);
               },
-              child: const SupportCard(
-                icon: Icons.psychology,
-                iconColor: AppColors.primary,
-                title: 'Mental Wellbeing',
-                description:
-                    'Emotional support resources, stress management tools, '
-                    'guided breathing exercises, and mental wellbeing guidance '
-                    'throughout recovery.',
-              ),
             ),
 
             const SizedBox(height: AppSpacing.xl),
