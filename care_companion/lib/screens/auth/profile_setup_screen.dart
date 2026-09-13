@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
@@ -21,7 +22,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _ageController = TextEditingController();
   final _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-
   final ImagePicker _imagePicker = ImagePicker();
 
   String? _selectedBloodGroup;
@@ -98,20 +98,29 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
     final storage = Supabase.instance.client.storage;
 
-    // IMPORTANT:
-    // The actual Supabase Storage bucket is "profile_images".
+    // Upload image to Supabase Storage.
     await storage.from('profile_images').uploadBinary(
-      filePath,
-      bytes,
-      fileOptions: FileOptions(
-        upsert: true,
-        contentType: _contentType(extension),
-      ),
-    );
+          filePath,
+          bytes,
+          fileOptions: FileOptions(
+            upsert: true,
+            contentType: _contentType(extension),
+          ),
+        );
 
-    await Supabase.instance.client.from('profiles').update({
-      'profile_image_path': filePath,
-    }).eq('id', uid);
+    debugPrint('PROFILE IMAGE UPLOAD SUCCESS: $filePath');
+
+    // Save the Storage path in the user's profile row.
+    final response = await Supabase.instance.client
+        .from('profiles')
+        .update({
+          'profile_image_path': filePath,
+        })
+        .eq('id', uid)
+        .select();
+
+    debugPrint('PROFILE PATH UPDATE RESPONSE: $response');
+    debugPrint('PROFILE IMAGE PATH SAVE SUCCESS');
   }
 
   String _contentType(String extension) {
@@ -303,6 +312,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       final uid = user.id;
       final firestoreService = FirestoreService();
 
+      // Save basic profile information.
       await firestoreService.saveUserProfile(
         uid: uid,
         name: _nameController.text.trim(),
@@ -322,23 +332,19 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       );
 
       // Profile picture is optional.
+      //
+      // IMPORTANT:
+      // If the photo upload or profile_image_path update fails,
+      // do NOT show an error popup and do NOT stop profile setup.
       if (_selectedProfileImage != null) {
         try {
           await _uploadProfilePhoto(uid);
-        } catch (_) {
-          if (!mounted) return;
+        } catch (e, stackTrace) {
+          debugPrint('PROFILE IMAGE ERROR: $e');
+          debugPrintStack(stackTrace: stackTrace);
 
-          setState(() {
-            _isSaving = false;
-          });
-
-          await _showPhotoUploadError();
-
-          if (!mounted) return;
-
-          setState(() {
-            _isSaving = true;
-          });
+          // The profile itself is already saved.
+          // Continue normally without showing a popup.
         }
       }
 
@@ -368,30 +374,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         ),
       );
     }
-  }
-
-  Future<void> _showPhotoUploadError() async {
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Profile picture not saved'),
-          content: const Text(
-            'Your profile was saved successfully, but the '
-            'profile picture could not be uploaded. You can '
-            'add it later from Edit Profile.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-              },
-              child: const Text('Continue'),
-            ),
-          ],
-        );
-      },
-    );
   }
 
   // ---------------------------------------------------------------------------
@@ -566,7 +548,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     Row(
                       children: [
                         IconButton(
-                          onPressed: () => Navigator.pop(context),
+                          onPressed: () =>
+                              Navigator.pop(context),
                           icon: const Icon(
                             Icons.arrow_back,
                             color: AppColors.primary,
@@ -582,9 +565,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 30),
-
                     const Text(
                       'Profile Setup',
                       style: TextStyle(
@@ -592,9 +573,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
                     const Text(
                       "Let's personalize your care journey.",
                       style: TextStyle(
@@ -602,7 +581,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         color: Colors.black54,
                       ),
                     ),
-
                     const SizedBox(height: 40),
 
                     // PROFILE PHOTO
@@ -612,9 +590,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         onTap: _pickProfilePhoto,
                       ),
                     ),
-
                     const SizedBox(height: 16),
-
                     const Center(
                       child: Text(
                         'UPLOAD PROFILE PICTURE (OPTIONAL)',
@@ -626,14 +602,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 40),
 
                     // FULL NAME
                     _buildLabel('FULL NAME *'),
-
                     const SizedBox(height: 10),
-
                     _buildTextFormField(
                       controller: _nameController,
                       hint: 'Enter your full name',
@@ -649,7 +622,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         return null;
                       },
                     ),
-
                     const SizedBox(height: 24),
 
                     // AGE + BLOOD GROUP
@@ -703,16 +675,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 24),
 
                     // EMAIL
                     _buildLabel(
                       'EMAIL ADDRESS (OPTIONAL)',
                     ),
-
                     const SizedBox(height: 10),
-
                     _buildTextFormField(
                       controller: _emailController,
                       hint: 'example@email.com',
@@ -731,12 +700,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         return null;
                       },
                     ),
-
                     const SizedBox(height: 40),
 
                     // LOCATION
                     _buildLocationCard(),
-
                     const SizedBox(height: 30),
 
                     // SECURITY INFO
@@ -744,7 +711,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFF0F2),
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius:
+                            BorderRadius.circular(24),
                         border: Border.all(
                           color: const Color(0xFFF4B6C2),
                         ),
@@ -808,14 +776,16 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         vertical: 20,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius:
+                            BorderRadius.circular(22),
                       ),
                     ),
                     child: _isSaving
                         ? const SizedBox(
                             height: 24,
                             width: 24,
-                            child: CircularProgressIndicator(
+                            child:
+                                CircularProgressIndicator(
                               color: Colors.white,
                               strokeWidth: 2.5,
                             ),
@@ -865,7 +835,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 height: 50,
                 decoration: BoxDecoration(
                   color: const Color(0xFFFDF1F4),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius:
+                      BorderRadius.circular(14),
                 ),
                 child: Icon(
                   _locationEnabled
@@ -876,12 +847,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       : AppColors.primary,
                 ),
               ),
-
               const SizedBox(width: 16),
-
               const Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Location Permissions',
@@ -903,9 +873,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               ),
             ],
           ),
-
           const SizedBox(height: 20),
-
           Text(
             _locationEnabled
                 ? 'Location access is enabled. You can use location-based features such as finding nearby care services.'
@@ -916,9 +884,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               height: 1.5,
             ),
           ),
-
           const SizedBox(height: 24),
-
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
@@ -927,7 +893,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       ? null
                       : _enableLocation,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF006A63),
+                backgroundColor:
+                    const Color(0xFF006A63),
                 disabledBackgroundColor:
                     _locationEnabled
                         ? const Color(0xFF006A63)
@@ -938,14 +905,16 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   vertical: 18,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius:
+                      BorderRadius.circular(18),
                 ),
               ),
               child: _locationLoading
                   ? const SizedBox(
                       height: 23,
                       width: 23,
-                      child: CircularProgressIndicator(
+                      child:
+                          CircularProgressIndicator(
                         color: Colors.white,
                         strokeWidth: 2.5,
                       ),

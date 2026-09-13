@@ -3,11 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class FirestoreService {
   final SupabaseClient _supabase = Supabase.instance.client;
 
-  // ---------------------------------------------------------------------------
-  // PROFILE
-  // ---------------------------------------------------------------------------
-
-  /// Save or update the user's basic profile information.
   Future<void> saveUserProfile({
     required String uid,
     required String name,
@@ -25,7 +20,6 @@ class FirestoreService {
     });
   }
 
-  /// Get the user's profile.
   Future<Map<String, dynamic>?> getUserProfile(String uid) async {
     final data = await _supabase
         .from('profiles')
@@ -41,10 +35,6 @@ class FirestoreService {
     };
   }
 
-  /// Save user preferences.
-  ///
-  /// Only the values supplied to this method are updated.
-  /// This prevents accidentally overwriting existing preferences.
   Future<void> saveUserPreferences({
     required String uid,
     String? language,
@@ -72,17 +62,9 @@ class FirestoreService {
       updates['notification_preferences'] = notificationPreferences;
     }
 
-    await _supabase
-        .from('profiles')
-        .update(updates)
-        .eq('id', uid);
+    await _supabase.from('profiles').update(updates).eq('id', uid);
   }
 
-  // ---------------------------------------------------------------------------
-  // QUESTIONNAIRE
-  // ---------------------------------------------------------------------------
-
-  /// Save a completed questionnaire.
   Future<void> saveQuestionnaireResponse({
     required String uid,
     required Map<String, dynamic> answers,
@@ -94,7 +76,6 @@ class FirestoreService {
     });
   }
 
-  /// Get the user's latest questionnaire response.
   Future<Map<String, dynamic>?> getLatestQuestionnaireResponse(
     String uid,
   ) async {
@@ -109,7 +90,6 @@ class FirestoreService {
     return data;
   }
 
-  /// Get all questionnaire responses for a user.
   Future<List<Map<String, dynamic>>> getQuestionnaireResponses(
     String uid,
   ) async {
@@ -122,14 +102,6 @@ class FirestoreService {
     return List<Map<String, dynamic>>.from(data);
   }
 
-  // ---------------------------------------------------------------------------
-  // RISK ASSESSMENT
-  // ---------------------------------------------------------------------------
-
-  /// Save a risk assessment result.
-  ///
-  /// resultCategory and recommendation are educational guidance,
-  /// not a medical diagnosis.
   Future<void> saveRiskAssessment({
     required String uid,
     required Map<int, String> answers,
@@ -149,7 +121,6 @@ class FirestoreService {
     });
   }
 
-  /// Get the user's latest risk assessment.
   Future<Map<String, dynamic>?> getLatestRiskAssessment(
     String uid,
   ) async {
@@ -164,7 +135,6 @@ class FirestoreService {
     return data;
   }
 
-  /// Get all risk assessments for a user.
   Future<List<Map<String, dynamic>>> getRiskAssessments(
     String uid,
   ) async {
@@ -177,11 +147,6 @@ class FirestoreService {
     return List<Map<String, dynamic>>.from(data);
   }
 
-  // ---------------------------------------------------------------------------
-  // JOURNAL / MOOD
-  // ---------------------------------------------------------------------------
-
-  /// Save a mood check-in.
   Future<void> saveMoodCheckIn({
     required String uid,
     required String mood,
@@ -193,7 +158,6 @@ class FirestoreService {
     });
   }
 
-  /// Get the user's mood/journal entries.
   Future<List<Map<String, dynamic>>> getMoodCheckIns(
     String uid,
   ) async {
@@ -204,5 +168,18 @@ class FirestoreService {
         .order('created_at', ascending: false);
 
     return List<Map<String, dynamic>>.from(data);
+  }
+
+  Future<void> saveBreathingExercise({
+    required String uid,
+    int durationSeconds = 60,
+    bool completed = true,
+  }) async {
+    await _supabase.from('breathing_exercises').insert({
+      'user_id': uid,
+      'exercise_type': '1_minute_breathing',
+      'duration_seconds': durationSeconds,
+      'completed': completed,
+    });
   }
 }
