@@ -1,10 +1,13 @@
-
+import '../../main.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_text_styles.dart';
+//import '../../core/localization/app_localizations.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/common/profile_avatar_picker.dart';
 import '../home/main_navigation_screen.dart';
@@ -14,17 +17,21 @@ class ProfileSetupScreen extends StatefulWidget {
   const ProfileSetupScreen({super.key});
 
   @override
-  State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
+  State<ProfileSetupScreen> createState() =>
+      _ProfileSetupScreenState();
 }
 
-class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
+class _ProfileSetupScreenState
+    extends State<ProfileSetupScreen> {
   final _nameController = TextEditingController();
   final _ageController = TextEditingController();
   final _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+
   final ImagePicker _imagePicker = ImagePicker();
 
   String? _selectedBloodGroup;
+  String? _selectedLanguageCode;
   XFile? _selectedProfileImage;
 
   bool _isSaving = false;
@@ -41,6 +48,110 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     'AB+',
     'AB-',
   ];
+
+  static const List<_LanguageOption> _languages = [
+    _LanguageOption(
+      code: 'en',
+      name: 'English',
+    ),
+    _LanguageOption(
+      code: 'hi',
+      name: 'हिन्दी',
+    ),
+    _LanguageOption(
+      code: 'te',
+      name: 'తెలుగు',
+    ),
+    _LanguageOption(
+      code: 'ta',
+      name: 'தமிழ்',
+    ),
+    _LanguageOption(
+      code: 'kn',
+      name: 'ಕನ್ನಡ',
+    ),
+    _LanguageOption(
+      code: 'ml',
+      name: 'മലയാളം',
+    ),
+    _LanguageOption(
+      code: 'bn',
+      name: 'বাংলা',
+    ),
+    _LanguageOption(
+      code: 'mr',
+      name: 'मराठी',
+    ),
+    _LanguageOption(
+      code: 'gu',
+      name: 'ગુજરાતી',
+    ),
+    _LanguageOption(
+      code: 'pa',
+      name: 'ਪੰਜਾਬੀ',
+    ),
+    _LanguageOption(
+      code: 'ur',
+      name: 'اردو',
+    ),
+    _LanguageOption(
+      code: 'es',
+      name: 'Español',
+    ),
+    _LanguageOption(
+      code: 'fr',
+      name: 'Français',
+    ),
+    _LanguageOption(
+      code: 'de',
+      name: 'Deutsch',
+    ),
+    _LanguageOption(
+      code: 'pt',
+      name: 'Português',
+    ),
+    _LanguageOption(
+      code: 'it',
+      name: 'Italiano',
+    ),
+    _LanguageOption(
+      code: 'zh',
+      name: '中文',
+    ),
+    _LanguageOption(
+      code: 'ja',
+      name: '日本語',
+    ),
+    _LanguageOption(
+      code: 'ko',
+      name: '한국어',
+    ),
+    _LanguageOption(
+      code: 'ar',
+      name: 'العربية',
+    ),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedLanguage();
+  }
+
+  Future<void> _loadSavedLanguage() async {
+    final preferences =
+        await SharedPreferences.getInstance();
+
+    final savedLanguage =
+        preferences.getString('selected_language');
+
+    if (!mounted) return;
+
+    setState(() {
+      _selectedLanguageCode =
+          savedLanguage ?? 'en';
+    });
+  }
 
   @override
   void dispose() {
@@ -96,31 +207,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     final filePath =
         '$uid/profile_${DateTime.now().millisecondsSinceEpoch}.$extension';
 
-    final storage = Supabase.instance.client.storage;
+    final storage =
+        Supabase.instance.client.storage;
 
-    // Upload image to Supabase Storage.
     await storage.from('profile_images').uploadBinary(
-          filePath,
-          bytes,
-          fileOptions: FileOptions(
-            upsert: true,
-            contentType: _contentType(extension),
-          ),
-        );
+      filePath,
+      bytes,
+      fileOptions: FileOptions(
+        upsert: true,
+        contentType: _contentType(extension),
+      ),
+    );
 
-    debugPrint('PROFILE IMAGE UPLOAD SUCCESS: $filePath');
-
-    // Save the Storage path in the user's profile row.
-    final response = await Supabase.instance.client
+    await Supabase.instance.client
         .from('profiles')
         .update({
-          'profile_image_path': filePath,
-        })
-        .eq('id', uid)
-        .select();
-
-    debugPrint('PROFILE PATH UPDATE RESPONSE: $response');
-    debugPrint('PROFILE IMAGE PATH SAVE SUCCESS');
+      'profile_image_path': filePath,
+    }).eq('id', uid);
   }
 
   String _contentType(String extension) {
@@ -134,6 +237,236 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       default:
         return 'image/jpeg';
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // LANGUAGE
+  // ---------------------------------------------------------------------------
+
+  Future<void> _selectLanguage() async {
+    final selected =
+        await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(26),
+        ),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.75,
+            minChildSize: 0.45,
+            maxChildSize: 0.9,
+            builder: (
+              context,
+              scrollController,
+            ) {
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(
+                      20,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Choose your preferred language',
+                            style:
+                                AppTextStyles.sectionTitle,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            Navigator.pop(
+                              sheetContext,
+                            );
+                          },
+                          icon: const Icon(
+                            Icons.close,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                    ),
+                    child: Align(
+                      alignment:
+                          Alignment.centerLeft,
+                      child: Text(
+                        'You can change this later in Settings.',
+                        style: AppTextStyles.body,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: ListView.separated(
+                      controller:
+                          scrollController,
+                      padding:
+                          const EdgeInsets.fromLTRB(
+                        20,
+                        8,
+                        20,
+                        24,
+                      ),
+                      itemCount: _languages.length,
+                      separatorBuilder: (
+                        context,
+                        index,
+                      ) =>
+                          const SizedBox(height: 8),
+                      itemBuilder: (
+                        context,
+                        index,
+                      ) {
+                        final language =
+                            _languages[index];
+
+                        final isSelected =
+                            _selectedLanguageCode ==
+                                language.code;
+
+                        return Material(
+                          color: isSelected
+                              ? AppColors.primary
+                                  .withValues(
+                                  alpha: 0.08,
+                                )
+                              : AppColors.surface,
+                          borderRadius:
+                              BorderRadius.circular(16),
+                          child: InkWell(
+                            borderRadius:
+                                BorderRadius.circular(16),
+                            onTap: () {
+                              Navigator.pop(
+                                sheetContext,
+                                language.code,
+                              );
+                            },
+                            child: Container(
+                              padding:
+                                  const EdgeInsets
+                                      .symmetric(
+                                horizontal: 16,
+                                vertical: 14,
+                              ),
+                              decoration:
+                                  BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.circular(
+                                  16,
+                                ),
+                                border: Border.all(
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : AppColors.border,
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      language.name,
+                                      style:
+                                          AppTextStyles
+                                              .body
+                                              .copyWith(
+                                        color: AppColors
+                                            .textPrimary,
+                                        fontWeight:
+                                            isSelected
+                                                ? FontWeight
+                                                    .w600
+                                                : FontWeight
+                                                    .normal,
+                                      ),
+                                    ),
+                                  ),
+                                  if (isSelected)
+                                    const Icon(
+                                      Icons
+                                          .check_circle,
+                                      color: AppColors
+                                          .primary,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        );
+      },
+    );
+
+    if (selected == null || !mounted) {
+      return;
+    }
+
+    setState(() {
+      _selectedLanguageCode = selected;
+    });
+
+    await _saveLanguagePreference(selected);
+  }
+
+  Future<void> _saveLanguagePreference(
+    String languageCode,
+  ) async {
+    final preferences =
+        await SharedPreferences.getInstance();
+
+    await preferences.setString(
+      'selected_language',
+      languageCode,
+    );
+
+    appLocale.value = Locale(languageCode);
+
+    try {
+      final user =
+          Supabase.instance.client.auth.currentUser;
+
+      if (user != null) {
+        await Supabase.instance.client
+            .from('profiles')
+            .update({
+          'language': languageCode,
+        }).eq('id', user.id);
+      }
+    } catch (_) {
+      // Local preference remains saved even if
+      // the profile update cannot be completed.
+    }
+  }
+
+  String get _selectedLanguageName {
+    final code =
+        _selectedLanguageCode ?? 'en';
+
+    for (final language in _languages) {
+      if (language.code == code) {
+        return language.name;
+      }
+    }
+
+    return 'English';
   }
 
   // ---------------------------------------------------------------------------
@@ -160,11 +493,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       LocationPermission permission =
           await Geolocator.checkPermission();
 
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
+      if (permission ==
+          LocationPermission.denied) {
+        permission =
+            await Geolocator.requestPermission();
       }
 
-      if (permission == LocationPermission.denied) {
+      if (permission ==
+          LocationPermission.denied) {
         if (!mounted) return;
 
         _showLocationMessage(
@@ -175,15 +511,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         return;
       }
 
-      if (permission == LocationPermission.deniedForever) {
+      if (permission ==
+          LocationPermission.deniedForever) {
         if (!mounted) return;
 
         await _showLocationSettingsDialog();
         return;
       }
 
-      // Confirm location access works.
-      // Exact coordinates are not stored.
       await Geolocator.getCurrentPosition();
 
       if (!mounted) return;
@@ -216,7 +551,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Location is turned off'),
+          title: const Text(
+            'Location is turned off',
+          ),
           content: const Text(
             'Please turn on location services on your device '
             'or browser and try again.',
@@ -283,8 +620,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor:
-            isError ? AppColors.error : AppColors.success,
+        backgroundColor: isError
+            ? AppColors.error
+            : AppColors.success,
       ),
     );
   }
@@ -294,14 +632,29 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   // ---------------------------------------------------------------------------
 
   Future<void> _completeSetup() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    if (_selectedLanguageCode == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Please choose your preferred language.',
+          ),
+          backgroundColor: AppColors.error,
+        ),
+      );
+      return;
+    }
 
     setState(() {
       _isSaving = true;
     });
 
     try {
-      final user = Supabase.instance.client.auth.currentUser;
+      final user =
+          Supabase.instance.client.auth.currentUser;
 
       if (user == null) {
         throw Exception(
@@ -310,9 +663,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       }
 
       final uid = user.id;
-      final firestoreService = FirestoreService();
+      final firestoreService =
+          FirestoreService();
 
-      // Save basic profile information.
       await firestoreService.saveUserProfile(
         uid: uid,
         name: _nameController.text.trim(),
@@ -320,9 +673,32 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               _ageController.text.trim(),
             ) ??
             0,
-        bloodGroup: _selectedBloodGroup ?? '',
-        email: _emailController.text.trim(),
+        bloodGroup:
+            _selectedBloodGroup ?? '',
+        email:
+            _emailController.text.trim(),
       );
+
+      // Save preferred language locally.
+      final preferences =
+          await SharedPreferences.getInstance();
+
+      await preferences.setString(
+        'selected_language',
+        _selectedLanguageCode!,
+      );
+
+      // Update the active app language immediately.
+      appLocale.value = Locale(
+        _selectedLanguageCode!,
+      );
+
+      // Save the language to the user's profile.
+      await Supabase.instance.client
+          .from('profiles')
+          .update({
+        'language': _selectedLanguageCode!,
+      }).eq('id', uid);
 
       // Save only the location preference.
       // Exact coordinates are intentionally not stored.
@@ -332,19 +708,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       );
 
       // Profile picture is optional.
-      //
-      // IMPORTANT:
-      // If the photo upload or profile_image_path update fails,
-      // do NOT show an error popup and do NOT stop profile setup.
       if (_selectedProfileImage != null) {
         try {
           await _uploadProfilePhoto(uid);
-        } catch (e, stackTrace) {
-          debugPrint('PROFILE IMAGE ERROR: $e');
-          debugPrintStack(stackTrace: stackTrace);
+        } catch (_) {
+          if (!mounted) return;
 
-          // The profile itself is already saved.
-          // Continue normally without showing a popup.
+          setState(() {
+            _isSaving = false;
+          });
+
+          await _showPhotoUploadError();
+
+          if (!mounted) return;
+
+          setState(() {
+            _isSaving = true;
+          });
         }
       }
 
@@ -374,6 +754,32 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         ),
       );
     }
+  }
+
+  Future<void> _showPhotoUploadError() async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text(
+            'Profile picture not saved',
+          ),
+          content: const Text(
+            'Your profile was saved successfully, but the '
+            'profile picture could not be uploaded. You can '
+            'add it later from Edit Profile.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+              },
+              child: const Text('Continue'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -422,7 +828,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 child: const Icon(
                   Icons.notifications_outlined,
                   color: AppColors.primary,
-                  size: 25,
                 ),
               ),
               const SizedBox(width: 14),
@@ -430,7 +835,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 child: Text(
                   'Stay Connected',
                   style: TextStyle(
-                    fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -445,7 +849,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             'you want to receive. You can also change your '
             'preferences anytime in Settings.',
             style: TextStyle(
-              fontSize: 14,
               color: AppColors.textSecondary,
               height: 1.55,
             ),
@@ -471,12 +874,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 elevation: 0,
-                padding: const EdgeInsets.symmetric(
+                padding:
+                    const EdgeInsets.symmetric(
                   horizontal: 18,
                   vertical: 12,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius:
+                      BorderRadius.circular(18),
                 ),
               ),
               child: const Text(
@@ -504,7 +909,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const NotificationScreen(),
+        builder: (context) =>
+            const NotificationScreen(),
       ),
     );
 
@@ -517,7 +923,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => const MainNavigationScreen(),
+        builder: (context) =>
+            const MainNavigationScreen(),
       ),
     );
   }
@@ -529,21 +936,24 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8F8),
+      backgroundColor:
+          const Color(0xFFFFF8F8),
       body: SafeArea(
         child: Form(
           key: _formKey,
           child: Stack(
             children: [
               SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
+                padding:
+                    const EdgeInsets.fromLTRB(
                   24,
                   20,
                   24,
                   140,
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
@@ -552,66 +962,83 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                               Navigator.pop(context),
                           icon: const Icon(
                             Icons.arrow_back,
-                            color: AppColors.primary,
+                            color:
+                                AppColors.primary,
                           ),
                         ),
                         const Text(
                           'CareCompanion',
                           style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
+                            fontWeight:
+                                FontWeight.bold,
+                            color:
+                                AppColors.primary,
                           ),
                         ),
                       ],
                     ),
+
                     const SizedBox(height: 30),
-                    const Text(
+
+                    Text(
                       'Profile Setup',
-                      style: TextStyle(
-                        fontSize: 34,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style:
+                          AppTextStyles.pageTitle,
                     ),
+
                     const SizedBox(height: 10),
-                    const Text(
+
+                    Text(
                       "Let's personalize your care journey.",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.black54,
-                      ),
+                      style:
+                          AppTextStyles.body,
                     ),
+
                     const SizedBox(height: 40),
 
                     // PROFILE PHOTO
                     Center(
-                      child: ProfileAvatarPicker(
-                        selectedImage: _selectedProfileImage,
-                        onTap: _pickProfilePhoto,
+                      child:
+                          ProfileAvatarPicker(
+                        selectedImage:
+                            _selectedProfileImage,
+                        onTap:
+                            _pickProfilePhoto,
                       ),
                     ),
+
                     const SizedBox(height: 16),
+
                     const Center(
                       child: Text(
                         'UPLOAD PROFILE PICTURE (OPTIONAL)',
                         style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                          fontWeight:
+                              FontWeight.bold,
                           letterSpacing: 1,
-                          color: Colors.black54,
+                          color:
+                              Colors.black54,
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 40),
 
                     // FULL NAME
-                    _buildLabel('FULL NAME *'),
+                    _buildLabel(
+                      'FULL NAME *',
+                    ),
+
                     const SizedBox(height: 10),
+
                     _buildTextFormField(
-                      controller: _nameController,
-                      hint: 'Enter your full name',
+                      controller:
+                          _nameController,
+                      hint:
+                          'Enter your full name',
                       validator: (v) {
-                        if (v == null || v.trim().isEmpty) {
+                        if (v == null ||
+                            v.trim().isEmpty) {
                           return 'Full name is required';
                         }
 
@@ -622,6 +1049,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         return null;
                       },
                     ),
+
                     const SizedBox(height: 24),
 
                     // AGE + BLOOD GROUP
@@ -632,10 +1060,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             crossAxisAlignment:
                                 CrossAxisAlignment.start,
                             children: [
-                              _buildLabel('AGE *'),
-                              const SizedBox(height: 10),
+                              _buildLabel(
+                                'AGE *',
+                              ),
+                              const SizedBox(
+                                height: 10,
+                              ),
                               _buildTextFormField(
-                                controller: _ageController,
+                                controller:
+                                    _ageController,
                                 hint: 'Years',
                                 keyboardType:
                                     TextInputType.number,
@@ -645,7 +1078,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                     return 'Age is required';
                                   }
 
-                                  final age = int.tryParse(
+                                  final age =
+                                      int.tryParse(
                                     v.trim(),
                                   );
 
@@ -667,24 +1101,33 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             crossAxisAlignment:
                                 CrossAxisAlignment.start,
                             children: [
-                              _buildLabel('BLOOD GROUP *'),
-                              const SizedBox(height: 10),
+                              _buildLabel(
+                                'BLOOD GROUP *',
+                              ),
+                              const SizedBox(
+                                height: 10,
+                              ),
                               _buildBloodGroupDropdown(),
                             ],
                           ),
                         ),
                       ],
                     ),
+
                     const SizedBox(height: 24),
 
                     // EMAIL
                     _buildLabel(
                       'EMAIL ADDRESS (OPTIONAL)',
                     ),
+
                     const SizedBox(height: 10),
+
                     _buildTextFormField(
-                      controller: _emailController,
-                      hint: 'example@email.com',
+                      controller:
+                          _emailController,
+                      hint:
+                          'example@email.com',
                       keyboardType:
                           TextInputType.emailAddress,
                       validator: (v) {
@@ -692,7 +1135,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             v.trim().isNotEmpty) {
                           if (!RegExp(
                             r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
-                          ).hasMatch(v.trim())) {
+                          ).hasMatch(
+                            v.trim(),
+                          )) {
                             return 'Enter a valid email';
                           }
                         }
@@ -700,32 +1145,53 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         return null;
                       },
                     ),
+
+                    const SizedBox(height: 24),
+
+                    // LANGUAGE
+                    _buildLabel(
+                      'PREFERRED LANGUAGE *',
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    _buildLanguageSelector(),
+
                     const SizedBox(height: 40),
 
                     // LOCATION
                     _buildLocationCard(),
+
                     const SizedBox(height: 30),
 
                     // SECURITY INFO
                     Container(
-                      padding: const EdgeInsets.all(20),
+                      padding:
+                          const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFF0F2),
+                        color:
+                            const Color(0xFFFFF0F2),
                         borderRadius:
-                            BorderRadius.circular(24),
+                            BorderRadius.circular(
+                          24,
+                        ),
                         border: Border.all(
-                          color: const Color(0xFFF4B6C2),
+                          color:
+                              const Color(0xFFF4B6C2),
                         ),
                       ),
-                      child: const Row(
+                      child: Row(
                         crossAxisAlignment:
                             CrossAxisAlignment.start,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.verified_user,
-                            color: AppColors.primary,
+                            color:
+                                AppColors.primary,
                           ),
-                          SizedBox(width: 16),
+                          const SizedBox(
+                            width: 16,
+                          ),
                           Expanded(
                             child: Column(
                               crossAxisAlignment:
@@ -733,20 +1199,22 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                               children: [
                                 Text(
                                   'Your data is secure',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
+                                  style: AppTextStyles
+                                      .cardTitle
+                                      .copyWith(
+                                    color: AppColors
+                                        .textPrimary,
                                   ),
                                 ),
-                                SizedBox(height: 6),
+                                const SizedBox(
+                                  height: 6,
+                                ),
                                 Text(
                                   'We use industry-standard encryption to ensure '
                                   'your personal health data stays private and '
                                   'accessible only to you.',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.black54,
-                                    height: 1.5,
-                                  ),
+                                  style:
+                                      AppTextStyles.body,
                                 ),
                               ],
                             ),
@@ -766,18 +1234,25 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 child: SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed:
-                        _isSaving ? null : _completeSetup,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                    onPressed: _isSaving
+                        ? null
+                        : _completeSetup,
+                    style:
+                        ElevatedButton.styleFrom(
+                      backgroundColor:
+                          AppColors.primary,
                       disabledBackgroundColor:
                           const Color(0xFFB98A99),
-                      padding: const EdgeInsets.symmetric(
+                      padding:
+                          const EdgeInsets.symmetric(
                         vertical: 20,
                       ),
-                      shape: RoundedRectangleBorder(
+                      shape:
+                          RoundedRectangleBorder(
                         borderRadius:
-                            BorderRadius.circular(22),
+                            BorderRadius.circular(
+                          22,
+                        ),
                       ),
                     ),
                     child: _isSaving
@@ -790,13 +1265,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                               strokeWidth: 2.5,
                             ),
                           )
-                        : const Text(
+                        : Text(
                             'Complete Setup',
-                            style: TextStyle(
-                              fontSize: 20,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: AppTextStyles
+                                .button,
                           ),
                   ),
                 ),
@@ -809,24 +1281,101 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   }
 
   // ---------------------------------------------------------------------------
+  // LANGUAGE SELECTOR
+  // ---------------------------------------------------------------------------
+
+  Widget _buildLanguageSelector() {
+    return InkWell(
+      onTap: _selectLanguage,
+      borderRadius:
+          BorderRadius.circular(20),
+      child: Container(
+        width: double.infinity,
+        padding:
+            const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 17,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius:
+              BorderRadius.circular(20),
+          border: Border.all(
+            color: _selectedLanguageCode == null
+                ? AppColors.border
+                : AppColors.primary,
+            width:
+                _selectedLanguageCode == null
+                    ? 1
+                    : 1.5,
+          ),
+        ),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.language_outlined,
+              color: AppColors.primary,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment:
+                    CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _selectedLanguageName,
+                    style: AppTextStyles.body.copyWith(
+                      color:
+                          AppColors.textPrimary,
+                      fontWeight:
+                          FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 2,
+                  ),
+                  Text(
+                    'You can change this later in Settings.',
+                    style:
+                        AppTextStyles.body,
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Icons.keyboard_arrow_down,
+              color: AppColors.textSecondary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
   // LOCATION CARD
   // ---------------------------------------------------------------------------
 
   Widget _buildLocationCard() {
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding:
+          const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius:
+            BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withValues(
+              alpha: 0.05,
+            ),
             blurRadius: 12,
           ),
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment:
+            CrossAxisAlignment.start,
         children: [
           Row(
             children: [
@@ -834,7 +1383,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFDF1F4),
+                  color:
+                      const Color(0xFFFDF1F4),
                   borderRadius:
                       BorderRadius.circular(14),
                 ),
@@ -848,24 +1398,28 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 ),
               ),
               const SizedBox(width: 16),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment:
                       CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Location Permissions',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
+                      style: AppTextStyles
+                          .sectionTitle
+                          .copyWith(
+                        color:
+                            AppColors.textPrimary,
                       ),
                     ),
                     Text(
                       '(OPTIONAL)',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.black54,
-                        fontWeight: FontWeight.bold,
+                      style:
+                          AppTextStyles.body.copyWith(
+                        color:
+                            Colors.black54,
+                        fontWeight:
+                            FontWeight.bold,
                       ),
                     ),
                   ],
@@ -873,38 +1427,48 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               ),
             ],
           ),
+
           const SizedBox(height: 20),
+
           Text(
             _locationEnabled
                 ? 'Location access is enabled. You can use location-based features such as finding nearby care services.'
                 : 'Enable location to help find nearby clinics, emergency centers, and wellness specialists tailored to your area.',
-            style: const TextStyle(
-              fontSize: 15,
-              color: Colors.black54,
-              height: 1.5,
-            ),
+            style: AppTextStyles.body,
           ),
+
           const SizedBox(height: 24),
+
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
               onPressed:
-                  _locationLoading || _locationEnabled
+                  _locationLoading ||
+                          _locationEnabled
                       ? null
                       : _enableLocation,
-              style: ElevatedButton.styleFrom(
+              style:
+                  ElevatedButton.styleFrom(
                 backgroundColor:
                     const Color(0xFF006A63),
                 disabledBackgroundColor:
                     _locationEnabled
-                        ? const Color(0xFF006A63)
-                            .withValues(alpha: 0.35)
-                        : const Color(0xFF006A63)
-                            .withValues(alpha: 0.5),
-                padding: const EdgeInsets.symmetric(
+                        ? const Color(
+                            0xFF006A63,
+                          ).withValues(
+                            alpha: 0.35,
+                          )
+                        : const Color(
+                            0xFF006A63,
+                          ).withValues(
+                            alpha: 0.5,
+                          ),
+                padding:
+                    const EdgeInsets.symmetric(
                   vertical: 18,
                 ),
-                shape: RoundedRectangleBorder(
+                shape:
+                    RoundedRectangleBorder(
                   borderRadius:
                       BorderRadius.circular(18),
                 ),
@@ -923,11 +1487,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       _locationEnabled
                           ? 'Location Enabled'
                           : 'Enable Location',
-                      style: const TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style:
+                          AppTextStyles.button,
                     ),
             ),
           ),
@@ -939,11 +1500,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: const TextStyle(
-        fontSize: 12,
+      style: AppTextStyles.body.copyWith(
+        color: Colors.black54,
         fontWeight: FontWeight.bold,
         letterSpacing: 1,
-        color: Colors.black54,
       ),
     );
   }
@@ -963,33 +1523,43 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+        enabledBorder:
+            OutlineInputBorder(
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+        focusedBorder:
+            OutlineInputBorder(
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: AppColors.primary,
             width: 1.5,
           ),
         ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+        errorBorder:
+            OutlineInputBorder(
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),
         ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+        focusedErrorBorder:
+            OutlineInputBorder(
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),
         ),
-        contentPadding: const EdgeInsets.symmetric(
+        contentPadding:
+            const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 18,
         ),
@@ -999,32 +1569,41 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   Widget _buildBloodGroupDropdown() {
     return DropdownButtonFormField<String>(
-      initialValue: _selectedBloodGroup,
+      initialValue:
+          _selectedBloodGroup,
       decoration: InputDecoration(
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+        enabledBorder:
+            OutlineInputBorder(
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+        focusedBorder:
+            OutlineInputBorder(
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: AppColors.primary,
             width: 1.5,
           ),
         ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
+        errorBorder:
+            OutlineInputBorder(
+          borderRadius:
+              BorderRadius.circular(20),
           borderSide: const BorderSide(
             color: Colors.redAccent,
           ),
         ),
-        contentPadding: const EdgeInsets.symmetric(
+        contentPadding:
+            const EdgeInsets.symmetric(
           horizontal: 20,
           vertical: 4,
         ),
@@ -1052,4 +1631,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       },
     );
   }
+}
+
+class _LanguageOption {
+  final String code;
+  final String name;
+
+  const _LanguageOption({
+    required this.code,
+    required this.name,
+  });
 }

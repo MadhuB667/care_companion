@@ -5,6 +5,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../core/localization/app_localizations.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
@@ -104,6 +105,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(
@@ -128,24 +131,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           children: [
             const SizedBox(height: AppSpacing.md),
 
-            // ============================================================
-            // WELCOME HEADER
-            // ============================================================
             Center(
               child: Column(
                 children: [
                   Text(
-                    'Welcome to CareCompanion',
+                    l10n.welcomeToCareCompanion,
                     textAlign: TextAlign.center,
                     style: AppTextStyles.pageTitle,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Support for Breast Health & Mental Wellbeing',
+                    l10n.breastHealthMentalWellbeing,
                     textAlign: TextAlign.center,
-                    style: AppTextStyles.body.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: AppTextStyles.body,
                   ),
                 ],
               ),
@@ -153,9 +151,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
             const SizedBox(height: AppSpacing.xl),
 
-            // ============================================================
-            // LATEST ASSESSMENT
-            // ============================================================
             if (!_isLoadingAssessment && _latestQuestionnaire != null)
               Container(
                 width: double.infinity,
@@ -190,7 +185,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         const SizedBox(width: AppSpacing.md),
                         Expanded(
                           child: Text(
-                            'Latest Assessment',
+                            l10n.latestAssessment,
                             style: AppTextStyles.cardTitle,
                           ),
                         ),
@@ -198,41 +193,34 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'Your questionnaire responses have been saved securely.',
+                      l10n.questionnaireSavedSecurely,
                       style: AppTextStyles.body,
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      '${_answeredCount()} responses recorded',
-                      style: AppTextStyles.body.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
+                      l10n.responsesRecorded(_answeredCount()),
+                      style: AppTextStyles.body,
                     ),
                     if (_latestQuestionnaire?['completed_at'] != null) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        'Completed ${_formatDate(_latestQuestionnaire?['completed_at'])}',
-                        style: AppTextStyles.body.copyWith(
-                          color: AppColors.textSecondary,
+                        l10n.completedOn(
+                          _formatDate(
+                            _latestQuestionnaire?['completed_at'],
+                          ),
                         ),
+                        style: AppTextStyles.body,
                       ),
                     ],
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'This information is for health awareness and education. '
-                      'It does not provide a medical diagnosis.',
-                      style: AppTextStyles.body.copyWith(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
+                      l10n.healthAwarenessDisclaimer,
+                      style: AppTextStyles.body,
                     ),
                   ],
                 ),
               ),
 
-            // ============================================================
-            // BREAST CANCER CARD
-            // ============================================================
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
@@ -284,7 +272,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Text(
-                          'Breast Cancer Support',
+                          l10n.breastCancerSupport,
                           style: AppTextStyles.cardTitle,
                         ),
                       ),
@@ -292,14 +280,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    'Access expert health information, screening trackers, '
-                    'specialized resources, and personalized guidance '
-                    'for your wellness journey.',
+                    l10n.breastCancerDescription,
                     style: AppTextStyles.body,
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   PrimaryGradientButton(
-                    text: 'Get Started',
+                    text: l10n.getStarted,
                     onPressed: () {
                       widget.onNavigate?.call(1);
                     },
@@ -310,9 +296,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
             const SizedBox(height: AppSpacing.xl),
 
-            // ============================================================
-            // MENTAL HEALTH CARD
-            // ============================================================
             Container(
               padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: BoxDecoration(
@@ -364,7 +347,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Text(
-                          'Mental Health Support',
+                          l10n.mentalHealthSupport,
                           style: AppTextStyles.cardTitle.copyWith(
                             color: AppColors.secondary,
                           ),
@@ -374,14 +357,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    'Find emotional support, guided breathing exercises, '
-                    'mindfulness activities, and wellbeing resources '
-                    'throughout your care journey.',
+                    l10n.mentalHealthDescription,
                     style: AppTextStyles.body,
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   PrimaryGradientButton(
-                    text: 'Explore Resources',
+                    text: l10n.exploreResources,
                     onPressed: () {
                       widget.onNavigate?.call(2);
                     },
