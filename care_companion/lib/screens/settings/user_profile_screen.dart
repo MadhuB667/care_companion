@@ -3,8 +3,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
+import '../../core/constants/app_text_styles.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/profile/profile_info_card.dart';
 
 class UserProfileScreen extends StatefulWidget {
   const UserProfileScreen({super.key});
@@ -49,7 +51,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _userData == null
-              ? const Center(child: Text('No profile data found.'))
+              ? const Center(
+                  child: Text(
+                    'No profile data found.',
+                    style: AppTextStyles.body,
+                  ),
+                )
               : SingleChildScrollView(
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   child: Column(
@@ -66,49 +73,32 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       const SizedBox(height: AppSpacing.md),
                       Text(
                         _userData!['name'] ?? 'User',
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                        style: AppTextStyles.sectionTitle.copyWith(
+                          fontSize: 22,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xl),
-                      _buildInfoTile('Age', '${_userData!['age'] ?? '-'}'),
-                      _buildInfoTile('Blood Group', _userData!['bloodGroup'] ?? '-'),
-                      _buildInfoTile('Email', _userData!['email'] ?? 'Not provided'),
+                      ProfileInfoCard(
+                        title: 'Personal Information',
+                        icon: Icons.person_outline,
+                        items: [
+                          {
+                            'label': 'Age',
+                            'value': '${_userData!['age'] ?? '-'}',
+                          },
+                          {
+                            'label': 'Blood Group',
+                            'value': _userData!['bloodGroup'] ?? '-',
+                          },
+                          {
+                            'label': 'Email',
+                            'value': _userData!['email'] ?? 'Not provided',
+                          },
+                        ],
+                      ),
                     ],
                   ),
                 ),
-    );
-  }
-
-  Widget _buildInfoTile(String label, String value) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.md),
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          Text(
-            value,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

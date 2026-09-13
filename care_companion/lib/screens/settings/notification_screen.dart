@@ -7,6 +7,8 @@ import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/cards/support_card.dart';
+import '../../widgets/settings/settings_group.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -46,10 +48,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
     setState(() {
       _notificationsEnabled = prefs.getBool(_allKey) ?? false;
       _breastHealthReminders = prefs.getBool(_breastKey) ?? false;
-      _mentalWellbeingReminders =
-          prefs.getBool(_mentalKey) ?? false;
-      _screeningReminders =
-          prefs.getBool(_screeningKey) ?? false;
+      _mentalWellbeingReminders = prefs.getBool(_mentalKey) ?? false;
+      _screeningReminders = prefs.getBool(_screeningKey) ?? false;
       _moodCheckIns = prefs.getBool(_moodKey) ?? false;
       _selfCareReminders = prefs.getBool(_selfCareKey) ?? false;
       _isLoading = false;
@@ -195,16 +195,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     'Stay Updated',
                     style: AppTextStyles.sectionTitle,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.xs),
                   const Text(
                     'Choose whether you would like to receive '
                     'notifications from CareCompanion and select '
                     'the types that are useful to you.',
                     style: AppTextStyles.body,
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.xl),
 
-                  _buildNotificationGroup(
+                  SettingsGroup(
                     children: [
                       _buildSwitchTile(
                         icon: Icons.notifications_active_outlined,
@@ -218,30 +218,29 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     ],
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.xl),
 
                   Row(
-                    mainAxisAlignment:
-                        MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
                         'Choose What You Receive',
                         style: AppTextStyles.cardTitle,
                       ),
                       if (!_notificationsEnabled)
-                        const Text(
+                        Text(
                           'Disabled',
-                          style: TextStyle(
-                            fontSize: 11,
+                          style: AppTextStyles.body.copyWith(
+                            fontSize: 12,
                             color: AppColors.textSecondary,
                           ),
                         ),
                     ],
                   ),
 
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.sm),
 
-                  _buildNotificationGroup(
+                  SettingsGroup(
                     children: [
                       _buildSwitchTile(
                         icon: Icons.favorite_border_rounded,
@@ -254,8 +253,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ? (value) => _setCategory(
                                   _breastKey,
                                   value,
-                                  (v) =>
-                                      _breastHealthReminders = v,
+                                  (v) => _breastHealthReminders = v,
                                 )
                             : null,
                       ),
@@ -273,8 +271,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ? (value) => _setCategory(
                                   _mentalKey,
                                   value,
-                                  (v) =>
-                                      _mentalWellbeingReminders = v,
+                                  (v) => _mentalWellbeingReminders = v,
                                 )
                             : null,
                       ),
@@ -292,8 +289,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ? (value) => _setCategory(
                                   _screeningKey,
                                   value,
-                                  (v) =>
-                                      _screeningReminders = v,
+                                  (v) => _screeningReminders = v,
                                 )
                             : null,
                       ),
@@ -336,52 +332,22 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     ],
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.xl),
 
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF0F2),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: const Color(0xFFF4B6C2),
-                      ),
-                    ),
-                    child: const Row(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          Icons.info_outline_rounded,
-                          color: AppColors.primary,
-                        ),
-                        SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            'You are always in control of your '
-                            'notification preferences. You can turn '
-                            'notifications off or change individual '
-                            'categories at any time. Your device '
-                            'settings may also affect notification '
-                            'delivery.',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: AppColors.textSecondary,
-                              height: 1.5,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  const SupportCard(
+                    icon: Icons.info_outline_rounded,
+                    iconColor: AppColors.primary,
+                    title: 'Notification Control',
+                    description:
+                        'You are always in control of your notification preferences. You can turn notifications off or change individual categories at any time. Your device settings may also affect notification delivery.',
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.xl),
 
                   if (_isSavingToSupabase)
                     const Center(
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 16),
+                        padding: EdgeInsets.only(bottom: AppSpacing.md),
                         child: SizedBox(
                           width: 20,
                           height: 20,
@@ -393,35 +359,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       ),
                     ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.xl),
                 ],
               ),
             ),
-    );
-  }
-
-  Widget _buildNotificationGroup({
-    required List<Widget> children,
-  }) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AppColors.border,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        children: children,
-      ),
     );
   }
 
@@ -446,7 +387,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFFFDF1F4),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
@@ -456,35 +397,29 @@ class _NotificationScreenState extends State<NotificationScreen> {
               ),
             ),
 
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.sm),
 
             Expanded(
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      fontSize: 15,
+                    style: AppTextStyles.body.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textSecondary,
-                      height: 1.4,
-                    ),
+                    style: AppTextStyles.body,
                   ),
                 ],
               ),
             ),
 
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.xs),
 
             Switch(
               value: value,
