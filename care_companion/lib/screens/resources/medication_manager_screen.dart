@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
+import '../../widgets/buttons/primary_gradient_button.dart';
+import '../../widgets/cards/support_card.dart';
+import '../../widgets/common/custom_text_field.dart';
 import '../settings/settings_screen.dart';
 
 class MedicationManagerScreen extends StatefulWidget {
@@ -142,9 +146,15 @@ class _MedicationManagerScreenState
           context: context,
           builder: (dialogContext) {
             return AlertDialog(
+              backgroundColor: AppColors.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius:
+                    BorderRadius.circular(AppConstants.cardRadius),
+              ),
               title: const Text('Delete medication?'),
               content: Text(
                 'Remove ${medication.name} from your medication list?',
+                style: AppTextStyles.body,
               ),
               actions: [
                 TextButton(
@@ -154,15 +164,29 @@ class _MedicationManagerScreenState
                       false,
                     );
                   },
-                  child: const Text('Cancel'),
+                  child: Text(
+                    'Cancel',
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                 ),
-                FilledButton(
+                ElevatedButton(
                   onPressed: () {
                     Navigator.pop(
                       dialogContext,
                       true,
                     );
                   },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.error,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                        AppConstants.buttonRadius,
+                      ),
+                    ),
+                  ),
                   child: const Text('Delete'),
                 ),
               ],
@@ -301,8 +325,11 @@ class _MedicationManagerScreenState
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(
+          padding: const EdgeInsets.fromLTRB(
             AppSpacing.screenPadding,
+            AppSpacing.sm,
+            AppSpacing.screenPadding,
+            AppSpacing.xl,
           ),
           child: Column(
             crossAxisAlignment:
@@ -397,7 +424,15 @@ class _MedicationManagerScreenState
                     padding: const EdgeInsets.all(
                       AppSpacing.lg,
                     ),
-                    decoration: _cardDecoration(),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(
+                        AppConstants.cardRadius,
+                      ),
+                      border: Border.all(
+                        color: AppColors.border,
+                      ),
+                    ),
                     child: Text(
                       'No medication intake has been recorded today.',
                       style: AppTextStyles.body,
@@ -420,44 +455,14 @@ class _MedicationManagerScreenState
                 height: AppSpacing.xl,
               ),
 
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(
-                  AppSpacing.lg,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(
-                    alpha: 0.06,
-                  ),
-                  borderRadius:
-                      BorderRadius.circular(20),
-                  border: Border.all(
-                    color: AppColors.primary.withValues(
-                      alpha: 0.12,
-                    ),
-                  ),
-                ),
-                child: Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.info_outline,
-                      color: AppColors.primary,
-                    ),
-                    const SizedBox(
-                      width: AppSpacing.sm,
-                    ),
-                    Expanded(
-                      child: Text(
-                        'Only add medicines and schedules provided '
-                        'by your healthcare team. CareCompanion does '
-                        'not prescribe, recommend, or change medication.',
-                        style: AppTextStyles.body,
-                      ),
-                    ),
-                  ],
-                ),
+              const SupportCard(
+                icon: Icons.info_outline,
+                iconColor: AppColors.primary,
+                title: 'Prescription Notice',
+                description:
+                    'Only add medicines and schedules provided '
+                    'by your healthcare team. CareCompanion does '
+                    'not prescribe, recommend, or change medication.',
               ),
 
               const SizedBox(
@@ -704,10 +709,18 @@ class _MedicationDialogState
         widget.existingMedication != null;
 
     return AlertDialog(
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius:
+            BorderRadius.circular(AppConstants.cardRadius),
+      ),
       title: Text(
         editing
             ? 'Edit Medicine'
             : 'Add Medicine',
+        style: AppTextStyles.cardTitle.copyWith(
+          color: AppColors.textPrimary,
+        ),
       ),
       content: SingleChildScrollView(
         child: Form(
@@ -715,14 +728,11 @@ class _MedicationDialogState
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextFormField(
+              CustomTextField(
                 controller: _nameController,
-                textInputAction:
-                    TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Medicine name',
-                  hintText: 'Enter prescribed medicine',
-                ),
+                labelText: 'Medicine name',
+                hintText: 'Enter prescribed medicine',
+                textInputAction: TextInputAction.next,
                 validator: (value) {
                   if (value == null ||
                       value.trim().isEmpty) {
@@ -737,18 +747,15 @@ class _MedicationDialogState
                 height: AppSpacing.sm,
               ),
 
-              TextFormField(
+              CustomTextField(
                 controller: _doseController,
+                labelText: 'Dose',
+                hintText: 'For example, 1 or 500',
                 keyboardType:
                     const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                textInputAction:
-                    TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Dose',
-                  hintText: 'For example, 1 or 500',
-                ),
+                textInputAction: TextInputAction.next,
                 validator: (value) {
                   if (value == null ||
                       value.trim().isEmpty) {
@@ -763,14 +770,11 @@ class _MedicationDialogState
                 height: AppSpacing.sm,
               ),
 
-              TextFormField(
+              CustomTextField(
                 controller: _unitController,
-                textInputAction:
-                    TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Unit',
-                  hintText: 'For example, tablet or mg',
-                ),
+                labelText: 'Unit',
+                hintText: 'For example, tablet or mg',
+                textInputAction: TextInputAction.next,
                 validator: (value) {
                   if (value == null ||
                       value.trim().isEmpty) {
@@ -791,14 +795,19 @@ class _MedicationDialogState
                   Icons.schedule_outlined,
                   color: AppColors.primary,
                 ),
-                title: const Text(
+                title: Text(
                   'When to take',
+                  style: AppTextStyles.body.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 subtitle: Text(
                   _selectedTime.format(context),
+                  style: AppTextStyles.body,
                 ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios,
+                  size: 16,
                 ),
                 onTap: _selectTime,
               ),
@@ -807,13 +816,12 @@ class _MedicationDialogState
                 height: AppSpacing.xs,
               ),
 
-              TextFormField(
+              CustomTextField(
                 controller: _notesController,
+                labelText: 'Notes (optional)',
+                hintText: 'Add your own notes',
                 maxLines: 3,
-                decoration: const InputDecoration(
-                  labelText: 'Notes (optional)',
-                  hintText: 'Add your own notes',
-                ),
+                textInputAction: TextInputAction.done,
               ),
             ],
           ),
@@ -824,12 +832,31 @@ class _MedicationDialogState
           onPressed: () {
             Navigator.pop(context);
           },
-          child: const Text('Cancel'),
+          child: Text(
+            'Cancel',
+            style: AppTextStyles.body.copyWith(
+              color: AppColors.textSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
-        FilledButton(
+        ElevatedButton(
           onPressed: _save,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(
+                AppConstants.buttonRadius,
+              ),
+            ),
+          ),
           child: Text(
             editing ? 'Save Changes' : 'Add',
+            style: AppTextStyles.body.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],
@@ -867,7 +894,7 @@ class _MedicationCard extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
@@ -979,12 +1006,12 @@ class _MedicationCard extends StatelessWidget {
           ),
 
           if (takenToday)
-            _StatusMessage(
+            const _StatusMessage(
               icon: Icons.check_circle_outline,
               message: 'Recorded as taken today.',
             )
           else if (missedToday)
-            _StatusMessage(
+            const _StatusMessage(
               icon: Icons.info_outline,
               message: 'Recorded as missed today.',
             )
@@ -994,6 +1021,18 @@ class _MedicationCard extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: onMissed,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.error,
+                      side: const BorderSide(color: AppColors.error),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          AppConstants.buttonRadius,
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                      ),
+                    ),
                     icon: const Icon(
                       Icons.close,
                     ),
@@ -1010,6 +1049,18 @@ class _MedicationCard extends StatelessWidget {
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: onTaken,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          AppConstants.buttonRadius,
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                      ),
+                    ),
                     icon: const Icon(
                       Icons.check,
                     ),
@@ -1158,7 +1209,7 @@ class _EmptyMedicationCard extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppConstants.cardRadius),
         border: Border.all(
           color: AppColors.border,
         ),
@@ -1193,30 +1244,16 @@ class _EmptyMedicationCard extends StatelessWidget {
           ),
 
           const SizedBox(
-            height: AppSpacing.md,
+            height: AppSpacing.lg,
           ),
 
-          ElevatedButton.icon(
+          PrimaryGradientButton(
+            text: 'Add Medicine',
+            icon: Icons.add,
             onPressed: onAdd,
-            icon: const Icon(
-              Icons.add,
-            ),
-            label: const Text(
-              'Add Medicine',
-            ),
           ),
         ],
       ),
     );
   }
-}
-
-BoxDecoration _cardDecoration() {
-  return BoxDecoration(
-    color: AppColors.surface,
-    borderRadius: BorderRadius.circular(20),
-    border: Border.all(
-      color: AppColors.border,
-    ),
-  );
 }
