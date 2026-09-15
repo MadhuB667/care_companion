@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
@@ -60,51 +61,51 @@ class _ProfileSetupScreenState
     ),
     _LanguageOption(
       code: 'hi',
-      name: 'हिन्दी',
+      name: 'ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬',
     ),
     _LanguageOption(
       code: 'te',
-      name: 'తెలుగు',
+      name: 'ÃƒÂ Ã‚Â°Ã‚Â¤ÃƒÂ Ã‚Â±Ã¢â‚¬Â ÃƒÂ Ã‚Â°Ã‚Â²ÃƒÂ Ã‚Â±Ã‚ÂÃƒÂ Ã‚Â°Ã¢â‚¬â€ÃƒÂ Ã‚Â±Ã‚Â',
     ),
     _LanguageOption(
       code: 'ta',
-      name: 'தமிழ்',
+      name: 'ÃƒÂ Ã‚Â®Ã‚Â¤ÃƒÂ Ã‚Â®Ã‚Â®ÃƒÂ Ã‚Â®Ã‚Â¿ÃƒÂ Ã‚Â®Ã‚Â´ÃƒÂ Ã‚Â¯Ã‚Â',
     ),
     _LanguageOption(
       code: 'kn',
-      name: 'ಕನ್ನಡ',
+      name: 'ÃƒÂ Ã‚Â²Ã¢â‚¬Â¢ÃƒÂ Ã‚Â²Ã‚Â¨ÃƒÂ Ã‚Â³Ã‚ÂÃƒÂ Ã‚Â²Ã‚Â¨ÃƒÂ Ã‚Â²Ã‚Â¡',
     ),
     _LanguageOption(
       code: 'ml',
-      name: 'മലയാളം',
+      name: 'ÃƒÂ Ã‚Â´Ã‚Â®ÃƒÂ Ã‚Â´Ã‚Â²ÃƒÂ Ã‚Â´Ã‚Â¯ÃƒÂ Ã‚Â´Ã‚Â¾ÃƒÂ Ã‚Â´Ã‚Â³ÃƒÂ Ã‚Â´Ã¢â‚¬Å¡',
     ),
     _LanguageOption(
       code: 'bn',
-      name: 'বাংলা',
+      name: 'ÃƒÂ Ã‚Â¦Ã‚Â¬ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¦Ã‚Â²ÃƒÂ Ã‚Â¦Ã‚Â¾',
     ),
     _LanguageOption(
       code: 'mr',
-      name: 'मराठी',
+      name: 'ÃƒÂ Ã‚Â¤Ã‚Â®ÃƒÂ Ã‚Â¤Ã‚Â°ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã‚Â ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬',
     ),
     _LanguageOption(
       code: 'gu',
-      name: 'ગુજરાતી',
+      name: 'ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬',
     ),
     _LanguageOption(
       code: 'pa',
-      name: 'ਪੰਜਾਬੀ',
+      name: 'ÃƒÂ Ã‚Â¨Ã‚ÂªÃƒÂ Ã‚Â©Ã‚Â°ÃƒÂ Ã‚Â¨Ã…â€œÃƒÂ Ã‚Â¨Ã‚Â¾ÃƒÂ Ã‚Â¨Ã‚Â¬ÃƒÂ Ã‚Â©Ã¢â€šÂ¬',
     ),
     _LanguageOption(
       code: 'ur',
-      name: 'اردو',
+      name: 'ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¯Ãƒâ„¢Ã‹â€ ',
     ),
     _LanguageOption(
       code: 'es',
-      name: 'Español',
+      name: 'EspaÃƒÆ’Ã‚Â±ol',
     ),
     _LanguageOption(
       code: 'fr',
-      name: 'Français',
+      name: 'FranÃƒÆ’Ã‚Â§ais',
     ),
     _LanguageOption(
       code: 'de',
@@ -112,7 +113,7 @@ class _ProfileSetupScreenState
     ),
     _LanguageOption(
       code: 'pt',
-      name: 'Português',
+      name: 'PortuguÃƒÆ’Ã‚Âªs',
     ),
     _LanguageOption(
       code: 'it',
@@ -120,19 +121,19 @@ class _ProfileSetupScreenState
     ),
     _LanguageOption(
       code: 'zh',
-      name: '中文',
+      name: 'ÃƒÂ¤Ã‚Â¸Ã‚Â­ÃƒÂ¦Ã¢â‚¬â€œÃ¢â‚¬Â¡',
     ),
     _LanguageOption(
       code: 'ja',
-      name: '日本語',
+      name: 'ÃƒÂ¦Ã¢â‚¬â€Ã‚Â¥ÃƒÂ¦Ã…â€œÃ‚Â¬ÃƒÂ¨Ã‚ÂªÃ…Â¾',
     ),
     _LanguageOption(
       code: 'ko',
-      name: '한국어',
+      name: 'ÃƒÂ­Ã¢â‚¬Â¢Ã…â€œÃƒÂªÃ‚ÂµÃ‚Â­ÃƒÂ¬Ã¢â‚¬â€œÃ‚Â´',
     ),
     _LanguageOption(
       code: 'ar',
-      name: 'العربية',
+      name: 'ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â©',
     ),
   ];
 
@@ -187,9 +188,9 @@ class _ProfileSetupScreenState
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Unable to select the profile picture. Please try again.',
+            AppLocalizations.of(context).unableToSelectProfilePicture,
           ),
           backgroundColor: AppColors.error,
         ),
@@ -279,7 +280,7 @@ class _ProfileSetupScreenState
                       children: [
                         Expanded(
                           child: Text(
-                            'Choose your preferred language',
+                            AppLocalizations.of(context).choosePreferredLanguage,
                             style:
                                 AppTextStyles.sectionTitle,
                           ),
@@ -305,7 +306,7 @@ class _ProfileSetupScreenState
                       alignment:
                           Alignment.centerLeft,
                       child: Text(
-                        'You can change this later in Settings.',
+                        AppLocalizations.of(context).canChangeLaterInSettings,
                         style: AppTextStyles.body,
                       ),
                     ),
@@ -508,7 +509,7 @@ class _ProfileSetupScreenState
         if (!mounted) return;
 
         _showLocationMessage(
-          'Location permission was not granted.',
+          AppLocalizations.of(context).locationPermissionNotGranted,
           isError: true,
         );
 
@@ -532,13 +533,13 @@ class _ProfileSetupScreenState
       });
 
       _showLocationMessage(
-        'Location access enabled successfully.',
+        AppLocalizations.of(context).locationAccessEnabledSuccess,
       );
     } catch (_) {
       if (!mounted) return;
 
       _showLocationMessage(
-        'Unable to enable location. Please try again.',
+        AppLocalizations.of(context).unableToEnableLocation,
         isError: true,
       );
     } finally {
@@ -555,26 +556,25 @@ class _ProfileSetupScreenState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text(
-            'Location is turned off',
+          title: Text(
+            AppLocalizations.of(context).locationIsTurnedOff,
           ),
-          content: const Text(
-            'Please turn on location services on your device '
-            'or browser and try again.',
+          content: Text(
+            AppLocalizations.of(context).turnOnLocationServicesContent,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             TextButton(
               onPressed: () async {
                 Navigator.pop(dialogContext);
                 await Geolocator.openLocationSettings();
               },
-              child: const Text('Open Settings'),
+              child: Text(AppLocalizations.of(context).openSettings),
             ),
           ],
         );
@@ -587,27 +587,25 @@ class _ProfileSetupScreenState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text(
-            'Location permission is blocked',
+          title: Text(
+            AppLocalizations.of(context).locationPermissionIsBlocked,
           ),
-          content: const Text(
-            'Location permission was previously denied. '
-            'Please enable location access from your device '
-            'or browser settings.',
+          content: Text(
+            AppLocalizations.of(context).locationPermissionBlockedContent,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             TextButton(
               onPressed: () async {
                 Navigator.pop(dialogContext);
                 await Geolocator.openAppSettings();
               },
-              child: const Text('Open Settings'),
+              child: Text(AppLocalizations.of(context).openSettings),
             ),
           ],
         );
@@ -642,9 +640,9 @@ class _ProfileSetupScreenState
 
     if (_selectedLanguageCode == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Please choose your preferred language.',
+            AppLocalizations.of(context).pleaseChoosePreferredLanguage,
           ),
           backgroundColor: AppColors.error,
         ),
@@ -662,7 +660,7 @@ class _ProfileSetupScreenState
 
       if (user == null) {
         throw Exception(
-          'No authenticated user found. Please return to login and try again.',
+          AppLocalizations.of(context).noAuthenticatedUserFound,
         );
       }
 
@@ -751,8 +749,7 @@ class _ProfileSetupScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Failed to save profile: '
-            '${e.toString().replaceFirst('Exception: ', '')}',
+            AppLocalizations.of(context).failedToSaveProfile(e.toString().replaceFirst('Exception: ', '')),
           ),
           backgroundColor: AppColors.error,
         ),
@@ -765,20 +762,18 @@ class _ProfileSetupScreenState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text(
-            'Profile picture not saved',
+          title: Text(
+            AppLocalizations.of(context).profilePictureNotSaved,
           ),
-          content: const Text(
-            'Your profile was saved successfully, but the '
-            'profile picture could not be uploaded. You can '
-            'add it later from Edit Profile.',
+          content: Text(
+            AppLocalizations.of(context).photoUploadErrorContent,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
               },
-              child: const Text('Continue'),
+              child: Text(AppLocalizations.of(context).continueButton),
             ),
           ],
         );
@@ -791,6 +786,7 @@ class _ProfileSetupScreenState
   // ---------------------------------------------------------------------------
 
   Future<void> _showNotificationChoice() async {
+    final l10n = AppLocalizations.of(context);
     final choice = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
@@ -801,10 +797,10 @@ class _ProfileSetupScreenState
             borderRadius: BorderRadius.circular(26),
           ),
           titlePadding: const EdgeInsets.fromLTRB(
+            20,
             24,
-            24,
-            24,
-            8,
+            20,
+            18,
           ),
           contentPadding: const EdgeInsets.fromLTRB(
             24,
@@ -835,10 +831,10 @@ class _ProfileSetupScreenState
                 ),
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Stay Connected',
-                  style: TextStyle(
+                  l10n.stayConnected,
+                  style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -846,13 +842,9 @@ class _ProfileSetupScreenState
               ),
             ],
           ),
-          content: const Text(
-            'Would you like to receive reminders and wellbeing '
-            'updates from CareCompanion?\n\n'
-            'You can choose exactly which types of notifications '
-            'you want to receive. You can also change your '
-            'preferences anytime in Settings.',
-            style: TextStyle(
+          content: Text(
+            l10n.notificationChoiceContent,
+            style: const TextStyle(
               color: AppColors.textSecondary,
               height: 1.55,
             ),
@@ -862,8 +854,8 @@ class _ProfileSetupScreenState
               onPressed: () {
                 Navigator.of(dialogContext).pop(false);
               },
-              child: const Text(
-                'Maybe Later',
+              child: Text(
+                l10n.maybeLater,
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
@@ -888,8 +880,8 @@ class _ProfileSetupScreenState
                       BorderRadius.circular(18),
                 ),
               ),
-              child: const Text(
-                'Choose Notifications',
+              child: Text(
+                l10n.chooseNotifications,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                 ),
@@ -939,6 +931,7 @@ class _ProfileSetupScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(
@@ -963,14 +956,14 @@ class _ProfileSetupScreenState
                       CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Profile Setup',
+                      l10n.profileSetup,
                       style: AppTextStyles.pageTitle,
                     ),
 
                     const SizedBox(height: AppSpacing.xs),
 
                     Text(
-                      "Let's personalize your care journey.",
+                      l10n.personalizeCareJourney,
                       style: AppTextStyles.body,
                     ),
 
@@ -988,7 +981,7 @@ class _ProfileSetupScreenState
 
                     Center(
                       child: Text(
-                        'UPLOAD PROFILE PICTURE (OPTIONAL)',
+                        l10n.uploadProfilePictureOptional,
                         style: AppTextStyles.body.copyWith(
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1,
@@ -1003,15 +996,15 @@ class _ProfileSetupScreenState
                     // FULL NAME
                     CustomTextField(
                       controller: _nameController,
-                      labelText: 'FULL NAME *',
-                      hintText: 'Enter your full name',
+                      labelText: l10n.fullNameRequiredLabel,
+                      hintText: l10n.enterFullNameHint,
                       prefixIcon: Icons.person_outline,
                       validator: (v) {
                         if (v == null || v.trim().isEmpty) {
-                          return 'Full name is required';
+                          return AppLocalizations.of(context).fullNameRequired;
                         }
                         if (v.trim().length < 2) {
-                          return 'Name must be at least 2 characters';
+                          return AppLocalizations.of(context).nameMinLength;
                         }
                         return null;
                       },
@@ -1026,17 +1019,17 @@ class _ProfileSetupScreenState
                         Expanded(
                           child: CustomTextField(
                             controller: _ageController,
-                            labelText: 'AGE *',
-                            hintText: 'Years',
+                            labelText: l10n.ageRequiredLabel,
+                            hintText: l10n.yearsHint,
                             prefixIcon: Icons.cake_outlined,
                             keyboardType: TextInputType.number,
                             validator: (v) {
                               if (v == null || v.trim().isEmpty) {
-                                return 'Age is required';
+                                return AppLocalizations.of(context).ageRequired;
                               }
                               final age = int.tryParse(v.trim());
                               if (age == null || age < 1 || age > 120) {
-                                return 'Enter valid age';
+                                return AppLocalizations.of(context).enterValidAge;
                               }
                               return null;
                             },
@@ -1054,8 +1047,8 @@ class _ProfileSetupScreenState
                     // EMAIL
                     CustomTextField(
                       controller: _emailController,
-                      labelText: 'EMAIL ADDRESS (OPTIONAL)',
-                      hintText: 'example@email.com',
+                      labelText: l10n.emailAddressOptionalLabel,
+                      hintText: l10n.emailAddressOptionalLabel,
                       prefixIcon: Icons.email_outlined,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
@@ -1064,7 +1057,7 @@ class _ProfileSetupScreenState
                           if (!RegExp(
                             r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$',
                           ).hasMatch(v.trim())) {
-                            return 'Enter a valid email';
+                            return AppLocalizations.of(context).enterValidEmail;
                           }
                         }
                         return null;
@@ -1107,16 +1100,14 @@ class _ProfileSetupScreenState
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Your data is secure',
+                                  l10n.yourDataIsSecure,
                                   style: AppTextStyles.cardTitle.copyWith(
                                     color: AppColors.textPrimary,
                                   ),
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
                                 Text(
-                                  'We use industry-standard encryption to ensure '
-                                  'your personal health data stays private and '
-                                  'accessible only to you.',
+                                  l10n.securityDataDescription,
                                   style: AppTextStyles.body,
                                 ),
                               ],
@@ -1155,7 +1146,7 @@ class _ProfileSetupScreenState
                         ),
                       )
                     : PrimaryGradientButton(
-                        text: 'Complete Setup',
+                        text: l10n.completeSetup,
                         onPressed: _completeSetup,
                       ),
               ),
@@ -1210,7 +1201,7 @@ class _ProfileSetupScreenState
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'You can change this later in Settings.',
+                    AppLocalizations.of(context).canChangeLaterInSettings,
                     style: AppTextStyles.body,
                   ),
                 ],
@@ -1231,6 +1222,7 @@ class _ProfileSetupScreenState
   // ---------------------------------------------------------------------------
 
   Widget _buildLocationCard() {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
@@ -1274,13 +1266,13 @@ class _ProfileSetupScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Location Permissions',
+                      l10n.locationPermissions,
                       style: AppTextStyles.cardTitle.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
                     Text(
-                      '(OPTIONAL)',
+                      l10n.optionalTag,
                       style: AppTextStyles.body.copyWith(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.bold,
@@ -1297,8 +1289,8 @@ class _ProfileSetupScreenState
 
           Text(
             _locationEnabled
-                ? 'Location access is enabled. You can use location-based features such as finding nearby care services.'
-                : 'Enable location to help find nearby clinics, emergency centers, and wellness specialists tailored to your area.',
+                ? l10n.locationAccessEnabledDesc
+                : l10n.enableLocationDesc,
             style: AppTextStyles.body,
           ),
 
@@ -1332,8 +1324,8 @@ class _ProfileSetupScreenState
                     )
                   : Text(
                       _locationEnabled
-                          ? 'Location Enabled'
-                          : 'Enable Location',
+                          ? l10n.locationEnabled
+                          : l10n.enableLocation,
                       style: AppTextStyles.body.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
@@ -1347,11 +1339,12 @@ class _ProfileSetupScreenState
   }
 
   Widget _buildBloodGroupDropdown() {
+    final l10n = AppLocalizations.of(context);
     return DropdownButtonFormField<String>(
       initialValue: _selectedBloodGroup,
       decoration: InputDecoration(
-        labelText: 'BLOOD GROUP *',
-        hintText: 'Select',
+        labelText: l10n.bloodGroupRequiredLabel,
+        hintText: l10n.selectHint,
         filled: true,
         fillColor: AppColors.surface,
         contentPadding: const EdgeInsets.symmetric(
@@ -1386,12 +1379,12 @@ class _ProfileSetupScreenState
         ),
       ),
       hint: Text(
-        'Select',
+        l10n.selectHint,
         style: AppTextStyles.body,
       ),
       validator: (v) {
         if (v == null || v.isEmpty) {
-          return 'Required';
+          return AppLocalizations.of(context).bloodGroupRequired;
         }
         return null;
       },

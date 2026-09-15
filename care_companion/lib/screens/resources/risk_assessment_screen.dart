@@ -81,7 +81,7 @@ class RiskAssessmentScreen extends StatelessWidget {
                   const SizedBox(height: AppSpacing.xs),
 
                   const Text(
-                    'Takes about 3–5 minutes to complete. Your answers are private and used only for educational purposes.',
+                    'Takes about 3â€“5 minutes to complete. Your answers are private and used only for educational purposes.',
                     textAlign: TextAlign.center,
                     style: AppTextStyles.body,
                   ),

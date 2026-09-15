@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/cards/support_card.dart';
@@ -122,7 +123,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Could not save notification preferences: $e',
+              '${AppLocalizations.of(context).couldNotSaveNotificationPreferences}: $e',
             ),
             backgroundColor: AppColors.error,
           ),
@@ -157,7 +158,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Could not save notification preference: $e',
+              '${AppLocalizations.of(context).couldNotSaveNotificationPreference}: $e',
             ),
             backgroundColor: AppColors.error,
           ),
@@ -174,10 +175,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Notification Preferences',
+      appBar: CustomAppBar(
+        title: l10n.notificationPreferencesTitle,
         showBackButton: true,
       ),
       body: _isLoading
@@ -191,15 +194,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Stay Updated',
+                  Text(
+                    l10n.stayUpdatedTitle,
                     style: AppTextStyles.sectionTitle,
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  const Text(
-                    'Choose whether you would like to receive '
-                    'notifications from CareCompanion and select '
-                    'the types that are useful to you.',
+                  Text(
+                    l10n.stayUpdatedDesc,
                     style: AppTextStyles.body,
                   ),
                   const SizedBox(height: AppSpacing.xl),
@@ -208,10 +209,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     children: [
                       _buildSwitchTile(
                         icon: Icons.notifications_active_outlined,
-                        title: 'CareCompanion Notifications',
-                        subtitle:
-                            'Allow CareCompanion to send you reminders '
-                            'and wellbeing updates.',
+                        title: l10n.careCompanionNotifications,
+                        subtitle: l10n.careCompanionNotificationsDesc,
                         value: _notificationsEnabled,
                         onChanged: _setNotificationsEnabled,
                       ),
@@ -223,13 +222,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Choose What You Receive',
+                      Text(
+                        l10n.chooseWhatYouReceive,
                         style: AppTextStyles.cardTitle,
                       ),
                       if (!_notificationsEnabled)
                         Text(
-                          'Disabled',
+                          l10n.disabledLabel,
                           style: AppTextStyles.body.copyWith(
                             fontSize: 12,
                             color: AppColors.textSecondary,
@@ -244,10 +243,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     children: [
                       _buildSwitchTile(
                         icon: Icons.favorite_border_rounded,
-                        title: 'Breast Health Reminders',
-                        subtitle:
-                            'Gentle reminders related to breast health '
-                            'awareness and care.',
+                        title: l10n.breastHealthReminders,
+                        subtitle: l10n.breastHealthRemindersDesc,
                         value: _breastHealthReminders,
                         onChanged: _notificationsEnabled
                             ? (value) => _setCategory(
@@ -262,10 +259,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                       _buildSwitchTile(
                         icon: Icons.self_improvement_rounded,
-                        title: 'Mental Wellbeing',
-                        subtitle:
-                            'Gentle wellbeing, breathing and self-care '
-                            'reminders.',
+                        title: l10n.mentalWellbeingTitle,
+                        subtitle: l10n.mentalWellbeingRemindersDesc,
                         value: _mentalWellbeingReminders,
                         onChanged: _notificationsEnabled
                             ? (value) => _setCategory(
@@ -280,10 +275,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                       _buildSwitchTile(
                         icon: Icons.calendar_month_outlined,
-                        title: 'Screening Reminders',
-                        subtitle:
-                            'Reminders to keep up with appropriate '
-                            'breast health screening.',
+                        title: l10n.screeningReminders,
+                        subtitle: l10n.screeningRemindersDesc,
                         value: _screeningReminders,
                         onChanged: _notificationsEnabled
                             ? (value) => _setCategory(
@@ -298,10 +291,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                       _buildSwitchTile(
                         icon: Icons.mood_outlined,
-                        title: 'Daily Mood Check-in',
-                        subtitle:
-                            'A gentle reminder to check in with '
-                            'how you are feeling.',
+                        title: l10n.dailyMoodCheckIn,
+                        subtitle: l10n.dailyMoodCheckInDesc,
                         value: _moodCheckIns,
                         onChanged: _notificationsEnabled
                             ? (value) => _setCategory(
@@ -316,10 +307,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                       _buildSwitchTile(
                         icon: Icons.spa_outlined,
-                        title: 'Self-Care Reminders',
-                        subtitle:
-                            'Occasional reminders to pause, breathe '
-                            'and take care of yourself.',
+                        title: l10n.selfCareRemindersTitle,
+                        subtitle: l10n.selfCareRemindersDesc,
                         value: _selfCareReminders,
                         onChanged: _notificationsEnabled
                             ? (value) => _setCategory(
@@ -334,12 +323,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                   const SizedBox(height: AppSpacing.xl),
 
-                  const SupportCard(
+                  SupportCard(
                     icon: Icons.info_outline_rounded,
                     iconColor: AppColors.primary,
-                    title: 'Notification Control',
-                    description:
-                        'You are always in control of your notification preferences. You can turn notifications off or change individual categories at any time. Your device settings may also affect notification delivery.',
+                    title: l10n.notificationControlHeader,
+                    description: l10n.notificationControlDescDetail,
                   ),
 
                   const SizedBox(height: AppSpacing.xl),

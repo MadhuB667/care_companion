@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
@@ -63,8 +64,10 @@ class _OtpScreenState extends State<OtpScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter a valid 6-digit OTP'),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).pleaseEnterValid6DigitOtp,
+          ),
           backgroundColor: AppColors.error,
         ),
       );
@@ -124,8 +127,10 @@ class _OtpScreenState extends State<OtpScreen> {
           if (!mounted) return;
 
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('A new demo OTP is ready. Use 123456.'),
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context).newDemoOtpReady,
+              ),
             ),
           );
 
@@ -168,10 +173,12 @@ class _OtpScreenState extends State<OtpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'OTP Verification',
+      appBar: CustomAppBar(
+        title: l10n.otpVerification,
         showBackButton: true,
       ),
       body: SafeArea(
@@ -206,15 +213,15 @@ class _OtpScreenState extends State<OtpScreen> {
               const SizedBox(height: AppSpacing.xl),
 
               // TITLE & SUBTITLE
-              const Text(
-                'OTP Verification',
+              Text(
+                l10n.otpVerification,
                 style: AppTextStyles.sectionTitle,
               ),
 
               const SizedBox(height: AppSpacing.xs),
 
               Text(
-                'Enter the verification code sent to\n${widget.phoneNumber}',
+                l10n.enterVerificationCodeSentTo(widget.phoneNumber),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body,
               ),
@@ -232,10 +239,10 @@ class _OtpScreenState extends State<OtpScreen> {
                     color: AppColors.border,
                   ),
                 ),
-                child: const Text(
-                  'Demo mode: use OTP 123456',
+                child: Text(
+                  l10n.demoModeUseOtp,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -248,7 +255,7 @@ class _OtpScreenState extends State<OtpScreen> {
               CustomTextField(
                 controller: _otpController,
                 hintText: '000000',
-                labelText: '6-digit OTP',
+                labelText: l10n.sixDigitOtp,
                 prefixIcon: Icons.lock_outline_rounded,
                 keyboardType: TextInputType.number,
                 maxLength: 6,
@@ -269,7 +276,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       ),
                     )
                   : PrimaryGradientButton(
-                      text: 'Verify Code',
+                      text: l10n.verifyCode,
                       onPressed: _verifyOtp,
                     ),
 
@@ -291,8 +298,8 @@ class _OtpScreenState extends State<OtpScreen> {
                       _resendCountdown == 0 ? _resendOtp : null,
                   child: Text(
                     _resendCountdown > 0
-                        ? 'Resend Code in ${_resendCountdown}s'
-                        : 'Resend Code',
+                        ? l10n.resendCodeIn(_resendCountdown)
+                        : l10n.resendCode,
                     style: TextStyle(
                       color: _resendCountdown == 0
                           ? AppColors.primary
@@ -305,10 +312,10 @@ class _OtpScreenState extends State<OtpScreen> {
 
               const SizedBox(height: AppSpacing.xxl),
 
-              const Text(
-                'Secure verification helps keep your account protected.',
+              Text(
+                l10n.secureVerificationFooter,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textSecondary,
                 ),

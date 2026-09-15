@@ -163,7 +163,7 @@ class _SymptomLogScreenState extends State<SymptomLogScreen> {
 
     final period = localDate.hour >= 12 ? 'PM' : 'AM';
 
-    return '$day/$month/$year • $hour:$minute $period';
+    return '$day/$month/$year â€¢ $hour:$minute $period';
   }
 
   @override

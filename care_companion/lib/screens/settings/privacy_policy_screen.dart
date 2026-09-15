@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/cards/support_card.dart';
 
@@ -12,10 +13,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Privacy Policy',
+      appBar: CustomAppBar(
+        title: l10n.privacyPolicyTitle,
         showBackButton: true,
       ),
       body: SingleChildScrollView(
@@ -23,121 +26,96 @@ class PrivacyPolicyScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildIntro(),
+            _buildIntro(l10n),
 
             const SizedBox(height: AppSpacing.lg),
 
             _buildSection(
               number: '1',
-              title: 'Information We Collect',
-              content:
-                  'CareCompanion may collect information that you provide when using the app, including your name, age, blood group, and optional email address. '
-                  'The app may also store information that you choose to provide through features such as breast health assessments and mental wellbeing check-ins.',
+              title: l10n.privacySection1Title,
+              content: l10n.privacySection1Content,
             ),
 
             _buildSection(
               number: '2',
-              title: 'How We Use Your Information',
-              content:
-                  'The information you provide is used to support and personalize your CareCompanion experience. '
-                  'For example, profile information can be used to display your account details, while information you provide through wellbeing and breast health features can be used to provide educational guidance within the app.',
+              title: l10n.privacySection2Title,
+              content: l10n.privacySection2Content,
             ),
 
             _buildSection(
               number: '3',
-              title: 'Health & Wellbeing Information',
-              content:
-                  'Some CareCompanion features allow you to enter information about your breast health, wellbeing, symptoms, or other personal experiences. '
-                  'You choose whether to provide this information. CareCompanion is an educational and supportive platform and does not use this information to provide a medical diagnosis.',
+              title: l10n.privacySection3Title,
+              content: l10n.privacySection3Content,
             ),
 
             _buildSection(
               number: '4',
-              title: 'How Your Data Is Stored',
-              content:
-                  'Account and application data may be stored using Supabase, the backend service used by CareCompanion. '
-                  'Access to stored information is intended to be limited according to the application\'s authentication and database access controls.',
+              title: l10n.privacySection4Title,
+              content: l10n.privacySection4Content,
             ),
 
             _buildSection(
               number: '5',
-              title: 'Information Sharing',
-              content:
-                  'CareCompanion does not intentionally make your personal information publicly visible through the app. '
-                  'Information may be processed by the technical services required to operate the application, such as its backend infrastructure.',
+              title: l10n.privacySection5Title,
+              content: l10n.privacySection5Content,
             ),
 
             _buildSection(
               number: '6',
-              title: 'Location Information',
-              content:
-                  'Location access is optional. If you choose to enable location permissions, location information may be used to help identify nearby healthcare facilities, emergency centers, or other relevant services. '
-                  'You can manage location permissions through your device settings.',
+              title: l10n.privacySection6Title,
+              content: l10n.privacySection6Content,
             ),
 
             _buildSection(
               number: '7',
-              title: 'Notifications',
-              content:
-                  'You can control your CareCompanion notification preferences from the Notification Preferences section in Settings. '
-                  'Your device may also provide additional controls for notifications.',
+              title: l10n.privacySection7Title,
+              content: l10n.privacySection7Content,
             ),
 
             _buildSection(
               number: '8',
-              title: 'Your Choices',
-              content:
-                  'You can choose what information to provide to CareCompanion and can change profile information through Edit Profile. '
-                  'Optional features such as location access can be declined.',
+              title: l10n.privacySection8Title,
+              content: l10n.privacySection8Content,
             ),
 
             _buildSection(
               number: '9',
-              title: 'Data Security',
-              content:
-                  'We take reasonable measures to protect information handled by the application. '
-                  'However, no method of electronic storage or transmission can be guaranteed to be completely secure.',
+              title: l10n.privacySection9Title,
+              content: l10n.privacySection9Content,
             ),
 
             _buildSection(
               number: '10',
-              title: 'Medical Disclaimer',
-              content:
-                  'CareCompanion does not diagnose, treat, cure, or prevent medical conditions. '
-                  'Information and assessment results provided by the app are intended for educational and supportive purposes only. '
-                  'If you have concerning or persistent symptoms, consult a qualified healthcare professional.',
+              title: l10n.privacySection10Title,
+              content: l10n.privacySection10Content,
             ),
 
             _buildSection(
               number: '11',
-              title: 'Changes to This Policy',
-              content:
-                  'This Privacy Policy may be updated as CareCompanion develops and its features change. '
-                  'Any updated version should be made available within the application.',
+              title: l10n.privacySection11Title,
+              content: l10n.privacySection11Content,
             ),
 
             _buildSection(
               number: '12',
-              title: 'Contact Us',
-              content:
-                  'If you have questions or concerns about privacy or the information handled by CareCompanion, please use the Contact Us section available in Settings.',
+              title: l10n.contactUsTitle,
+              content: l10n.privacySection12Content,
             ),
 
             const SizedBox(height: AppSpacing.lg),
 
-            const SupportCard(
+            SupportCard(
               icon: Icons.privacy_tip_outlined,
               iconColor: AppColors.primary,
-              title: 'Privacy matters',
-              description:
-                  'Please only provide information that you are comfortable storing in the application.',
+              title: l10n.privacyMattersTitle,
+              description: l10n.privacyMattersDesc,
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
             Center(
               child: Text(
-                'Last updated: September 2026',
+                l10n.lastUpdatedSeptember2026,
                 style: AppTextStyles.body.copyWith(
                   fontSize: 12,
                 ),
@@ -151,7 +129,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildIntro() {
+  Widget _buildIntro(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -175,9 +153,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
             size: 34,
           ),
           const SizedBox(height: AppSpacing.sm),
-          const Text(
-            'Your Privacy',
-            style: TextStyle(
+          Text(
+            l10n.privacyPolicyTitle,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -185,7 +163,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'This policy explains what information CareCompanion handles and how it is used within the app.',
+            l10n.privacyIntroSubtitle,
             style: AppTextStyles.body.copyWith(
               color: Colors.white,
             ),

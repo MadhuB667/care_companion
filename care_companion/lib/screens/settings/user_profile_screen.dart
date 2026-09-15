@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/profile/profile_info_card.dart';
@@ -42,18 +43,20 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'My Profile',
+      appBar: CustomAppBar(
+        title: l10n.myProfileTitle,
         showBackButton: true,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _userData == null
-              ? const Center(
+              ? Center(
                   child: Text(
-                    'No profile data found.',
+                    l10n.noProfileDataFound,
                     style: AppTextStyles.body,
                   ),
                 )
@@ -79,20 +82,20 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xl),
                       ProfileInfoCard(
-                        title: 'Personal Information',
+                        title: l10n.personalInformationSection,
                         icon: Icons.person_outline,
                         items: [
                           {
-                            'label': 'Age',
+                            'label': l10n.ageItemLabel,
                             'value': '${_userData!['age'] ?? '-'}',
                           },
                           {
-                            'label': 'Blood Group',
+                            'label': l10n.bloodGroupItemLabel,
                             'value': _userData!['bloodGroup'] ?? '-',
                           },
                           {
-                            'label': 'Email',
-                            'value': _userData!['email'] ?? 'Not provided',
+                            'label': l10n.emailItemLabel,
+                            'value': _userData!['email'] ?? l10n.notProvidedLabel,
                           },
                         ],
                       ),

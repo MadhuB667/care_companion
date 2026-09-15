@@ -167,7 +167,7 @@ class _AddDoctorScreenState extends State<AddDoctorScreen> {
               Text(
                 _isEditing
                     ? 'Update the contact information for this doctor.'
-                    : 'Save a doctor’s contact details for quick access.',
+                    : 'Save a doctorâ€™s contact details for quick access.',
                 style: AppTextStyles.body.copyWith(
                   color: AppColors.textSecondary,
                 ),

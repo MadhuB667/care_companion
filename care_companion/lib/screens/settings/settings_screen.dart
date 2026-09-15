@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../auth/login_screen.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
@@ -83,10 +84,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: "Settings",
+      appBar: CustomAppBar(
+        title: l10n.settingsTitle,
         showBackButton: true,
       ),
       body: SingleChildScrollView(
@@ -95,15 +98,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Account Settings
-            const SectionHeader(
-              title: "Account Settings",
+            SectionHeader(
+              title: l10n.accountSettingsSection,
             ),
 
             SettingsGroup(
               children: [
                 SettingsTile(
                   icon: Icons.person_outline_rounded,
-                  title: "Edit Profile",
+                  title: l10n.editProfileTitle,
                   onTap: () => _navigate(
                     context,
                     const EditProfileScreen(),
@@ -111,7 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.language_rounded,
-                  title: "Language",
+                  title: l10n.languageTitle,
                   trailingText: _selectedLanguage,
                   showDivider: false,
                   onTap: () => _openLanguageScreen(context),
@@ -120,15 +123,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
 
             /// My Health
-            const SectionHeader(
-              title: "My Health",
+            SectionHeader(
+              title: l10n.myHealthSection,
             ),
 
             SettingsGroup(
               children: [
                 SettingsTile(
                   icon: Icons.assignment_outlined,
-                  title: "Assessment History",
+                  title: l10n.assessmentHistoryTitle,
                   onTap: () => _navigate(
                     context,
                     const HealthHistoryScreen(
@@ -138,7 +141,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.mood_outlined,
-                  title: "Mood History",
+                  title: l10n.moodHistoryTitle,
                   onTap: () => _navigate(
                     context,
                     const HealthHistoryScreen(
@@ -148,7 +151,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.medical_information_outlined,
-                  title: "Symptom History",
+                  title: l10n.symptomHistoryTitle,
                   onTap: () => _navigate(
                     context,
                     const HealthHistoryScreen(
@@ -158,7 +161,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.water_drop_outlined,
-                  title: "Water Intake",
+                  title: l10n.waterIntakeTitle,
                   onTap: () => _navigate(
                     context,
                     const HealthHistoryScreen(
@@ -168,7 +171,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.medication_outlined,
-                  title: "Medication History",
+                  title: l10n.medicationHistoryTitle,
                   onTap: () => _navigate(
                     context,
                     const HealthHistoryScreen(
@@ -178,7 +181,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.self_improvement_outlined,
-                  title: "Wellbeing History",
+                  title: l10n.wellbeingHistoryTitle,
                   showDivider: false,
                   onTap: () => _navigate(
                     context,
@@ -191,15 +194,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
 
             /// App Preferences
-            const SectionHeader(
-              title: "App Preferences",
+            SectionHeader(
+              title: l10n.appPreferencesSection,
             ),
 
             SettingsGroup(
               children: [
                 SettingsTile(
                   icon: Icons.notifications_none_rounded,
-                  title: "Notification Preferences",
+                  title: l10n.notificationPreferencesTitle,
                   showDivider: false,
                   onTap: () => _navigate(
                     context,
@@ -210,15 +213,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
 
             /// Privacy
-            const SectionHeader(
-              title: "Privacy & Security",
+            SectionHeader(
+              title: l10n.privacyAndSecuritySection,
             ),
 
             SettingsGroup(
               children: [
                 SettingsTile(
                   icon: Icons.privacy_tip_outlined,
-                  title: "Privacy Policy",
+                  title: l10n.privacyPolicyTitle,
                   trailingIcon: Icons.open_in_new_rounded,
                   onTap: () => _navigate(
                     context,
@@ -227,7 +230,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.description_outlined,
-                  title: "Terms of Service",
+                  title: l10n.termsOfServiceTitle,
                   trailingIcon: Icons.open_in_new_rounded,
                   showDivider: false,
                   onTap: () => _navigate(
@@ -239,15 +242,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
 
             /// Support
-            const SectionHeader(
-              title: "Support",
+            SectionHeader(
+              title: l10n.supportSection,
             ),
 
             SettingsGroup(
               children: [
                 SettingsTile(
                   icon: Icons.help_outline_rounded,
-                  title: "Help Center",
+                  title: l10n.helpCenterTitle,
                   onTap: () => _navigate(
                     context,
                     const HelpCenterScreen(),
@@ -255,7 +258,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SettingsTile(
                   icon: Icons.call_outlined,
-                  title: "Contact Us",
+                  title: l10n.contactUsTitle,
                   showDivider: false,
                   onTap: () => _navigate(
                     context,
@@ -272,28 +275,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             /// Logout
             PrimaryGradientButton(
-              text: "Logout",
+              text: l10n.logoutTitle,
               icon: Icons.logout_rounded,
               onPressed: () async {
                 final confirm = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: const Text('Confirm Logout'),
-                    content: const Text(
-                      'Are you sure you want to log out?',
-                    ),
+                    title: Text(l10n.confirmLogoutTitle),
+                    content: Text(l10n.confirmLogoutMessage),
                     actions: [
                       TextButton(
                         onPressed: () =>
                             Navigator.pop(ctx, false),
-                        child: const Text('Cancel'),
+                        child: Text(l10n.cancelButton),
                       ),
                       TextButton(
                         onPressed: () =>
                             Navigator.pop(ctx, true),
-                        child: const Text(
-                          'Logout',
-                          style: TextStyle(
+                        child: Text(
+                          l10n.logoutTitle,
+                          style: const TextStyle(
                             color: Colors.redAccent,
                           ),
                         ),
@@ -319,10 +320,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             const SizedBox(height: AppSpacing.lg),
 
-            const Center(
+            Center(
               child: Text(
-                "Version 1.0.0",
-                style: TextStyle(
+                l10n.appVersionLabel('1.0.0'),
+                style: const TextStyle(
                   color: AppColors.textSecondary,
                 ),
               ),

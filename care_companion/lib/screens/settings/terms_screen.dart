@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/cards/support_card.dart';
 
@@ -12,10 +13,12 @@ class TermsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Terms of Service',
+      appBar: CustomAppBar(
+        title: l10n.termsOfServiceTitle,
         showBackButton: true,
       ),
       body: SingleChildScrollView(
@@ -23,116 +26,102 @@ class TermsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildIntro(),
+            _buildIntro(l10n),
 
             const SizedBox(height: AppSpacing.lg),
 
             _buildSection(
               number: '1',
-              title: 'Acceptance of Terms',
-              content:
-                  'By using CareCompanion, you agree to use the application responsibly and in accordance with these Terms of Service. If you do not agree with these terms, please do not use the application.',
+              title: l10n.termsSection1Title,
+              content: l10n.termsSection1Content,
             ),
 
             _buildSection(
               number: '2',
-              title: 'Purpose of CareCompanion',
-              content:
-                  'CareCompanion is designed to provide educational information, wellbeing support, health awareness resources, and access to support services. The application is not a replacement for professional medical care.',
+              title: l10n.termsSection2Title,
+              content: l10n.termsSection2Content,
             ),
 
             _buildSection(
               number: '3',
-              title: 'No Medical Diagnosis',
-              content:
-                  'CareCompanion does not diagnose medical conditions and does not provide medical treatment. Information provided through breast health assessments, wellbeing features, articles, and other resources is intended for educational and supportive purposes.',
+              title: l10n.termsSection3Title,
+              content: l10n.termsSection3Content,
             ),
 
             _buildSection(
               number: '4',
-              title: 'Emergency Situations',
-              content:
-                  'CareCompanion is not an emergency medical service. If you are experiencing a medical emergency, contact your local emergency service or seek immediate assistance from a qualified healthcare professional.',
+              title: l10n.termsSection4Title,
+              content: l10n.termsSection4Content,
             ),
 
             _buildSection(
               number: '5',
-              title: 'Use of Health Information',
-              content:
-                  'Some features allow you to provide information about your health, symptoms, wellbeing, and personal circumstances. You are responsible for deciding what information you choose to enter into the application.',
+              title: l10n.termsSection5Title,
+              content: l10n.termsSection5Content,
             ),
 
             _buildSection(
               number: '6',
-              title: 'Account Information',
-              content:
-                  'You are responsible for providing accurate information when setting up your profile and for keeping your account access secure. You should notify the appropriate support channel if you believe your account has been accessed without authorization.',
+              title: l10n.termsSection6Title,
+              content: l10n.termsSection6Content,
             ),
 
             _buildSection(
               number: '7',
-              title: 'Acceptable Use',
-              content:
-                  'You agree not to misuse the application, interfere with its operation, attempt unauthorized access, or use the application for unlawful purposes.',
+              title: l10n.termsSection7Title,
+              content: l10n.termsSection7Content,
             ),
 
             _buildSection(
               number: '8',
-              title: 'Third-Party Services',
-              content:
-                  'CareCompanion may rely on third-party services to provide certain functionality, such as backend storage, maps, websites, or communication services. Use of those services may also be subject to their respective terms and policies.',
+              title: l10n.termsSection8Title,
+              content: l10n.termsSection8Content,
             ),
 
             _buildSection(
               number: '9',
-              title: 'External Resources',
-              content:
-                  'Links and information about healthcare providers, hotlines, hospitals, blood donation services, and other organizations are provided for convenience. Availability and information provided by external organizations may change, and users should verify details when necessary.',
+              title: l10n.termsSection9Title,
+              content: l10n.termsSection9Content,
             ),
 
             _buildSection(
               number: '10',
-              title: 'Limitation of Responsibility',
-              content:
-                  'CareCompanion is provided as a supportive and educational platform. We do not guarantee that all information will always be complete, current, or suitable for every individual situation. Medical decisions should be made with an appropriately qualified healthcare professional.',
+              title: l10n.termsSection10Title,
+              content: l10n.termsSection10Content,
             ),
 
             _buildSection(
               number: '11',
-              title: 'Changes to the Service',
-              content:
-                  'CareCompanion may be updated, modified, or expanded over time. Features and content may change as the application develops.',
+              title: l10n.termsSection11Title,
+              content: l10n.termsSection11Content,
             ),
 
             _buildSection(
               number: '12',
-              title: 'Changes to These Terms',
-              content:
-                  'These Terms of Service may be updated when necessary. Continued use of CareCompanion after an updated version is made available indicates acceptance of the updated terms.',
+              title: l10n.termsSection12Title,
+              content: l10n.termsSection12Content,
             ),
 
             _buildSection(
               number: '13',
-              title: 'Contact',
-              content:
-                  'If you have questions about these Terms of Service, please use the Contact Us section available in the CareCompanion Settings.',
+              title: l10n.contactUsTitle,
+              content: l10n.termsSection13Content,
             ),
 
             const SizedBox(height: AppSpacing.lg),
 
-            const SupportCard(
+            SupportCard(
               icon: Icons.gavel_rounded,
               iconColor: AppColors.primary,
-              title: 'Use CareCompanion responsibly',
-              description:
-                  'For medical concerns, always rely on advice from a qualified healthcare professional.',
+              title: l10n.useCareCompanionResponsiblyTitle,
+              description: l10n.useCareCompanionResponsiblyDesc,
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
             Center(
               child: Text(
-                'Last updated: September 2026',
+                l10n.lastUpdatedSeptember2026,
                 style: AppTextStyles.body.copyWith(
                   fontSize: 12,
                 ),
@@ -146,7 +135,7 @@ class TermsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildIntro() {
+  Widget _buildIntro(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -170,9 +159,9 @@ class TermsScreen extends StatelessWidget {
             size: 34,
           ),
           const SizedBox(height: AppSpacing.sm),
-          const Text(
-            'Terms of Service',
-            style: TextStyle(
+          Text(
+            l10n.termsOfServiceTitle,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -180,7 +169,7 @@ class TermsScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Please read these terms before using CareCompanion.',
+            l10n.termsIntroSubtitle,
             style: AppTextStyles.body.copyWith(
               color: Colors.white,
             ),

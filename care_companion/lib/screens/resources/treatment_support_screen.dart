@@ -219,7 +219,7 @@ class _TreatmentSupportScreenState
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text(
-          'Today’s wellbeing check-in was saved.',
+          'Todayâ€™s wellbeing check-in was saved.',
         ),
       ),
     );
@@ -1040,7 +1040,7 @@ class _CareCard extends StatelessWidget {
                     CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '•',
+                    'â€¢',
                     style: AppTextStyles.body.copyWith(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,

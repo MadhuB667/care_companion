@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
@@ -72,19 +73,20 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   }
 
   String get _title {
+    final l10n = AppLocalizations.of(context);
     switch (widget.type) {
       case HealthHistoryType.assessments:
-        return 'Assessment History';
+        return l10n.assessmentHistoryTitle;
       case HealthHistoryType.mood:
-        return 'Mood History';
+        return l10n.moodHistoryTitle;
       case HealthHistoryType.symptoms:
-        return 'Symptom History';
+        return l10n.symptomHistoryTitle;
       case HealthHistoryType.water:
-        return 'Water Intake';
+        return l10n.waterIntakeTitle;
       case HealthHistoryType.medications:
-        return 'Medication History';
+        return l10n.medicationHistoryTitle;
       case HealthHistoryType.wellbeing:
-        return 'Wellbeing History';
+        return l10n.wellbeingHistoryTitle;
     }
   }
 
@@ -106,53 +108,56 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   }
 
   String get _description {
+    final l10n = AppLocalizations.of(context);
     switch (widget.type) {
       case HealthHistoryType.assessments:
-        return 'Review your previous breast health assessments and the information recorded at each assessment.';
+        return l10n.reviewPreviousBreastHealthAssessments;
       case HealthHistoryType.mood:
-        return 'Review your previous mood check-ins over time.';
+        return l10n.reviewPreviousMoodCheckIns;
       case HealthHistoryType.symptoms:
-        return 'Review symptoms you have recorded and the dates they were logged.';
+        return l10n.reviewSymptomsRecorded;
       case HealthHistoryType.water:
-        return 'Review your water intake records over time.';
+        return l10n.reviewWaterIntakeRecords;
       case HealthHistoryType.medications:
-        return 'Review your medicines and medication intake history over time.';
+        return l10n.reviewMedicinesAndIntakeHistory;
       case HealthHistoryType.wellbeing:
-        return 'Review breathing exercises and soothing activities you have used.';
+        return l10n.reviewBreathingExercisesAndSoothingActivities;
     }
   }
 
   String get _emptyTitle {
+    final l10n = AppLocalizations.of(context);
     switch (widget.type) {
       case HealthHistoryType.assessments:
-        return 'No assessments yet';
+        return l10n.noAssessmentsYet;
       case HealthHistoryType.mood:
-        return 'No mood entries yet';
+        return l10n.noMoodEntriesYet;
       case HealthHistoryType.symptoms:
-        return 'No symptoms logged yet';
+        return l10n.noSymptomsLoggedYet;
       case HealthHistoryType.water:
-        return 'No water entries yet';
+        return l10n.noWaterEntriesYet;
       case HealthHistoryType.medications:
-        return 'No medication history yet';
+        return l10n.noMedicationHistoryYet;
       case HealthHistoryType.wellbeing:
-        return 'No wellbeing activities yet';
+        return l10n.noWellbeingActivitiesYet;
     }
   }
 
   String get _emptyDescription {
+    final l10n = AppLocalizations.of(context);
     switch (widget.type) {
       case HealthHistoryType.assessments:
-        return 'Your completed assessments will appear here so you can review them later.';
+        return l10n.completedAssessmentsAppearHere;
       case HealthHistoryType.mood:
-        return 'Your mood check-ins will appear here after you start logging them.';
+        return l10n.moodCheckInsAppearHere;
       case HealthHistoryType.symptoms:
-        return 'Symptoms you record in CareCompanion will appear here.';
+        return l10n.recordedSymptomsAppearHere;
       case HealthHistoryType.water:
-        return 'Your water intake records will appear here.';
+        return l10n.waterIntakeRecordsAppearHere;
       case HealthHistoryType.medications:
-        return 'Your medicines and intake records will appear here.';
+        return l10n.medicinesAndIntakeRecordsAppearHere;
       case HealthHistoryType.wellbeing:
-        return 'Breathing exercises and soothing activities you use will appear here.';
+        return l10n.breathingAndSoothingActivitiesAppearHere;
     }
   }
 
@@ -195,7 +200,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
 
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Unable to load your health history right now.';
+        _errorMessage = AppLocalizations.of(context).unableToLoadHealthHistory;
       });
     }
   }
@@ -208,7 +213,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
 
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Please sign in to view your assessment history.';
+        _errorMessage = AppLocalizations.of(context).signInToViewAssessmentHistory;
       });
 
       return;
@@ -234,7 +239,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
 
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Please sign in to view your mood history.';
+        _errorMessage = AppLocalizations.of(context).signInToViewMoodHistory;
       });
 
       return;
@@ -434,7 +439,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
 
   String _formatDateTime(dynamic value) {
     if (value == null) {
-      return 'Date not available';
+      return AppLocalizations.of(context).dateNotAvailable;
     }
 
     final date = DateTime.tryParse(
@@ -463,7 +468,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
 
     final period = localDate.hour >= 12 ? 'PM' : 'AM';
 
-    return '$day/$month/$year • $hour:$minute $period';
+    return '$day/$month/$year ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ $hour:$minute $period';
   }
 
   String _formatDuration(int seconds) {
@@ -514,13 +519,14 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   String _wellbeingTypeLabel(
     String activityType,
   ) {
+    final l10n = AppLocalizations.of(context);
     switch (activityType) {
       case 'breathing':
-        return 'Breathing Exercise';
+        return l10n.breathingExerciseTitle;
       case 'soothing_sound':
-        return 'Soothing Sound';
+        return l10n.soothingSoundTitle;
       default:
-        return 'Wellbeing Activity';
+        return l10n.wellbeingActivityTitle;
     }
   }
 
@@ -589,7 +595,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
                         children: [
                           Expanded(
                             child: Text(
-                              'Assessment Details',
+                              AppLocalizations.of(context).assessmentDetailsTitle,
                               style: AppTextStyles.sectionTitle,
                             ),
                           ),
@@ -623,7 +629,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
                             height: AppSpacing.lg,
                           ),
                           Text(
-                            'Recorded Answers',
+                            AppLocalizations.of(context).recordedAnswersTitle,
                             style: AppTextStyles.sectionTitle,
                           ),
                           const SizedBox(
@@ -654,13 +660,14 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   }
 
   String _answerValue(dynamic value) {
+    final l10n = AppLocalizations.of(context);
     if (value == null) {
-      return 'Not recorded';
+      return l10n.notRecordedLabel;
     }
 
     if (value is List) {
       if (value.isEmpty) {
-        return 'None selected';
+        return l10n.noneSelectedLabel;
       }
 
       return value.join(', ');
@@ -680,6 +687,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   Widget _buildAssessmentSummary(
     Map<String, dynamic> assessment,
   ) {
+    final l10n = AppLocalizations.of(context);
     final category = assessment['result_category'];
 
     final recommendation = assessment['recommendation'];
@@ -720,7 +728,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
               height: AppSpacing.md,
             ),
             Text(
-              'Result',
+              l10n.resultLabel,
               style: AppTextStyles.cardTitle,
             ),
             const SizedBox(
@@ -736,7 +744,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
               height: AppSpacing.md,
             ),
             Text(
-              'Recorded Score',
+              l10n.recordedScoreLabel,
               style: AppTextStyles.cardTitle,
             ),
             const SizedBox(
@@ -753,7 +761,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
               height: AppSpacing.md,
             ),
             Text(
-              'Information',
+              l10n.informationLabel,
               style: AppTextStyles.cardTitle,
             ),
             const SizedBox(
@@ -809,7 +817,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
       ),
       decoration: _cardDecoration(),
       child: Text(
-        'No individual answers were recorded for this assessment.',
+        AppLocalizations.of(context).noAnswersRecordedForAssessment,
         textAlign: TextAlign.center,
         style: AppTextStyles.body,
       ),
@@ -828,7 +836,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Mood Check-ins',
+              AppLocalizations.of(context).moodCheckInsTitle,
               style: AppTextStyles.sectionTitle,
             ),
             Text(
@@ -853,7 +861,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   Widget _buildMoodCard(
     Map<String, dynamic> entry,
   ) {
-    final mood = entry['mood']?.toString() ?? 'Mood not recorded';
+    final mood = entry['mood']?.toString() ?? AppLocalizations.of(context).moodNotRecorded;
 
     final createdAt = entry['created_at'];
 
@@ -915,7 +923,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PrimaryGradientButton(
-          text: 'Log Symptoms',
+          text: AppLocalizations.of(context).logSymptomsButton,
           icon: Icons.add,
           onPressed: _openSymptomLogger,
         ),
@@ -929,7 +937,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Symptom Entries',
+                AppLocalizations.of(context).symptomEntriesTitle,
                 style: AppTextStyles.sectionTitle,
               ),
               Text(
@@ -957,7 +965,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   ) {
     final timestamp = entry['timestamp'] ?? '';
 
-    final symptoms = entry['symptoms'] ?? 'Not recorded';
+    final symptoms = entry['symptoms'] ?? AppLocalizations.of(context).notRecordedLabel;
 
     final notes = entry['notes'] ?? '';
 
@@ -1016,12 +1024,13 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   }
 
   Widget _buildWaterHistory() {
+    final l10n = AppLocalizations.of(context);
     if (_waterEntries.isEmpty) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           PrimaryGradientButton(
-            text: 'Log Water',
+            text: l10n.logWaterTitle,
             icon: Icons.add,
             onPressed: _openWaterIntake,
           ),
@@ -1067,7 +1076,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PrimaryGradientButton(
-          text: 'Log Water',
+          text: l10n.logWaterTitle,
           icon: Icons.add,
           onPressed: _openWaterIntake,
         ),
@@ -1105,7 +1114,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Today',
+                      l10n.todayLabel,
                       style: AppTextStyles.cardTitle,
                     ),
                     const SizedBox(
@@ -1128,7 +1137,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Water Entries',
+              l10n.waterEntriesTitle,
               style: AppTextStyles.sectionTitle,
             ),
             Text(
@@ -1204,7 +1213,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PrimaryGradientButton(
-          text: 'Manage My Medicines',
+          text: AppLocalizations.of(context).manageMyMedicinesButton,
           icon: Icons.medication_outlined,
           onPressed: _openMedicationManager,
         ),
@@ -1231,7 +1240,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'My Medicines',
+              AppLocalizations.of(context).myMedicinesTitle,
               style: AppTextStyles.sectionTitle,
             ),
             Text(
@@ -1305,7 +1314,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
                   height: AppSpacing.xs,
                 ),
                 Text(
-                  'Scheduled: ${_formatMedicationTime(medication.time)}',
+                  AppLocalizations.of(context).scheduledTimeLabel(_formatMedicationTime(medication.time)),
                   style: AppTextStyles.body,
                 ),
                 if (medication.notes.isNotEmpty) ...[
@@ -1326,6 +1335,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   }
 
   Widget _buildMedicationIntakeHistory() {
+    final l10n = AppLocalizations.of(context);
     if (_medicationIntakes.isEmpty) {
       return Container(
         width: double.infinity,
@@ -1343,7 +1353,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
               height: AppSpacing.md,
             ),
             Text(
-              'No intake records yet',
+              l10n.noIntakeRecordsYet,
               textAlign: TextAlign.center,
               style: AppTextStyles.cardTitle,
             ),
@@ -1351,7 +1361,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
               height: AppSpacing.xs,
             ),
             Text(
-              'Taken and missed medication events will appear here with their date and time.',
+              l10n.intakeRecordsDesc,
               textAlign: TextAlign.center,
               style: AppTextStyles.body,
             ),
@@ -1367,7 +1377,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Medication Intake',
+              l10n.medicationIntakeTitle,
               style: AppTextStyles.sectionTitle,
             ),
             Text(
@@ -1393,6 +1403,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
     _MedicationIntakeHistory intake,
   ) {
     final isTaken = intake.status.toLowerCase() == 'taken';
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       width: double.infinity,
@@ -1425,7 +1436,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
                   height: AppSpacing.xs,
                 ),
                 Text(
-                  isTaken ? 'Taken' : 'Missed',
+                  isTaken ? l10n.takenLabel : l10n.missedLabel,
                   style: AppTextStyles.body.copyWith(
                     color: isTaken ? AppColors.success : AppColors.error,
                     fontWeight: FontWeight.w600,
@@ -1472,6 +1483,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   }
 
   Widget _buildWellbeingHistory() {
+    final l10n = AppLocalizations.of(context);
     if (_wellbeingActivities.isEmpty) {
       return _buildEmptyState();
     }
@@ -1495,7 +1507,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Wellbeing Activities',
+              l10n.wellbeingActivitiesTitle,
               style: AppTextStyles.sectionTitle,
             ),
             Text(
@@ -1512,7 +1524,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
         ),
         if (breathingActivities.isNotEmpty) ...[
           Text(
-            'Breathing Exercises',
+            l10n.breathingExercisesSection,
             style: AppTextStyles.cardTitle,
           ),
           const SizedBox(
@@ -1527,7 +1539,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
             height: AppSpacing.md,
           ),
           Text(
-            'Soothing Sounds',
+            l10n.soothingSoundsSection,
             style: AppTextStyles.cardTitle,
           ),
           const SizedBox(
@@ -1635,7 +1647,9 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        activity.completed ? 'Completed' : 'Stopped early',
+                        activity.completed
+                            ? AppLocalizations.of(context).completedLabel
+                            : AppLocalizations.of(context).stoppedEarlyLabel,
                         style: AppTextStyles.body.copyWith(
                           color: activity.completed
                               ? AppColors.success
@@ -1711,6 +1725,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
   }
 
   Widget _buildErrorState() {
+    final l10n = AppLocalizations.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(
@@ -1727,7 +1742,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
             height: AppSpacing.sm,
           ),
           Text(
-            _errorMessage ?? 'Something went wrong.',
+            _errorMessage ?? l10n.somethingWentWrong,
             textAlign: TextAlign.center,
             style: AppTextStyles.body,
           ),
@@ -1739,8 +1754,8 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
             icon: const Icon(
               Icons.refresh,
             ),
-            label: const Text(
-              'Try Again',
+            label: Text(
+              l10n.tryAgainButton,
             ),
           ),
         ],
@@ -1833,7 +1848,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Previous Assessments',
+              AppLocalizations.of(context).previousAssessmentsTitle,
               style: AppTextStyles.sectionTitle,
             ),
             Text(
@@ -1871,7 +1886,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
     } else if (recommendation?.toString().isNotEmpty == true) {
       subtitle = recommendation.toString();
     } else {
-      subtitle = 'Assessment completed';
+      subtitle = AppLocalizations.of(context).assessmentCompletedLabel;
     }
 
     return Container(

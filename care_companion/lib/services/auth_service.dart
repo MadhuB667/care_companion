@@ -5,7 +5,7 @@ class AuthService {
 
   SupabaseClient get supabase => _supabase;
 
-  // Demo OTP — no SMS provider or payment required.
+  // Demo OTP â€” no SMS provider or payment required.
   // The demo OTP is: 123456.
   Future<void> sendOtp({
     required String phoneNumber,

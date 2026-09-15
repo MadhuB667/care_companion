@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
 
@@ -25,6 +26,7 @@ class ContactUsScreen extends StatelessWidget {
     BuildContext context, {
     required String subject,
   }) async {
+    final l10n = AppLocalizations.of(context);
     final Uri emailUri = Uri(
       scheme: 'mailto',
       path: 'support@carecompanion.app',
@@ -39,14 +41,14 @@ class ContactUsScreen extends StatelessWidget {
       if (!launched && context.mounted) {
         _showMessage(
           context,
-          'Unable to open your email app.',
+          l10n.unableToOpenEmailApp,
         );
       }
     } catch (_) {
       if (context.mounted) {
         _showMessage(
           context,
-          'Unable to open your email app.',
+          l10n.unableToOpenEmailApp,
         );
       }
     }
@@ -57,6 +59,7 @@ class ContactUsScreen extends StatelessWidget {
   // ============================================================
 
   Future<void> _copyEmail(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     await Clipboard.setData(
       const ClipboardData(
         text: 'support@carecompanion.app',
@@ -66,7 +69,7 @@ class ContactUsScreen extends StatelessWidget {
     if (context.mounted) {
       _showMessage(
         context,
-        'Support email copied.',
+        l10n.supportEmailCopied,
       );
     }
   }
@@ -93,10 +96,12 @@ class ContactUsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Contact Us',
+      appBar: CustomAppBar(
+        title: l10n.contactUsTitle,
         showBackButton: true,
       ),
       body: SafeArea(
@@ -140,9 +145,9 @@ class ContactUsScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    const Text(
-                      'We’re here to help',
-                      style: TextStyle(
+                    Text(
+                      l10n.wereHereToHelp,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
@@ -150,8 +155,7 @@ class ContactUsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      'Have a question, feedback, or privacy concern? '
-                      'Reach out to the CareCompanion support team.',
+                      l10n.contactUsHeaderDesc,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.92),
                         fontSize: 14,
@@ -169,7 +173,7 @@ class ContactUsScreen extends StatelessWidget {
               // ========================================================
 
               Text(
-                'General Support',
+                l10n.generalSupportTitle,
                 style: AppTextStyles.sectionTitle,
               ),
 
@@ -177,10 +181,9 @@ class ContactUsScreen extends StatelessWidget {
 
               _ContactCard(
                 icon: Icons.email_outlined,
-                title: 'General Support',
-                description:
-                    'For questions about using CareCompanion or its features.',
-                actionText: 'Email Support',
+                title: l10n.generalSupportTitle,
+                description: l10n.generalSupportDesc,
+                actionText: l10n.emailSupportBtn,
                 onTap: () {
                   _sendEmail(
                     context,
@@ -197,10 +200,9 @@ class ContactUsScreen extends StatelessWidget {
 
               _ContactCard(
                 icon: Icons.feedback_outlined,
-                title: 'Feedback',
-                description:
-                    'Share suggestions or tell us how we can improve the app.',
-                actionText: 'Send Feedback',
+                title: l10n.feedbackTitle,
+                description: l10n.feedbackDesc,
+                actionText: l10n.sendFeedbackBtn,
                 onTap: () {
                   _sendEmail(
                     context,
@@ -217,11 +219,9 @@ class ContactUsScreen extends StatelessWidget {
 
               _ContactCard(
                 icon: Icons.privacy_tip_outlined,
-                title: 'Privacy Questions',
-                description:
-                    'Contact us if you have questions about your information '
-                    'or privacy.',
-                actionText: 'Contact Privacy Support',
+                title: l10n.privacyQuestionsTitle,
+                description: l10n.privacyQuestionsDesc,
+                actionText: l10n.contactPrivacySupportBtn,
                 onTap: () {
                   _sendEmail(
                     context,
@@ -237,7 +237,7 @@ class ContactUsScreen extends StatelessWidget {
               // ========================================================
 
               Text(
-                'Support Email',
+                l10n.supportEmailSectionTitle,
                 style: AppTextStyles.sectionTitle,
               ),
 
@@ -275,7 +275,7 @@ class ContactUsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Email us',
+                            l10n.emailUsTitle,
                             style: AppTextStyles.body.copyWith(
                               fontSize: 13,
                               color: AppColors.textSecondary,
@@ -293,7 +293,7 @@ class ContactUsScreen extends StatelessWidget {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'Copy email',
+                      tooltip: l10n.copyEmailTooltip,
                       onPressed: () {
                         _copyEmail(context);
                       },
@@ -340,16 +340,14 @@ class ContactUsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Need immediate help?',
+                            l10n.needImmediateHelpTitle,
                             style: AppTextStyles.cardTitle.copyWith(
                               color: AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
-                            'If you are experiencing a medical emergency '
-                            'or are in immediate danger, contact local '
-                            'emergency services or seek urgent medical care.',
+                            l10n.emergencyDisclaimerDesc,
                             style: AppTextStyles.body,
                           ),
                         ],
@@ -366,7 +364,7 @@ class ContactUsScreen extends StatelessWidget {
               // ========================================================
 
               PrimaryGradientButton(
-                text: 'Go to Hotline',
+                text: l10n.goToHotlineBtn,
                 icon: Icons.call_rounded,
                 onPressed: () {
                   onGoToHotline?.call();
@@ -385,9 +383,7 @@ class ContactUsScreen extends StatelessWidget {
                     horizontal: AppSpacing.md,
                   ),
                   child: Text(
-                    'CareCompanion provides educational information '
-                    'and support resources. It does not replace '
-                    'professional medical or mental health care.',
+                    l10n.contactUsDisclaimer,
                     textAlign: TextAlign.center,
                     style: AppTextStyles.body.copyWith(
                       fontSize: 12,

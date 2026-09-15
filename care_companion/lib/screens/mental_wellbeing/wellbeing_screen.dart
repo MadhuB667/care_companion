@@ -361,7 +361,7 @@ class _MentalWellbeingScreenState extends State<MentalWellbeingScreen> {
                       vertical: AppSpacing.sm,
                     ),
                     child: Text(
-                      ' • ',
+                      ' â€¢ ',
                       style: AppTextStyles.body,
                     ),
                   ),

@@ -5,6 +5,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
 import '../../widgets/cards/support_card.dart';
@@ -93,26 +94,28 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
       });
     });
 
+    final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$amount ml of water logged.'),
+        content: Text(l10n.waterLoggedSuccess(amount)),
       ),
     );
   }
 
   Future<void> _addCustomAmount() async {
     final controller = TextEditingController();
+    final l10n = AppLocalizations.of(context);
 
     final amount = await showDialog<int>(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Add Water'),
+          title: Text(l10n.addWaterTitle),
           content: CustomTextField(
             controller: controller,
             keyboardType: TextInputType.number,
-            labelText: 'Amount in ml',
-            hintText: 'e.g. 300',
+            labelText: l10n.amountInMlLabel,
+            hintText: l10n.amountHint,
             textInputAction: TextInputAction.done,
           ),
           actions: [
@@ -120,7 +123,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
               onPressed: () {
                 Navigator.pop(dialogContext);
               },
-              child: const Text('Cancel'),
+              child: Text(l10n.cancelButton),
             ),
             FilledButton(
               onPressed: () {
@@ -134,7 +137,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
 
                 Navigator.pop(dialogContext, value);
               },
-              child: const Text('Add'),
+              child: Text(l10n.addBtn),
             ),
           ],
         );
@@ -192,7 +195,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
     final date = DateTime.tryParse(timestamp);
 
     if (date == null) {
-      return 'Date not available';
+      return AppLocalizations.of(context).dateNotAvailable;
     }
 
     final localDate = date.toLocal();
@@ -213,7 +216,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
 
     final period = localDate.hour >= 12 ? 'PM' : 'AM';
 
-    return '$day/$month/$year • $hour:$minute $period';
+    return '$day/$month/$year ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ $hour:$minute $period';
   }
 
   BoxDecoration _cardDecoration() {
@@ -226,22 +229,21 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
     );
   }
 
-  Widget _buildSummary() {
+  Widget _buildSummary(AppLocalizations l10n) {
     return SupportCard(
       icon: Icons.water_drop_outlined,
       iconColor: AppColors.primary,
-      title: 'Today: $_todayTotal ml',
-      description:
-          '${_todayEntries.length} ${_todayEntries.length == 1 ? 'entry' : 'entries'} logged today',
+      title: l10n.todayWaterTotal(_todayTotal),
+      description: l10n.todayWaterEntriesCount(_todayEntries.length),
     );
   }
 
-  Widget _buildQuickAmounts() {
+  Widget _buildQuickAmounts(AppLocalizations l10n) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Log Water',
+          l10n.logWaterTitle,
           style: AppTextStyles.sectionTitle,
         ),
         const SizedBox(
@@ -265,7 +267,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
         SizedBox(
           width: double.infinity,
           child: PrimaryGradientButton(
-            text: 'Enter Custom Amount',
+            text: l10n.enterCustomAmountBtn,
             onPressed: _addCustomAmount,
           ),
         ),
@@ -321,7 +323,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
     );
   }
 
-  Widget _buildHistory() {
+  Widget _buildHistory(AppLocalizations l10n) {
     if (_entries.isEmpty) {
       return Container(
         width: double.infinity,
@@ -339,7 +341,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
               height: AppSpacing.md,
             ),
             Text(
-              'No water entries yet',
+              l10n.noWaterEntriesTitle,
               textAlign: TextAlign.center,
               style: AppTextStyles.cardTitle,
             ),
@@ -347,7 +349,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
               height: AppSpacing.xs,
             ),
             Text(
-              'Your water intake records will appear here.',
+              l10n.noWaterEntriesDesc,
               textAlign: TextAlign.center,
               style: AppTextStyles.body,
             ),
@@ -360,7 +362,7 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'History',
+          l10n.historySectionTitle,
           style: AppTextStyles.sectionTitle,
         ),
         const SizedBox(
@@ -373,10 +375,12 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Water Intake',
+      appBar: CustomAppBar(
+        title: l10n.waterIntakeTitle,
         showBackButton: true,
       ),
       body: _isLoading
@@ -393,15 +397,15 @@ class _WaterIntakeScreenState extends State<WaterIntakeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildSummary(),
+                    _buildSummary(l10n),
                     const SizedBox(
                       height: AppSpacing.xl,
                     ),
-                    _buildQuickAmounts(),
+                    _buildQuickAmounts(l10n),
                     const SizedBox(
                       height: AppSpacing.xl,
                     ),
-                    _buildHistory(),
+                    _buildHistory(l10n),
                     const SizedBox(
                       height: AppSpacing.xl,
                     ),

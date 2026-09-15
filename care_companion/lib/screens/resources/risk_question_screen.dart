@@ -29,9 +29,9 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
       question: 'What is your age?',
       options: [
         'Under 30',
-        '30–39',
-        '40–49',
-        '50–59',
+        '30â€“39',
+        '40â€“49',
+        '50â€“59',
         '60+',
       ],
     ),
@@ -111,7 +111,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
           'How old were you when you had your first full-term pregnancy?',
       options: [
         'Under 25',
-        '25–29',
+        '25â€“29',
         '30+',
         'No full-term pregnancy',
         'Not sure',
@@ -139,9 +139,9 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
       question: 'When was your last breast screening?',
       options: [
         'Within the last year',
-        '1–2 years ago',
+        '1â€“2 years ago',
         'More than 2 years ago',
-        'I don’t remember',
+        'I donâ€™t remember',
       ],
     ),
   ];
@@ -461,7 +461,7 @@ class _RiskQuestionScreenState extends State<RiskQuestionScreen> {
         ),
       );
     } else if (lastScreening == 'More than 2 years ago' ||
-        lastScreening == 'I don’t remember') {
+        lastScreening == 'I donâ€™t remember') {
       sections.add(
         const _ResultSection(
           icon: Icons.calendar_month_outlined,

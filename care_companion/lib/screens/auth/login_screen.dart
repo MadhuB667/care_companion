@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
 import '../../widgets/common/custom_text_field.dart';
@@ -35,7 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (phone.length != 10 ||
         !RegExp(r'^[6-9]\d{9}$').hasMatch(phone)) {
       _showError(
-        'Please enter a valid 10-digit Indian mobile number.',
+        AppLocalizations.of(context).invalidMobileNumber,
       );
       return;
     }
@@ -107,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
       });
 
       _showError(
-        'Unable to start demo mode: ${e.message}',
+        AppLocalizations.of(context).unableToStartDemoModeWithReason(e.message),
       );
     } catch (e) {
       if (!mounted) return;
@@ -117,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
       });
 
       _showError(
-        'Unable to start demo mode. Please try again.',
+        AppLocalizations.of(context).unableToStartDemoMode,
       );
     }
   }
@@ -133,6 +134,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -168,17 +171,16 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: AppSpacing.xl),
 
               // TITLE & SUBTITLE
-              const Text(
-                'Welcome to CareCompanion',
+              Text(
+                l10n.welcomeToCareCompanion,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.pageTitle,
               ),
 
               const SizedBox(height: AppSpacing.sm),
 
-              const Text(
-                'Your trusted companion for breast health awareness, '
-                'guidance and support.',
+              Text(
+                l10n.loginSubtitle,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body,
               ),
@@ -188,8 +190,8 @@ class _LoginScreenState extends State<LoginScreen> {
               // PHONE INPUT
               CustomTextField(
                 controller: _phoneController,
-                labelText: 'Mobile Number',
-                hintText: 'Enter 10-digit mobile number',
+                labelText: l10n.mobileNumber,
+                hintText: l10n.enterMobileNumberHint,
                 prefixIcon: Icons.phone_android_rounded,
                 keyboardType: TextInputType.phone,
                 maxLength: 10,
@@ -210,26 +212,25 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     )
                   : PrimaryGradientButton(
-                      text: 'Send OTP',
+                      text: l10n.sendOtp,
                       onPressed: _sendOtp,
                     ),
 
               const SizedBox(height: AppSpacing.xl),
 
               // PRIVACY / SECURITY MESSAGE
-              const Text(
-                'By continuing, you agree to use CareCompanion '
-                'for health awareness and support.',
+              Text(
+                l10n.byContinuingAgree,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body,
               ),
 
               const SizedBox(height: AppSpacing.sm),
 
-              const Text(
-                'Your information is handled securely.',
+              Text(
+                l10n.yourInfoHandledSecurely,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textSecondary,
                 ),
@@ -263,9 +264,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       )
-                    : const Text(
-                        'Skip Login (Demo)',
-                        style: TextStyle(
+                    : Text(
+                        l10n.skipLoginDemo,
+                        style: const TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
@@ -274,10 +275,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: AppSpacing.xs),
 
-              const Text(
-                'Demo mode — available during development',
+              Text(
+                l10n.demoModeDevCaption,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 11,
                   color: AppColors.textSecondary,
                 ),

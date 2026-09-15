@@ -8,6 +8,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 import '../../widgets/buttons/primary_gradient_button.dart';
@@ -121,10 +122,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Unable to load your profile: $e',
+              l10n.failedToUpdateProfile(e.toString()),
             ),
             backgroundColor: AppColors.error,
           ),
@@ -175,7 +177,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (!mounted) return;
 
       _showMessage(
-        'Unable to select profile picture.',
+        AppLocalizations.of(context).unableToSelectProfilePicture,
         isError: true,
       );
     }
@@ -190,7 +192,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (user == null) {
       if (mounted) {
         _showMessage(
-          'Please log in again to update your profile picture.',
+          AppLocalizations.of(context).pleaseLogInAgainToUpdateProfilePicture,
           isError: true,
         );
       }
@@ -246,7 +248,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (!mounted) return;
 
       _showMessage(
-        'Profile picture could not be saved. Please try again.',
+        AppLocalizations.of(context).profilePictureCouldNotBeSaved,
         isError: true,
       );
     } finally {
@@ -313,8 +315,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       }
 
       if (permission == LocationPermission.denied) {
+        if (!mounted) return;
         _showMessage(
-          'Location permission was not granted.',
+          AppLocalizations.of(context).locationPermissionNotGranted,
           isError: true,
         );
         return;
@@ -344,13 +347,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (!mounted) return;
 
       _showMessage(
-        'Location access enabled successfully.',
+        AppLocalizations.of(context).locationAccessEnabledSuccess,
       );
     } catch (e) {
       if (!mounted) return;
 
       _showMessage(
-        'Unable to enable location. Please try again.',
+        AppLocalizations.of(context).unableToEnableLocation,
         isError: true,
       );
     } finally {
@@ -376,13 +379,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (!mounted) return;
 
       _showMessage(
-        'Location access disabled.',
+        AppLocalizations.of(context).locationAccessDisabledTitle,
       );
     } catch (_) {
       if (!mounted) return;
 
       _showMessage(
-        'Could not update location preference.',
+        AppLocalizations.of(context).couldNotSaveNotificationPreference,
         isError: true,
       );
     } finally {
@@ -419,26 +422,24 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   Future<void> _showLocationServiceDialog() async {
+    final l10n = AppLocalizations.of(context);
     await showDialog<void>(
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Location is turned off'),
-          content: const Text(
-            'Please turn on location services on your device '
-            'or browser and try again.',
-          ),
+          title: Text(l10n.locationAccessDisabledTitle),
+          content: Text(l10n.locationAccessDisabledMessage),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: Text(l10n.cancelButton),
             ),
             TextButton(
               onPressed: () async {
                 Navigator.pop(context);
                 await Geolocator.openLocationSettings();
               },
-              child: const Text('Open Settings'),
+              child: Text(l10n.settingsTitle),
             ),
           ],
         );
@@ -447,29 +448,24 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   Future<void> _showLocationSettingsDialog() async {
+    final l10n = AppLocalizations.of(context);
     await showDialog<void>(
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text(
-            'Location permission is blocked',
-          ),
-          content: const Text(
-            'Location permission was permanently denied. '
-            'Please enable location access from your device '
-            'or browser settings.',
-          ),
+          title: Text(l10n.locationAccessDisabledTitle),
+          content: Text(l10n.locationAccessDisabledMessage),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: Text(l10n.cancelButton),
             ),
             TextButton(
               onPressed: () async {
                 Navigator.pop(context);
                 await Geolocator.openAppSettings();
               },
-              child: const Text('Open Settings'),
+              child: Text(l10n.settingsTitle),
             ),
           ],
         );
@@ -491,9 +487,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Please log in again to update your profile.',
+            AppLocalizations.of(context).pleaseLogInAgainToUpdateProfile,
           ),
           backgroundColor: AppColors.error,
         ),
@@ -522,10 +518,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Profile updated successfully.',
+            l10n.profileUpdatedSuccess,
           ),
           backgroundColor: AppColors.success,
         ),
@@ -535,10 +532,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     } catch (e) {
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Failed to update profile: $e',
+            l10n.failedToUpdateProfile(e.toString()),
           ),
           backgroundColor: AppColors.error,
         ),
@@ -573,10 +571,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Edit Profile',
+      appBar: CustomAppBar(
+        title: l10n.editProfileTitle,
         showBackButton: true,
       ),
       body: _isLoading
@@ -655,20 +655,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    const Center(
+                    Center(
                       child: Text(
-                        'Tap the camera icon to add a profile picture',
+                        l10n.tapCameraToAddPhotoHint,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 13,
                           color: AppColors.textSecondary,
                         ),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    const Center(
+                    Center(
                       child: Text(
-                        'Your Profile',
+                        l10n.yourProfileSection,
                         style: AppTextStyles.sectionTitle,
                       ),
                     ),
@@ -676,18 +676,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                     CustomTextField(
                       controller: _nameController,
-                      labelText: 'FULL NAME',
-                      hintText: 'Enter your full name',
+                      labelText: l10n.fullNameLabel,
+                      hintText: l10n.enterFullNameHint,
                       prefixIcon: Icons.person_outline,
                       textInputAction: TextInputAction.next,
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
-                          return 'Full name is required';
+                          return l10n.fullNameRequiredError;
                         }
 
                         if (value.trim().length < 2) {
-                          return 'Name must be at least 2 characters';
+                          return l10n.nameTooShortError;
                         }
 
                         return null;
@@ -698,15 +698,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                     CustomTextField(
                       controller: _ageController,
-                      labelText: 'AGE',
-                      hintText: 'Enter your age',
+                      labelText: l10n.ageLabel,
+                      hintText: l10n.enterAgeHint,
                       prefixIcon: Icons.cake_outlined,
                       keyboardType: TextInputType.number,
                       textInputAction: TextInputAction.next,
                       validator: (value) {
                         if (value == null ||
                             value.trim().isEmpty) {
-                          return 'Age is required';
+                          return l10n.ageRequiredError;
                         }
 
                         final age =
@@ -715,7 +715,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         if (age == null ||
                             age < 1 ||
                             age > 120) {
-                          return 'Enter a valid age';
+                          return l10n.pleaseEnterValidAge;
                         }
 
                         return null;
@@ -727,8 +727,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     DropdownButtonFormField<String>(
                       initialValue: _selectedBloodGroup,
                       decoration: InputDecoration(
-                        labelText: 'BLOOD GROUP',
-                        hintText: 'Select blood group',
+                        labelText: l10n.bloodGroupLabel,
+                        hintText: l10n.selectBloodGroupHint,
                         prefixIcon: const Icon(
                           Icons.water_drop_outlined,
                           color: AppColors.primary,
@@ -755,7 +755,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       validator: (value) {
                         if (value == null ||
                             value.isEmpty) {
-                          return 'Blood group is required';
+                          return l10n.bloodGroupRequiredError;
                         }
 
                         return null;
@@ -779,8 +779,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                     CustomTextField(
                       controller: _emailController,
-                      labelText: 'EMAIL ADDRESS',
-                      hintText: 'example@email.com',
+                      labelText: l10n.emailAddressLabel,
+                      hintText: l10n.emailAddressHint,
                       prefixIcon: Icons.email_outlined,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
@@ -797,7 +797,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         if (!emailRegex.hasMatch(
                           value.trim(),
                         )) {
-                          return 'Enter a valid email';
+                          return l10n.pleaseEnterValidEmail;
                         }
 
                         return null;
@@ -805,7 +805,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     ),
 
                     const SizedBox(height: AppSpacing.xl),
-                    _buildLocationCard(),
+                    _buildLocationCard(l10n),
                     const SizedBox(height: AppSpacing.xl),
 
                     Container(
@@ -831,7 +831,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Text(
-                              'Your profile information is stored securely and is used to personalize your CareCompanion experience.',
+                              l10n.profileSecuredNotice,
                               style: AppTextStyles.body,
                             ),
                           ),
@@ -851,7 +851,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             ),
                           )
                         : PrimaryGradientButton(
-                            text: 'Save Changes',
+                            text: l10n.saveChangesButton,
                             onPressed: _saveProfile,
                           ),
 
@@ -898,7 +898,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildLocationCard() {
+  Widget _buildLocationCard(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(
@@ -942,8 +942,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               children: [
                 Text(
                   _locationEnabled
-                      ? 'Location Enabled'
-                      : 'Enable Location',
+                      ? l10n.locationEnabledTitle
+                      : l10n.enableLocationTitle,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -953,8 +953,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 const SizedBox(height: 4),
                 Text(
                   _locationEnabled
-                      ? 'Location access is enabled on this device.'
-                      : 'Allow location access when you need location-based features.',
+                      ? l10n.locationEnabledDesc
+                      : l10n.allowLocationDesc,
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,

@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
 
 class HelpCenterScreen extends StatelessWidget {
@@ -11,10 +12,12 @@ class HelpCenterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Help Center',
+      appBar: CustomAppBar(
+        title: l10n.helpCenterTitle,
         showBackButton: true,
       ),
       body: SingleChildScrollView(
@@ -22,90 +25,79 @@ class HelpCenterScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildWelcomeCard(),
+            _buildWelcomeCard(l10n),
 
             const SizedBox(height: AppSpacing.xl),
 
-            const Text(
-              'Frequently Asked Questions',
+            Text(
+              l10n.faqTitle,
               style: AppTextStyles.sectionTitle,
             ),
 
             const SizedBox(height: AppSpacing.sm),
 
             _buildFaq(
-              question: 'What is CareCompanion?',
-              answer:
-                  'CareCompanion is a supportive health and wellbeing platform designed to provide breast health awareness, educational resources, mental wellbeing support, and access to relevant support services.',
+              question: l10n.faq1Question,
+              answer: l10n.faq1Answer,
             ),
 
             _buildFaq(
-              question: 'Does CareCompanion diagnose breast cancer?',
-              answer:
-                  'No. CareCompanion does not diagnose breast cancer or any other medical condition. The breast health questionnaire is an educational tool and should not be used as a medical diagnosis. If you notice a new or persistent breast change, consult a qualified healthcare professional.',
+              question: l10n.faq2Question,
+              answer: l10n.faq2Answer,
             ),
 
             _buildFaq(
-              question: 'How does the breast health questionnaire work?',
-              answer:
-                  'The questionnaire asks a series of questions about your age, symptoms, previous breast conditions, family history, pregnancy history, menopause, hormone replacement therapy, and screening history. Some questions appear based on your previous answers.',
+              question: l10n.faq3Question,
+              answer: l10n.faq3Answer,
             ),
 
             _buildFaq(
-              question: 'What should I do if I have a concerning symptom?',
-              answer:
-                  'CareCompanion cannot determine the cause of a symptom. If you have a new, unusual, or persistent breast change, arrange an evaluation with a qualified healthcare professional. For a medical emergency, contact your local emergency service immediately.',
+              question: l10n.faq4Question,
+              answer: l10n.faq4Answer,
             ),
 
             _buildFaq(
-              question: 'What is the Mental Wellbeing section?',
-              answer:
-                  'The Mental Wellbeing section provides supportive activities and educational resources, including mood check-ins, breathing exercises, stress guidance, anxiety resources, and information about professional support.',
+              question: l10n.faq5Question,
+              answer: l10n.faq5Answer,
             ),
 
             _buildFaq(
-              question: 'How do I contact a support service?',
-              answer:
-                  'Open the Hotline section from the bottom navigation. Depending on the service, you can use the Call, Visit, or Navigate buttons to access the relevant service.',
+              question: l10n.faq6Question,
+              answer: l10n.faq6Answer,
             ),
 
             _buildFaq(
-              question: 'Can I change my profile information?',
-              answer:
-                  'Yes. Open your profile from the top-right profile icon, go to Settings, and select Edit Profile. You can update your name, age, blood group, and email address.',
+              question: l10n.faq7Question,
+              answer: l10n.faq7Answer,
             ),
 
             _buildFaq(
-              question: 'Can I change my notification preferences?',
-              answer:
-                  'Yes. Go to Settings → Notification Preferences. You can control the notification categories available in the app.',
+              question: l10n.faq8Question,
+              answer: l10n.faq8Answer,
             ),
 
             _buildFaq(
-              question: 'How do I change the language?',
-              answer:
-                  'Go to Settings → Language and select your preferred language. Your selection is saved on the device.',
+              question: l10n.faq9Question,
+              answer: l10n.faq9Answer,
             ),
 
             _buildFaq(
-              question: 'Is location permission required?',
-              answer:
-                  'No. Location access is optional. If enabled, it can help with finding nearby healthcare facilities and relevant services. You can manage location permissions through your device settings.',
+              question: l10n.faq10Question,
+              answer: l10n.faq10Answer,
             ),
 
             _buildFaq(
-              question: 'How do I log out?',
-              answer:
-                  'Open Settings from your profile icon and select Logout. You will be asked to confirm before your session is ended.',
+              question: l10n.faq11Question,
+              answer: l10n.faq11Answer,
             ),
 
             const SizedBox(height: AppSpacing.xl),
 
-            _buildEmergencyCard(),
+            _buildEmergencyCard(l10n),
 
             const SizedBox(height: AppSpacing.xl),
 
-            _buildContactCard(context),
+            _buildContactCard(context, l10n),
 
             const SizedBox(height: AppSpacing.xxl),
           ],
@@ -114,7 +106,7 @@ class HelpCenterScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildWelcomeCard() {
+  Widget _buildWelcomeCard(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -129,31 +121,31 @@ class HelpCenterScreen extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(AppConstants.cardRadius),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
+          const Icon(
             Icons.support_agent_rounded,
             color: Colors.white,
             size: 38,
           ),
-          SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'How can we help?',
-                  style: TextStyle(
+                  l10n.howCanWeHelpTitle,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'Find answers to common questions about CareCompanion and its features.',
-                  style: TextStyle(
+                  l10n.helpCenterHeaderDesc,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,
                     height: 1.5,
@@ -218,7 +210,7 @@ class HelpCenterScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmergencyCard() {
+  Widget _buildEmergencyCard(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -229,31 +221,31 @@ class HelpCenterScreen extends StatelessWidget {
           color: AppColors.error.withValues(alpha: 0.20),
         ),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
+          const Icon(
             Icons.warning_amber_rounded,
             color: AppColors.error,
             size: 28,
           ),
-          SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Need emergency help?',
-                  style: TextStyle(
+                  l10n.needEmergencyHelpTitle,
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,
                   ),
                 ),
-                SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'CareCompanion is not an emergency medical service. Contact your local emergency service or go to the nearest emergency department when immediate medical attention is required.',
-                  style: TextStyle(
+                  l10n.faqEmergencyDesc,
+                  style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
                     height: 1.5,
@@ -267,7 +259,7 @@ class HelpCenterScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildContactCard(BuildContext context) {
+  Widget _buildContactCard(BuildContext context, AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -286,14 +278,14 @@ class HelpCenterScreen extends StatelessWidget {
             size: 30,
           ),
           const SizedBox(height: AppSpacing.sm),
-          const Text(
-            'Still need help?',
+          Text(
+            l10n.stillNeedHelpTitle,
             style: AppTextStyles.cardTitle,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.xs),
-          const Text(
-            'Visit Contact Us in Settings if you have questions or need additional support.',
+          Text(
+            l10n.stillNeedHelpDesc,
             textAlign: TextAlign.center,
             style: AppTextStyles.body,
           ),
@@ -315,9 +307,9 @@ class HelpCenterScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
             ),
-            child: const Text(
-              'Back to Settings',
-              style: TextStyle(
+            child: Text(
+              l10n.backToSettingsBtn,
+              style: const TextStyle(
                 fontWeight: FontWeight.w600,
               ),
             ),

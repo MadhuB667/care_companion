@@ -410,7 +410,7 @@ class _MedicationManagerScreenState
                 ),
 
                 Text(
-                  'Today’s Intake',
+                  'Todayâ€™s Intake',
                   style: AppTextStyles.sectionTitle,
                 ),
 

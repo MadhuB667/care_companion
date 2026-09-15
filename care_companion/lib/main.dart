@@ -4,8 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/constants/supabase_constants.dart';
-import 'core/localization/app_localizations.dart';
-import 'core/theme/app_theme.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
+import 'package:care_companion/core/theme/app_theme.dart';
 import 'screens/auth/login_screen.dart';
 
 final ValueNotifier<Locale> appLocale = ValueNotifier<Locale>(

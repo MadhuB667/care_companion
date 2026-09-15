@@ -6,7 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
-import '../../core/localization/app_localizations.dart';
+import 'package:care_companion/core/localization/app_localizations.dart';
 import '../../main.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/app_bar/custom_app_bar.dart';
@@ -135,25 +135,25 @@ class _LanguageScreenState extends State<LanguageScreen> {
   String _nativeLanguageName(String language) {
     const nativeNames = {
       'English (US)': 'English (US)',
-      'Hindi': 'हिन्दी',
-      'Telugu': 'తెలుగు',
-      'Tamil': 'தமிழ்',
-      'Kannada': 'ಕನ್ನಡ',
-      'Malayalam': 'മലയാളം',
-      'Bengali': 'বাংলা',
-      'Marathi': 'మరాठी',
-      'Gujarati': 'ગુજરાતી',
-      'Punjabi': 'ਪੰਜਾਬੀ',
-      'Urdu': 'اردو',
-      'Spanish': 'Español',
-      'French': 'Français',
+      'Hindi': 'ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬',
+      'Telugu': 'ÃƒÂ Ã‚Â°Ã‚Â¤ÃƒÂ Ã‚Â±Ã¢â‚¬Â ÃƒÂ Ã‚Â°Ã‚Â²ÃƒÂ Ã‚Â±Ã‚ÂÃƒÂ Ã‚Â°Ã¢â‚¬â€ÃƒÂ Ã‚Â±Ã‚Â',
+      'Tamil': 'ÃƒÂ Ã‚Â®Ã‚Â¤ÃƒÂ Ã‚Â®Ã‚Â®ÃƒÂ Ã‚Â®Ã‚Â¿ÃƒÂ Ã‚Â®Ã‚Â´ÃƒÂ Ã‚Â¯Ã‚Â',
+      'Kannada': 'ÃƒÂ Ã‚Â²Ã¢â‚¬Â¢ÃƒÂ Ã‚Â²Ã‚Â¨ÃƒÂ Ã‚Â³Ã‚ÂÃƒÂ Ã‚Â²Ã‚Â¨ÃƒÂ Ã‚Â²Ã‚Â¡',
+      'Malayalam': 'ÃƒÂ Ã‚Â´Ã‚Â®ÃƒÂ Ã‚Â´Ã‚Â²ÃƒÂ Ã‚Â´Ã‚Â¯ÃƒÂ Ã‚Â´Ã‚Â¾ÃƒÂ Ã‚Â´Ã‚Â³ÃƒÂ Ã‚Â´Ã¢â‚¬Å¡',
+      'Bengali': 'ÃƒÂ Ã‚Â¦Ã‚Â¬ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¦Ã‚Â²ÃƒÂ Ã‚Â¦Ã‚Â¾',
+      'Marathi': 'ÃƒÂ Ã‚Â°Ã‚Â®ÃƒÂ Ã‚Â°Ã‚Â°ÃƒÂ Ã‚Â°Ã‚Â¾ÃƒÂ Ã‚Â¤Ã‚Â ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬',
+      'Gujarati': 'ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬',
+      'Punjabi': 'ÃƒÂ Ã‚Â¨Ã‚ÂªÃƒÂ Ã‚Â©Ã‚Â°ÃƒÂ Ã‚Â¨Ã…â€œÃƒÂ Ã‚Â¨Ã‚Â¾ÃƒÂ Ã‚Â¨Ã‚Â¬ÃƒÂ Ã‚Â©Ã¢â€šÂ¬',
+      'Urdu': 'ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¯Ãƒâ„¢Ã‹â€ ',
+      'Spanish': 'EspaÃƒÆ’Ã‚Â±ol',
+      'French': 'FranÃƒÆ’Ã‚Â§ais',
       'German': 'Deutsch',
-      'Portuguese': 'Português',
+      'Portuguese': 'PortuguÃƒÆ’Ã‚Âªs',
       'Italian': 'Italiano',
-      'Chinese': '中文',
-      'Japanese': '日本語',
-      'Korean': '한국어',
-      'Arabic': 'العربية',
+      'Chinese': 'ÃƒÂ¤Ã‚Â¸Ã‚Â­ÃƒÂ¦Ã¢â‚¬â€œÃ¢â‚¬Â¡',
+      'Japanese': 'ÃƒÂ¦Ã¢â‚¬â€Ã‚Â¥ÃƒÂ¦Ã…â€œÃ‚Â¬ÃƒÂ¨Ã‚ÂªÃ…Â¾',
+      'Korean': 'ÃƒÂ­Ã¢â‚¬Â¢Ã…â€œÃƒÂªÃ‚ÂµÃ‚Â­ÃƒÂ¬Ã¢â‚¬â€œÃ‚Â´',
+      'Arabic': 'ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â©',
     };
 
     return nativeNames[language] ?? language;
@@ -204,9 +204,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Language preference could not be saved.',
+            AppLocalizations.of(context).failedToSaveLanguagePreference,
           ),
           backgroundColor: AppColors.error,
         ),
@@ -272,7 +272,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   SupportCard(
                     icon: Icons.translate_rounded,
                     iconColor: AppColors.primary,
-                    title: 'Language Preference',
+                    title: localizations.languagePreferenceHeader,
                     description: localizations.languageSavedInfo,
                   ),
                   if (_isSaving) ...[

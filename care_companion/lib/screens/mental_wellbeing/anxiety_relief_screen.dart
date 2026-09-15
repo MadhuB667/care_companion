@@ -276,7 +276,7 @@ class AnxietyReliefScreen extends StatelessWidget {
             const _SoundCard(
               icon: Icons.water_drop_outlined,
               title: "Ocean Waves",
-              subtitle: "12:00 • Nature Therapy",
+              subtitle: "12:00 â€¢ Nature Therapy",
             ),
 
             const SizedBox(height: AppSpacing.xs),
@@ -284,7 +284,7 @@ class AnxietyReliefScreen extends StatelessWidget {
             const _SoundCard(
               icon: Icons.forest_outlined,
               title: "Forest Rain",
-              subtitle: "25:30 • Deep Sleep",
+              subtitle: "25:30 â€¢ Deep Sleep",
             ),
 
             const SizedBox(height: AppSpacing.sectionSpacing),
