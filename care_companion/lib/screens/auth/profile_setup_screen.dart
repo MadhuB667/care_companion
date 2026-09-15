@@ -61,51 +61,51 @@ class _ProfileSetupScreenState
     ),
     _LanguageOption(
       code: 'hi',
-      name: 'ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬',
+      name: 'हिन्दी',
     ),
     _LanguageOption(
       code: 'te',
-      name: 'ÃƒÂ Ã‚Â°Ã‚Â¤ÃƒÂ Ã‚Â±Ã¢â‚¬Â ÃƒÂ Ã‚Â°Ã‚Â²ÃƒÂ Ã‚Â±Ã‚ÂÃƒÂ Ã‚Â°Ã¢â‚¬â€ÃƒÂ Ã‚Â±Ã‚Â',
+      name: 'తెలుగు',
     ),
     _LanguageOption(
       code: 'ta',
-      name: 'ÃƒÂ Ã‚Â®Ã‚Â¤ÃƒÂ Ã‚Â®Ã‚Â®ÃƒÂ Ã‚Â®Ã‚Â¿ÃƒÂ Ã‚Â®Ã‚Â´ÃƒÂ Ã‚Â¯Ã‚Â',
+      name: 'தமிழ்',
     ),
     _LanguageOption(
       code: 'kn',
-      name: 'ÃƒÂ Ã‚Â²Ã¢â‚¬Â¢ÃƒÂ Ã‚Â²Ã‚Â¨ÃƒÂ Ã‚Â³Ã‚ÂÃƒÂ Ã‚Â²Ã‚Â¨ÃƒÂ Ã‚Â²Ã‚Â¡',
+      name: 'ಕನ್ನಡ',
     ),
     _LanguageOption(
       code: 'ml',
-      name: 'ÃƒÂ Ã‚Â´Ã‚Â®ÃƒÂ Ã‚Â´Ã‚Â²ÃƒÂ Ã‚Â´Ã‚Â¯ÃƒÂ Ã‚Â´Ã‚Â¾ÃƒÂ Ã‚Â´Ã‚Â³ÃƒÂ Ã‚Â´Ã¢â‚¬Å¡',
+      name: 'മലയാളം',
     ),
     _LanguageOption(
       code: 'bn',
-      name: 'ÃƒÂ Ã‚Â¦Ã‚Â¬ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¦Ã‚Â²ÃƒÂ Ã‚Â¦Ã‚Â¾',
+      name: 'বাংলা',
     ),
     _LanguageOption(
       code: 'mr',
-      name: 'ÃƒÂ Ã‚Â¤Ã‚Â®ÃƒÂ Ã‚Â¤Ã‚Â°ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã‚Â ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬',
+      name: 'मराठी',
     ),
     _LanguageOption(
       code: 'gu',
-      name: 'ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬',
+      name: 'ગુજરાતી',
     ),
     _LanguageOption(
       code: 'pa',
-      name: 'ÃƒÂ Ã‚Â¨Ã‚ÂªÃƒÂ Ã‚Â©Ã‚Â°ÃƒÂ Ã‚Â¨Ã…â€œÃƒÂ Ã‚Â¨Ã‚Â¾ÃƒÂ Ã‚Â¨Ã‚Â¬ÃƒÂ Ã‚Â©Ã¢â€šÂ¬',
+      name: 'ਪੰਜਾਬੀ',
     ),
     _LanguageOption(
       code: 'ur',
-      name: 'ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¯Ãƒâ„¢Ã‹â€ ',
+      name: 'اردو',
     ),
     _LanguageOption(
       code: 'es',
-      name: 'EspaÃƒÆ’Ã‚Â±ol',
+      name: 'Español',
     ),
     _LanguageOption(
       code: 'fr',
-      name: 'FranÃƒÆ’Ã‚Â§ais',
+      name: 'Français',
     ),
     _LanguageOption(
       code: 'de',
@@ -113,7 +113,7 @@ class _ProfileSetupScreenState
     ),
     _LanguageOption(
       code: 'pt',
-      name: 'PortuguÃƒÆ’Ã‚Âªs',
+      name: 'Português',
     ),
     _LanguageOption(
       code: 'it',
@@ -121,19 +121,19 @@ class _ProfileSetupScreenState
     ),
     _LanguageOption(
       code: 'zh',
-      name: 'ÃƒÂ¤Ã‚Â¸Ã‚Â­ÃƒÂ¦Ã¢â‚¬â€œÃ¢â‚¬Â¡',
+      name: '中文',
     ),
     _LanguageOption(
       code: 'ja',
-      name: 'ÃƒÂ¦Ã¢â‚¬â€Ã‚Â¥ÃƒÂ¦Ã…â€œÃ‚Â¬ÃƒÂ¨Ã‚ÂªÃ…Â¾',
+      name: '日本語',
     ),
     _LanguageOption(
       code: 'ko',
-      name: 'ÃƒÂ­Ã¢â‚¬Â¢Ã…â€œÃƒÂªÃ‚ÂµÃ‚Â­ÃƒÂ¬Ã¢â‚¬â€œÃ‚Â´',
+      name: '한국어',
     ),
     _LanguageOption(
       code: 'ar',
-      name: 'ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â©',
+      name: 'العربية',
     ),
   ];
 

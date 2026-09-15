@@ -468,7 +468,7 @@ class _HealthHistoryScreenState extends State<HealthHistoryScreen> {
 
     final period = localDate.hour >= 12 ? 'PM' : 'AM';
 
-    return '$day/$month/$year ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ $hour:$minute $period';
+    return '$day/$month/$year • $hour:$minute $period';
   }
 
   String _formatDuration(int seconds) {
